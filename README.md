@@ -59,7 +59,13 @@ Endpoints the frontend uses (all in `frontend/js/api.js`):
 | `GET /api/v1/airports` | airport list (search, chips, cards, header, local time) |
 | `GET /api/v1/airports/{iata}/board?type=departures\|arrivals` | live board, refreshed every 2 min (= avionio cache TTL) |
 | `GET /api/v1/airports/{iata}/flights/{number}` | flight card (checked on the landing before opening the airport page) |
+| `GET /api/v1/airports/{iata}/services` | Послуги: places from the database (OpenStreetMap sync) |
+| `GET /api/v1/airports/{iata}/rules` | Правила (`kind=rule`) and Щось пішло не так (`kind=passenger_right`) |
+| `GET /api/v1/airports/{iata}/transport` | До міста: bus/tram lines from the airport to the city centre, stop to get off |
 | `POST /ask {question, lang, flight?}` | chat |
+
+Database tabs fall back to the static `data/airport-*.json` strip when the API fails or has no data,
+so the page keeps working without the database (the API answers 503 then).
 
 `lang` is `uk`, `en` or `sk` (language switch, stored in `localStorage`); the backend answers in English for languages it does not support yet.
 
@@ -73,6 +79,21 @@ python scripts/smoke_test.py  # check chat, tool calling, embeddings
 python -m app.ingest          # build the search index
 uvicorn app.api:app           # chat: http://localhost:8000, API: http://localhost:8000/docs
 ```
+
+Database (PostgreSQL in Docker):
+
+```bash
+docker compose up -d               # port 5432; if a local Postgres uses it: POSTGRES_PORT=5433 in .env
+                                   # and DATABASE_URL=postgresql+psycopg2://flyask:flyask@127.0.0.1:5433/flyask
+alembic upgrade head
+python -m scripts.seed             # countries + airports
+python -m scripts.import_manual    # rules from data/manual/records.csv
+python -m scripts.import_osm       # services + routes to the city centre (the server also syncs daily)
+```
+
+Routes to the city centre (`app/osm.py`, `get_city_routes`): lines (no trains) through stops near the
+terminal that pass within 2.5 km of the nearest `place=city`, in the direction away from the airport;
+intercity lines (a stop over 60 km away) are skipped.
 
 API:
 
