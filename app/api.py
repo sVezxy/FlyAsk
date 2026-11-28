@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from app.agent import Ctx, get_agent
 from app.messages import FALLBACK, UNAVAILABLE, text
+from app.routes.v1.endpoints.router import api_router
 from app.sources import registry
 from app.verify import verified_source_ids
 
@@ -75,5 +76,7 @@ def health() -> dict:
     return {'status': 'ok'}
 
 
-# Must be LAST: '/' would otherwise shadow /ask and /docs.
+app.include_router(api_router)
+
+# Must be LAST: '/' would otherwise shadow /ask, /api and /docs.
 app.mount('/', StaticFiles(directory='web', html=True), name='web')
