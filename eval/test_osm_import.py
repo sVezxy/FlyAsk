@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 sys.path.insert(0, ".")
 from app.models import Airport, Base, Country, Service, Source  # noqa: E402
+from app import osm  # noqa: E402
 from app.service import osm_import  # noqa: E402
 
 
@@ -102,6 +103,17 @@ class FetchTests(unittest.TestCase):
              patch("app.osm.get_services", side_effect=lambda icao, cat, **kw: items if cat == "cash" else None):
             places = osm_import.fetch_places("LZKZ")
         self.assertEqual([(p["osm_type"], p["osm_id"], p["category"]) for p in places], [("way", 42, "cash")])
+
+    def test_partial_overpass_answer_is_failure(self):
+        class Resp:
+            status_code = 200
+
+            def json(self):
+                return {"elements": [{"type": "node", "id": 1}],
+                        "remark": "runtime error: Query timed out"}
+
+        with patch("app.osm.requests.post", return_value=Resp()):
+            self.assertIsNone(osm._fetch_osm("LZKZ"))
 
     def test_fetch_failure(self):
         with patch("app.osm.load_osm", return_value=None):

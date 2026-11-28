@@ -62,7 +62,10 @@ def _fetch_osm(icao: str) -> dict | None:
             )
             if resp.status_code == 200:
                 body = resp.json()
-                if isinstance(body, dict) and isinstance(body.get("elements"), list):
+                # A "remark" means Overpass stopped early (timeout, memory): the list is
+                # incomplete, and importing it would delete places that still exist.
+                if (isinstance(body, dict) and isinstance(body.get("elements"), list)
+                        and not body.get("remark")):
                     return body
         except (requests.RequestException, ValueError):
             continue
