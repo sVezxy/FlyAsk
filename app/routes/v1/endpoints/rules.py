@@ -1,5 +1,7 @@
 """Rules that apply at an airport: EU-wide + its country + the airport itself (from the database)."""
 
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, joinedload
@@ -25,6 +27,11 @@ def get_rules(iata: str, category: str | None = None, db: Session = Depends(get_
             Rule.airport_iata == airport.iata,
         ))
         .order_by(Rule.category, Rule.key)
+    )
+    today = date.today()
+    query = query.where(
+        or_(Rule.valid_from.is_(None), Rule.valid_from <= today),
+        or_(Rule.valid_to.is_(None), Rule.valid_to >= today),
     )
     if category:
         query = query.where(Rule.category == category)

@@ -6,8 +6,10 @@ import logging
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from sqlalchemy.exc import OperationalError
 
 from app.agent import Ctx, get_agent
 from app.messages import FALLBACK, UNAVAILABLE, text
@@ -37,6 +39,13 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title='Ask the Airport – Košice', lifespan=lifespan)
+
+
+@app.exception_handler(OperationalError)
+async def db_unavailable(_, exc: OperationalError):
+    """Database not running -> clear 503 for the frontend instead of a bare 500."""
+    log.warning('database unavailable: %s', str(exc).splitlines()[0][:200])
+    return JSONResponse(status_code=503, content={'detail': 'База даних зараз недоступна'})
 
 
 class AskRequest(BaseModel):
