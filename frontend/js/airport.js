@@ -1,6 +1,6 @@
 // Airport page: header, flight card, tabs, live board, chat.
 import {
-  fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, ask,
+  fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, ask,
   ago, statusInfo, el, fill, icon, getLang, bindLangSwitch,
 } from './api.js';
 
@@ -243,6 +243,10 @@ const SUBTYPES = {
 const VERDICTS = {
   allowed: ['ok', 'можна'], forbidden: ['bad', 'не можна'], declare: ['warn', 'задекларувати'], limited: ['warn', 'з обмеженнями'],
 };
+const TRANSPORT_MODES = {
+  bus: ['bus', 'Автобус'], trolleybus: ['bus', 'Тролейбус'], tram: ['train', 'Трамвай'],
+  light_rail: ['train', 'Швидкісний трамвай'], subway: ['train', 'Метро'],
+};
 const RULE_ICONS = {
   cash: 'banknote', liquids: 'droplet', alcohol_tobacco: 'wine', pets: 'paw', food: 'apple', currency: 'euro',
   luggage: 'luggage', dangerous_items: 'ban', customs_allowance: 'bag', duty_free: 'bag', delay: 'clock',
@@ -261,7 +265,7 @@ async function rulesView(kind, title) {
       b: r.title, s: r.text, em: verdict, cls, href: r.source.url,
     };
   });
-  return items.length ? { title, items, groups: [] } : null;
+  return items.length ? { title, items, groups: [], cols: 2 } : null;
 }
 
 const LIVE = {
@@ -286,6 +290,19 @@ const LIVE = {
     const groups = Object.keys(SERVICE_GROUPS).filter((k) => counts[k])
       .map((k) => ({ key: k, ico: SERVICE_GROUPS[k][0], label: SERVICE_GROUPS[k][1], count: counts[k] }));
     return { title: 'Що є в аеропорту', link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups };
+  },
+  async city() {
+    const d = await fetchTransport(iata);
+    if (!d.routes.length) return null;
+    const items = d.routes.map((r) => {
+      const [ico, mode] = TRANSPORT_MODES[r.mode] || ['bus', 'Маршрут'];
+      return {
+        ico, b: `${mode} ${r.ref || ''} → ${r.to || r.exit_stop || 'центр'}`.replace(/\s+/g, ' '),
+        s: [r.exit_stop && `Виходьте: ${r.exit_stop}`, `${r.stops} зуп.`, r.operator].filter(Boolean).join(' · '),
+        em: r.exit_km <= 1 ? '● до центру' : `● ${r.exit_km} км від центру`, cls: 'ok', href: r.source_url,
+      };
+    });
+    return { title: `Як доїхати до центру ${d.city}`, link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups: [], cols: 1 };
   },
   rules: () => rulesView('rule', 'Правила, що діють у цьому аеропорту'),
   help: () => rulesView('passenger_right', 'Ваші права пасажира в ЄС'),
@@ -327,7 +344,7 @@ function drawLive(key) {
         onclick: () => { state.liveCat[key] = g.key; state.liveAll = false; redraw(); },
       }, icon(g.ico), g.label, ' ', el('em', {}, g.count))))
       : null,
-    el('div', { class: 'places' }, shown.map((x) =>
+    el('div', { class: `places${v.cols ? ` cols-${v.cols}` : ''}` }, shown.map((x) =>
       el('a', { class: 'place', href: x.href, target: '_blank', rel: 'noopener', title: `${x.b}\n${x.s}` },
         el('div', { class: 'ico' }, icon(x.ico)),
         el('div', { class: 'tx' }, el('b', {}, x.b), el('span', {}, x.s || ''), el('em', { class: `badge-${x.cls}` }, x.em))))),

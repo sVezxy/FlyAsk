@@ -279,3 +279,6 @@ a.place:hover, a.place:focus-visible { border-color: var(--steel-500); }
 .place .tx b, .place .tx span { overflow: hidden; text-overflow: ellipsis; }
 .place em.badge-bad { color: var(--bad); } .place em.badge-steel { color: var(--ink-3); }
 .nowopen .board-more { margin-top: 12px; }
+.places.cols-1 { grid-template-columns: 1fr; }
+.places.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 680px) { .places.cols-2 { grid-template-columns: 1fr; } }

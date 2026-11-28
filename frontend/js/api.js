@@ -25,6 +25,7 @@ export const fetchAirportFlight = (iata, number) =>
 /** From the database: places (OSM + manual), rules and passenger rights. */
 export const fetchServices = (iata) => request(`/api/v1/airports/${enc(iata)}/services`);
 export const fetchRules = (iata) => request(`/api/v1/airports/${enc(iata)}/rules`);
+export const fetchTransport = (iata) => request(`/api/v1/airports/${enc(iata)}/transport`);
 export const ask = (question, lang, flight) =>
   request('/ask', {
     method: 'POST',
