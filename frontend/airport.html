@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyAsk — аеропорт</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="ap-hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="icon-btn" href="index.html" title="Головне меню">←</a>
+        <a class="brand" href="index.html">
+          <span class="brand-logo">✈</span>
+          <span><span class="brand-name">FlyAsk</span><br><span class="brand-sub" id="crumb">Аеропорти</span></span>
+        </a>
+        <span class="spacer"></span>
+        <div class="langs" id="langs">
+          <button data-lang="uk">УКР</button>
+          <button data-lang="en">EN</button>
+          <button data-lang="sk">SK</button>
+        </div>
+      </div>
+
+      <div class="ap-head">
+        <div class="ap-code" id="ap-code">—</div>
+        <div>
+          <h1 class="ap-name" id="ap-name">Аеропорт</h1>
+          <div class="ap-meta">
+            <span><span class="dot"></span>Працює у звичайному режимі</span>
+            <span id="ap-time">🕑 —</span>
+          </div>
+        </div>
+        <form class="ap-search" id="flight-form">
+          <span>Ваш рейс</span>
+          <input class="input" id="flight-input" placeholder="напр. W46158" autocomplete="off" required>
+          <button class="btn" type="submit">🔍 Знайти</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="flight-card" id="flight-card">
+      <span class="fc-empty">Завантажуємо дані рейсу…</span>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <button class="active" data-tab="home">🏠 Головна</button>
+      <button data-tab="soon">🍴 Послуги</button>
+      <button data-tab="soon">🛡 Правила</button>
+      <button data-tab="soon">🚌 До міста</button>
+      <button class="warn" data-tab="soon">⚠ Щось пішло не так</button>
+    </nav>
+
+    <div class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h2>Табло</h2>
+          <div class="seg" id="board-type">
+            <button class="active" data-type="departures">Виліт</button>
+            <button data-type="arrivals">Приліт</button>
+          </div>
+        </div>
+        <p class="sub" id="board-sub">Натисніть на рейс, щоб побачити деталі.</p>
+        <div id="board"><div class="loading">Завантажуємо табло…</div></div>
+      </section>
+
+      <aside class="card chat">
+        <div class="chat-head">
+          <div class="chat-ava">✦</div>
+          <div><b>Помічник аеропорту</b><small id="chat-sub">Відповідає з офіційних джерел</small></div>
+        </div>
+        <div class="chat-body" id="chat"></div>
+        <div class="quick" id="quick"></div>
+        <form class="chat-form" id="chat-form">
+          <input class="input" id="question" placeholder="Запитайте що завгодно…" autocomplete="off" required>
+          <button class="btn btn-navy" type="submit" title="Надіслати">➤</button>
+        </form>
+      </aside>
+    </div>
+
+    <section class="card sources">
+      <div class="chat-ava" style="background:var(--bg);color:var(--navy)">🛡</div>
+      <p><b style="color:var(--text)">Як ми це дізналися</b><br>Відповіді спираються лише на офіційні джерела. Якщо даних немає або вони застаріли — ми так і скажемо.</p>
+      <div id="sources" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Макет для хакатону «Ask the Airport» · дані рейсів: avionio.com</footer>
+
+  <script type="module" src="js/airport.js"></script>
+</body>
+</html>

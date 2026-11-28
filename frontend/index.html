@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlyAsk — аеропорт, який відповідає</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="home-hero">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-logo">✈</span>
+          <span><span class="brand-name">FlyAsk</span><br><span class="brand-sub">Аеропорт, який відповідає</span></span>
+        </a>
+        <span class="spacer"></span>
+        <div class="langs" id="langs">
+          <button class="active" data-lang="uk">УКР</button>
+          <button data-lang="en">EN</button>
+          <button data-lang="sk">SK</button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div>
+          <span class="pill"><b>AI</b> Помічник пасажира в аеропорту</span>
+          <h1 class="hero-title">Аеропорт, який <em>відповідає</em> на ваші питання</h1>
+          <p class="hero-lead">Вкажіть аеропорт і номер рейсу з вашого квитка — покажемо статус, гейт і час вильоту, а помічник відповість на будь-яке питання.</p>
+
+          <form class="search-card" id="search" novalidate>
+            <div class="search-row">
+              <div class="field">
+                <label for="airport">Аеропорт</label>
+                <input class="input" id="airport" list="airport-list" placeholder="Місто або код, напр. KSC" autocomplete="off" required>
+                <datalist id="airport-list"></datalist>
+              </div>
+              <div class="field">
+                <label for="flight">Рейс</label>
+                <input class="input" id="flight" placeholder="напр. W46158" autocomplete="off" required>
+              </div>
+              <button class="btn btn-navy" id="submit" type="submit">🔍 Знайти</button>
+            </div>
+            <div class="popular" id="popular"><span>Популярні:</span></div>
+            <div class="error hidden" id="error"></div>
+          </form>
+
+          <div class="stats">
+            <div><b>24/7</b><span>відповіді без черги</span></div>
+            <div><b>3 мови</b><span>українська, English, slovenčina</span></div>
+            <div><b>100%</b><span>відповідей з джерелом</span></div>
+          </div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-head">
+            <span class="brand-logo">✈</span>
+            <div><b>Аеропорт Košice</b><small>FlyAsk · відповідає за кілька секунд</small></div>
+          </div>
+          <div class="chat-body" style="background:#fff;padding:16px 0 0">
+            <div class="msg user">Чи є в аеропорту аптека і коли вона працює?</div>
+            <div class="msg bot">Так. Аптека Dr.Max — зона вильоту, 1 поверх, біля гейту A2. Відчинено до 20:00.<div class="src">Сайт аеропорту · оновлено 12 хв тому</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <footer class="footer">Макет для хакатону «Ask the Airport» · дані рейсів: avionio.com · © 2026 HungrySeed</footer>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
