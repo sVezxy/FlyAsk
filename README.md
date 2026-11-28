@@ -7,7 +7,7 @@ without a verified source the assistant says it doesn't know.
 ## How it works
 
 ```
-web/index.html ──POST /ask──► app/api.py ──► app/agent.py ──► app/tools/*
+frontend/ ─────POST /ask──► app/api.py ──► app/agent.py ──► app/tools/*
                                                               ├─ find_service        (services, opening hours)
                                                               ├─ airport_rules       (security, liquids, luggage)
                                                               ├─ airport_info        (terminal, Wi-Fi, address)
@@ -31,9 +31,37 @@ data/
   docs/*.jsonl   knowledge, one file per source   raw/   downloaded data as-is
   transport.json departures from the airport stop (scripts/parse_dpmk.py)
 scripts/         fetch_osm.py, parse_dpmk.py, smoke_test.py
-web/             chat UI
+frontend/        web UI (from the Figma design), see "Frontend" below
+web/             old chat UI, served at /chat/
 eval/            test questions + runner
 ```
+
+## Frontend
+
+Plain HTML/CSS/JS (ES modules, no build step), served by FastAPI: `frontend/` at `/`, the old chat UI (`web/`) at `/chat/`.
+Design: Figma file "FlyAsk" (landing + airport page).
+
+```
+frontend/
+  index.html          landing: airport + flight search, popular airports, airport cards
+  airport.html        airport page: flight card, tabs (Головна / Послуги / Правила / До міста / Щось пішло не так),
+                      live board (departures / arrivals), chat
+  css/                base.css (tokens, shared components), landing.css, airport.css
+  js/api.js           the ONLY place that talks to the backend
+  js/home.js, js/airport.js, js/icons.js
+  data/airport-*.json static tab content (services, rules, transport); airport-default.json for airports without curated data
+```
+
+Endpoints the frontend uses (all in `frontend/js/api.js`):
+
+| Endpoint | Used for |
+|---|---|
+| `GET /api/v1/airports` | airport list (search, chips, cards, header, local time) |
+| `GET /api/v1/airports/{iata}/board?type=departures\|arrivals` | live board, refreshed every 2 min (= avionio cache TTL) |
+| `GET /api/v1/airports/{iata}/flights/{number}` | flight card (checked on the landing before opening the airport page) |
+| `POST /ask {question, lang, flight?}` | chat |
+
+`lang` is `uk`, `en` or `sk` (language switch, stored in `localStorage`); the backend answers in English for languages it does not support yet.
 
 ## Run
 
