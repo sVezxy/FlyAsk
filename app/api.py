@@ -1,5 +1,5 @@
 """HTTP API. Run:  uvicorn app.api:app --reload
-Chat UI: http://localhost:8000   API docs: http://localhost:8000/docs
+Frontend: http://localhost:8000   Old chat: http://localhost:8000/chat/   API docs: http://localhost:8000/docs
 """
 import logging
 
@@ -78,5 +78,7 @@ def health() -> dict:
 
 app.include_router(api_router)
 
+# Old chat UI.
+app.mount('/chat', StaticFiles(directory='web', html=True), name='web')
 # Must be LAST: '/' would otherwise shadow /ask, /api and /docs.
-app.mount('/', StaticFiles(directory='web', html=True), name='web')
+app.mount('/', StaticFiles(directory='frontend', html=True), name='frontend')
