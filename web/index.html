@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the Airport – Košice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #f5f7fa; }
+    h1 { font-size: 1.3rem; }
+    #chat { display: flex; flex-direction: column; gap: 10px; min-height: 300px; }
+    .msg { padding: 10px 14px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+    .user { align-self: flex-end; background: #e20074; color: #fff; }
+    .bot { align-self: flex-start; background: #fff; border: 1px solid #ddd; }
+    .sources { font-size: 0.85rem; margin-top: 6px; color: #555; }
+    .sources a { color: #0066cc; }
+    form { display: flex; gap: 8px; margin-top: 16px; }
+    input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button, select { padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>✈️ Ask the Airport – Košice</h1>
+  <div id="chat"></div>
+  <form id="form">
+    <select id="lang">
+      <option value="en">EN</option>
+      <option value="sk">SK</option>
+    </select>
+    <input id="question" placeholder="Is there a pharmacy?" autocomplete="off" required>
+    <button type="submit">Ask</button>
+  </form>
+
+  <script>
+    const chat = document.getElementById('chat');
+
+    // textContent (not innerHTML) so answers can never inject HTML
+    function addMessage(cls, text, sources = []) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + cls;
+      div.textContent = text;
+      if (sources.length) {
+        const box = document.createElement('div');
+        box.className = 'sources';
+        box.textContent = 'Sources: ';
+        sources.forEach((s, i) => {
+          const a = document.createElement('a');
+          a.href = s.url;
+          a.target = '_blank';
+          a.textContent = s.title + (s.updated ? ` (${s.updated})` : '');
+          box.append(a);
+          if (i < sources.length - 1) box.append(', ');
+        });
+        div.append(box);
+      }
+      chat.append(div);
+      div.scrollIntoView();
+      return div;
+    }
+
+    document.getElementById('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('question');
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = '';
+      addMessage('user', question);
+      const pending = addMessage('bot', '…');
+      try {
+        const res = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question, lang: document.getElementById('lang').value }),
+        });
+        const data = await res.json();
+        pending.remove();
+        addMessage('bot', data.answer, data.sources);
+      } catch {
+        pending.textContent = 'Connection error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
