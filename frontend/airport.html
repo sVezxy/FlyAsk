@@ -1,95 +1,123 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FlyAsk — аеропорт</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyAsk — аеропорт</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/airport.css">
 </head>
 <body>
-  <header class="ap-hero">
-    <div class="wrap">
-      <div class="topbar">
-        <a class="icon-btn" href="index.html" title="Головне меню">←</a>
-        <a class="brand" href="index.html">
-          <span class="brand-logo">✈</span>
-          <span><span class="brand-name">FlyAsk</span><br><span class="brand-sub" id="crumb">Аеропорти</span></span>
-        </a>
-        <span class="spacer"></span>
-        <div class="langs" id="langs">
-          <button data-lang="uk">УКР</button>
-          <button data-lang="en">EN</button>
-          <button data-lang="sk">SK</button>
-        </div>
-      </div>
 
-      <div class="ap-head">
+<header class="top">
+  <div class="container">
+    <div class="bar">
+      <div class="bar-left">
+        <a class="back" href="index.html" aria-label="На головну" title="На головну"><i data-i="left"></i></a>
+        <a class="logo" href="index.html">
+          <div class="logo-mark"><i data-i="plane"></i></div>
+          <div>FlyAsk<small id="crumb">Аеропорти</small></div>
+        </a>
+      </div>
+      <div class="bar-right">
+        <div class="seg" role="group" aria-label="Мова відповідей" data-lang-seg>
+          <button type="button" data-lang="uk">УКР</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button>
+        </div>
+        <button class="btn btn-ghost-dark" type="button" data-ask="Як дійти до мого гейту?"><i data-i="map"></i>Як дійти</button>
+      </div>
+    </div>
+
+    <div class="ap-head">
+      <div class="ap-title">
         <div class="ap-code" id="ap-code">—</div>
         <div>
-          <h1 class="ap-name" id="ap-name">Аеропорт</h1>
+          <h1 id="ap-name">Аеропорт</h1>
           <div class="ap-meta">
-            <span><span class="dot"></span>Працює у звичайному режимі</span>
-            <span id="ap-time">🕑 —</span>
+            <span class="live"><i></i>Працює у звичайному режимі</span>
+            <span><i data-i="clock"></i><b id="ap-time">—</b>&nbsp;місцевого часу</span>
           </div>
         </div>
-        <form class="ap-search" id="flight-form">
-          <span>Ваш рейс</span>
-          <input class="input" id="flight-input" placeholder="напр. W46158" autocomplete="off" required>
-          <button class="btn" type="submit">🔍 Знайти</button>
-        </form>
       </div>
+      <form class="flight-look" id="flight-form" autocomplete="off">
+        <label class="lbl" for="flight-input">Ваш рейс</label>
+        <input class="inp" id="flight-input" name="flight" placeholder="напр. W46158">
+        <button class="btn btn-sand" type="submit"><i data-i="search"></i>Знайти</button>
+      </form>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="wrap">
-    <section class="flight-card" id="flight-card">
-      <span class="fc-empty">Завантажуємо дані рейсу…</span>
-    </section>
+<main class="main">
+  <div class="container">
 
-    <nav class="tabs" id="tabs">
-      <button class="active" data-tab="home">🏠 Головна</button>
-      <button data-tab="soon">🍴 Послуги</button>
-      <button data-tab="soon">🛡 Правила</button>
-      <button data-tab="soon">🚌 До міста</button>
-      <button class="warn" data-tab="soon">⚠ Щось пішло не так</button>
-    </nav>
+    <!-- flight card: filled by renderFlight() -->
+    <section class="flight-msg" id="flight-card" aria-live="polite"><span class="loading">Завантажуємо…</span></section>
 
-    <div class="grid">
-      <section class="card">
-        <div class="card-head">
-          <h2>Табло</h2>
-          <div class="seg" id="board-type">
-            <button class="active" data-type="departures">Виліт</button>
-            <button data-type="arrivals">Приліт</button>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab on" type="button" data-tab="home" role="tab" aria-selected="true"><i data-i="home"></i>Головна</button>
+      <button class="tab" type="button" data-tab="services" role="tab" aria-selected="false"><i data-i="food"></i>Послуги</button>
+      <button class="tab" type="button" data-tab="rules" role="tab" aria-selected="false"><i data-i="shield"></i>Правила</button>
+      <button class="tab" type="button" data-tab="city" role="tab" aria-selected="false"><i data-i="bus"></i>До міста</button>
+      <button class="tab warn" type="button" data-tab="help" role="tab" aria-selected="false"><i data-i="alert"></i>Щось пішло не так</button>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="panel help" id="help" role="tabpanel"><div class="loading">Завантажуємо…</div></div>
+
+        <!-- live board (Головна) -->
+        <section class="panel board-panel" id="board-panel">
+          <div class="nowopen-head">
+            <div>
+              <h3>Табло</h3>
+              <p class="board-sub" id="board-sub">Натисніть на рейс, щоб побачити деталі.</p>
+            </div>
+            <div class="seg seg-light" role="group" aria-label="Тип табло" id="board-type">
+              <button type="button" class="on" data-type="departures">Виліт</button>
+              <button type="button" data-type="arrivals">Приліт</button>
+            </div>
+          </div>
+          <div class="board-wrap" id="board"><div class="loading">Завантажуємо табло…</div></div>
+        </section>
+
+        <!-- per-tab strip (services / rules / city) -->
+        <div class="panel nowopen" id="nowopen" hidden></div>
+      </div>
+
+      <!-- chat: POST /ask -->
+      <section class="panel chat" id="chat" aria-label="Чат з помічником">
+        <div class="chat-head">
+          <div class="avatar"><i data-i="sparkles"></i></div>
+          <div><b>Помічник аеропорту</b><span id="chat-sub">Відповідає з офіційних джерел</span></div>
+          <div class="tools">
+            <button type="button" id="chat-reset" title="Почати заново" aria-label="Почати заново"><i data-i="refresh"></i></button>
+            <button type="button" id="chat-info" title="Як ми це дізналися" aria-label="Як ми це дізналися"><i data-i="info"></i></button>
           </div>
         </div>
-        <p class="sub" id="board-sub">Натисніть на рейс, щоб побачити деталі.</p>
-        <div id="board"><div class="loading">Завантажуємо табло…</div></div>
-      </section>
 
-      <aside class="card chat">
-        <div class="chat-head">
-          <div class="chat-ava">✦</div>
-          <div><b>Помічник аеропорту</b><small id="chat-sub">Відповідає з офіційних джерел</small></div>
-        </div>
-        <div class="chat-body" id="chat"></div>
-        <div class="quick" id="quick"></div>
-        <form class="chat-form" id="chat-form">
-          <input class="input" id="question" placeholder="Запитайте що завгодно…" autocomplete="off" required>
-          <button class="btn btn-navy" type="submit" title="Надіслати">➤</button>
+        <div class="chat-body" id="chat-body" aria-live="polite"></div>
+
+        <div class="suggest" id="suggest"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="field"><i data-i="chat"></i><input id="question" name="question" placeholder="Запитайте що завгодно…" maxlength="500" aria-label="Ваше питання"></label>
+          <button class="btn btn-primary btn-icon" type="submit" id="send" aria-label="Надіслати"><i data-i="send"></i></button>
         </form>
-      </aside>
+      </section>
     </div>
 
-    <section class="card sources">
-      <div class="chat-ava" style="background:var(--bg);color:var(--navy)">🛡</div>
-      <p><b style="color:var(--text)">Як ми це дізналися</b><br>Відповіді спираються лише на офіційні джерела. Якщо даних немає або вони застаріли — ми так і скажемо.</p>
-      <div id="sources" style="display:flex;gap:8px;flex-wrap:wrap"></div>
-    </section>
-  </main>
+    <div class="panel how-known" id="how-known">
+      <div class="ico"><i data-i="shield"></i></div>
+      <div>
+        <b>Як ми це дізналися</b>
+        <p>Відповіді спираються лише на офіційні джерела. Якщо даних немає або вони застаріли — ми так і скажемо.</p>
+      </div>
+      <div class="srcs" id="srcs"></div>
+    </div>
+    <p class="disclaimer">Хакатон «Ask the Airport» · дані рейсів: avionio.com</p>
+  </div>
+</main>
 
-  <footer class="footer">Макет для хакатону «Ask the Airport» · дані рейсів: avionio.com</footer>
-
-  <script type="module" src="js/airport.js"></script>
+<script src="js/icons.js"></script>
+<script type="module" src="js/airport.js"></script>
 </body>
 </html>
