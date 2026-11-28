@@ -1,0 +1,16 @@
+{
+ "icao": "LZKZ",
+ "iata": "KSC",
+ "name": "Košice International Airport",
+ "local_name": "Medzinárodné letisko Košice",
+ "phone": "+421 55 683 2100",
+ "website": "https://www.airportkosice.sk/",
+ "lat": 48.6613618,
+ "lon": 21.2398869,
+ "osm_url": "https://www.openstreetmap.org/way/80130299",
+ "tz": "Europe/Bratislava",
+ "country": "SK",
+ "lang": "sk",
+ "lang_name": "Slovak",
+ "eu": true
+}

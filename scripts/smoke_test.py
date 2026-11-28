@@ -9,7 +9,7 @@ from langchain.tools import tool
 
 sys.path.insert(0, '.')
 import app.agent  # noqa: E402
-from app.kb import get_embeddings  # noqa: E402
+from app.knowledge import get_embeddings  # noqa: E402
 
 if len(sys.argv) > 1:
     app.agent.LLM_MODEL = sys.argv[1]

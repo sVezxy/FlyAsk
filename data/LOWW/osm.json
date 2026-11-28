@@ -1,0 +1,5039 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-28T16:47:42Z",
+  "timestamp_areas_base": "2026-11-28T14:41:36Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 257568322,
+   "lat": 48.1223765,
+   "lon": 16.5598762,
+   "tags": {
+    "amenity": "parking_entrance",
+    "parking": "multi-storey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 596343386,
+   "lat": 48.1228219,
+   "lon": 16.5584366,
+   "tags": {
+    "amenity": "parking_entrance",
+    "parking": "multi-storey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2019201691,
+   "lat": 48.1201525,
+   "lon": 16.5626443,
+   "tags": {
+    "amenity": "taxi",
+    "check_date": "2023-12-29",
+    "name": "Airporttaxi"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578332,
+   "lat": 48.1198775,
+   "lon": 16.5638205,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "6",
+    "name": "Flughafen Wien Busterminal",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "public_transport": "platform",
+    "route_ref": "Flixbus 901, 901a, 902, 917, 919, 961, 962, 1291, N66, N905, N982, N1291, X96",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578342,
+   "lat": 48.1198848,
+   "lon": 16.5641763,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "5",
+    "name": "Flughafen Wien Busterminal",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "public_transport": "platform",
+    "route_ref": "Flixbus 901, 901a, 902, 917, 919, 961, 962, 1291, N66, N905, N982, N1291",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578347,
+   "lat": 48.1198899,
+   "lon": 16.5635466,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "7",
+    "name": "Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578379,
+   "lat": 48.1199148,
+   "lon": 16.5644273,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "4",
+    "name": "Flughafen Wien Busterminal",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "public_transport": "platform",
+    "route_ref": "Flixbus 901, 901a, 902, 917, 919, 961, 962, 1291, N66, N905, N982, N1291",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578388,
+   "lat": 48.1199234,
+   "lon": 16.5632877,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "8",
+    "name": "Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578395,
+   "lat": 48.1199988,
+   "lon": 16.564846,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "3",
+    "name": "Flughafen Wien Busterminal",
+    "network": "VOR;Flixbus",
+    "network:wikidata": "Q2516485;Q15712258",
+    "public_transport": "platform",
+    "route_ref": "Flixbus 901, 901a, 902, 917, 919, 961, 962, 1291, N66, N905, N982, N1291",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2216578408,
+   "lat": 48.1200038,
+   "lon": 16.5629326,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "bus_routes": "Flixbus K472(=Blaguss Air Liner)",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "9",
+    "name": "Flughafen Wien Busterminal",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3099449994,
+   "lat": 48.1192187,
+   "lon": 16.563163,
+   "tags": {
+    "amenity": "atm",
+    "cash_in": "no",
+    "check_date": "2023-07-03",
+    "indoor": "yes",
+    "operator": "Inter change"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3380200175,
+   "lat": 48.1194027,
+   "lon": 16.5620443,
+   "tags": {
+    "charge": "3 EUR/adult",
+    "fee": "yes",
+    "level": "4",
+    "name": "Besucherterrasse Flughafen Wien",
+    "opening_hours": "10:00-18:00",
+    "tourism": "viewpoint",
+    "website": "https://www.viennaairport.com/besucherterrasse",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4037804013,
+   "lat": 48.1200337,
+   "lon": 16.5602355,
+   "tags": {
+    "brand": "Relay",
+    "brand:wikidata": "Q3424298",
+    "check_date": "2024-09-16",
+    "level": "1",
+    "name": "Relay",
+    "shop": "newsagent"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4037806509,
+   "lat": 48.1224869,
+   "lon": 16.5583872,
+   "tags": {
+    "description": "Spotterpunkt, Spotten, Planespotting Flughafen Wien: Blick auf RWY 11/29, Blickrichtung NW",
+    "name": "Spotterpunkt Parkhaus 3",
+    "tourism": "viewpoint"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4255807234,
+   "lat": 48.1201791,
+   "lon": 16.5653629,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "1",
+    "name": "Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4458761690,
+   "lat": 48.120076,
+   "lon": 16.5651148,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "2",
+    "name": "Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4532006891,
+   "lat": 48.1216982,
+   "lon": 16.560393,
+   "tags": {
+    "addr:city": "Wien-Schwechat Flughafen",
+    "addr:country": "AT",
+    "addr:housenumber": "1",
+    "addr:postcode": "1300",
+    "addr:street": "Terminal",
+    "brand": "Billa",
+    "brand:wikidata": "Q537781",
+    "brand:wikipedia": "en:Billa (supermarket)",
+    "name": "Billa",
+    "opening_hours": "07:00-19:00",
+    "phone": "+43 1 700733134",
+    "shop": "supermarket",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715167996,
+   "lat": 48.1218796,
+   "lon": 16.5602556,
+   "tags": {
+    "addr:country": "AT",
+    "addr:street": "Terminal 1",
+    "amenity": "pharmacy",
+    "email": "flughafen-apo@utanet.at",
+    "healthcare": "pharmacy",
+    "name": "Flughafen Apotheke",
+    "name:de": "Flughafen Apotheke",
+    "name:en": "Airport pharmacy",
+    "opening_hours": "Mo-Su 07:00-19:00",
+    "phone": "+431700735309",
+    "website": "https://www.flughafen-apotheke.at/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715448889,
+   "lat": 48.1214507,
+   "lon": 16.5603782,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "brand:wikipedia": "en:Burger King",
+    "contact:facebook": "https://www.facebook.com/BurgerKing.Oesterreich",
+    "contact:instagram": "https://www.instagram.com/burgerkingaustria/",
+    "contact:phone": "+43 1 700731113",
+    "contact:website": "http://www.burgerking.at/",
+    "cuisine": "burger",
+    "level": "1",
+    "name": "Burger King",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "operator": "MFAT AdFund",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4715584190,
+   "lat": 48.1216946,
+   "lon": 16.560243,
+   "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "level": "1",
+    "name": "Medizinische Ambulanz",
+    "name:en": "Medical emergency ambulance",
+    "opening_hours": "24/7",
+    "phone": "+431700722245"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4870299168,
+   "lat": 48.1201225,
+   "lon": 16.5640341,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2025-10-23",
+    "indoor": "yes",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4929336023,
+   "lat": 48.1191742,
+   "lon": 16.5634637,
+   "tags": {
+    "information": "office",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4931114022,
+   "lat": 48.1204501,
+   "lon": 16.5623867,
+   "tags": {
+    "name": "CAT",
+    "name:de": "CAT",
+    "shop": "ticket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4939663324,
+   "lat": 48.1195472,
+   "lon": 16.5647851,
+   "tags": {
+    "access": "restricted",
+    "amenity": "bar",
+    "fixme": "maybe access=customers?",
+    "level": "2",
+    "name": "Sky Lounge",
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "outdoor_seating": "no",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4939706522,
+   "lat": 48.1179615,
+   "lon": 16.5664393,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-10-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4939715621,
+   "lat": 48.1183818,
+   "lon": 16.5664161,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2026-10-16",
+    "check_date:diet:vegan": "2026-10-16",
+    "coffee": "no",
+    "delivery": "no",
+    "description": "juice bar",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "drink:juice": "served",
+    "drive_through": "no",
+    "level": "1",
+    "name": "Juice factory",
+    "name:it": "Juice Factory",
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "outdoor_seating": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "takeaway": "only",
+    "website": "https://www.juicefactory.at/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4939717621,
+   "lat": 48.1182185,
+   "lon": 16.5669137,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2025-07-21",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Bierbar",
+    "name:de": "Airbrew",
+    "name:en": "Bierbar",
+    "outdoor_seating": "no",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4940142233,
+   "lat": 48.1190197,
+   "lon": 16.5646135,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Raiffeisen",
+    "brand:wikidata": "Q22093483",
+    "cash_in": "no",
+    "currency:EUR": "yes",
+    "drive_through": "no",
+    "operator": "Raiffeisen",
+    "operator:wikidata": "Q22093483"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4940142234,
+   "lat": 48.1191021,
+   "lon": 16.5650025,
+   "tags": {
+    "brand": "Longchamp",
+    "brand:wikidata": "Q1869471",
+    "level": "1",
+    "name": "Longchamp",
+    "shop": "fashion_accessories"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5153530744,
+   "lat": 48.1181737,
+   "lon": 16.5671733,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "check_date": "2025-07-21",
+    "fee": "no",
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5153530745,
+   "lat": 48.1196731,
+   "lon": 16.566394,
+   "tags": {
+    "check_date": "2023-12-08",
+    "level": "1",
+    "name": "Senses of Austria",
+    "shop": "bag",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5153530746,
+   "lat": 48.1183312,
+   "lon": 16.5667164,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "changing_table:location": "wheelchair_toilet",
+    "check_date": "2023-03-21",
+    "fee": "no",
+    "level": "1",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5526108104,
+   "lat": 48.122439,
+   "lon": 16.5592339,
+   "tags": {
+    "amenity": "parking",
+    "fixme": "should this be amenity=car_sharing?",
+    "level": "0",
+    "name": "SHARE NOW",
+    "operator": "car2go Österreich",
+    "website": "https://www.share-now.com/at/de/vienna-international-airport/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5630041320,
+   "lat": 48.1191735,
+   "lon": 16.5638611,
+   "tags": {
+    "check_date": "2026-05-18",
+    "level": "0",
+    "name": "CAT City Airport Train",
+    "shop": "travel_agency"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5630041921,
+   "lat": 48.1192075,
+   "lon": 16.5642634,
+   "tags": {
+    "check_date": "2026-05-18",
+    "level": "0",
+    "name": "ÖBB",
+    "shop": "travel_agency"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5648195523,
+   "lat": 48.1215508,
+   "lon": 16.5610089,
+   "tags": {
+    "amenity": "parking_entrance",
+    "entrance": "yes",
+    "parking": "underground"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739131923,
+   "lat": 48.1197994,
+   "lon": 16.5572317,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Heinemann",
+    "opening_hours:signed": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739131924,
+   "lat": 48.1203687,
+   "lon": 16.5579915,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "check_date": "2024-09-16",
+    "fee": "no",
+    "level": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739132921,
+   "lat": 48.1202734,
+   "lon": 16.5577283,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "fast_food",
+    "check_date": "2025-11-10",
+    "check_date:diet:vegan": "2025-11-10",
+    "check_date:diet:vegetarian": "2025-11-10",
+    "check_date:opening_hours": "2025-07-27",
+    "check_date:smoking": "2025-11-10",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Big Daddy",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739132922,
+   "lat": 48.1199539,
+   "lon": 16.5571112,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2025-10-23",
+    "check_date:opening_hours": "2025-10-23",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Flight bar",
+    "opening_hours": "Mo-Su,PH 04:00-22:00",
+    "opening_hours:kitchen": "Mo-Su,PH 09:00-22:00",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739132923,
+   "lat": 48.1200088,
+   "lon": 16.5574367,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "level": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739144721,
+   "lat": 48.1201895,
+   "lon": 16.5571288,
+   "tags": {
+    "name": "Boutique vienna",
+    "shop": "cosmetics"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739144722,
+   "lat": 48.1198358,
+   "lon": 16.5570307,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Trib's",
+    "opening_hours:signed": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "kiosk",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5739145021,
+   "lat": 48.1202111,
+   "lon": 16.5575403,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "check_date": "2025-11-10",
+    "check_date:diet:vegan": "2025-11-10",
+    "check_date:diet:vegetarian": "2025-11-10",
+    "check_date:opening_hours": "2025-07-27",
+    "check_date:smoking": "2025-11-10",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Henry",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5939604199,
+   "lat": 48.1200092,
+   "lon": 16.5653256,
+   "tags": {
+    "amenity": "vending_machine",
+    "brand": "ÖBB",
+    "check_date": "2023-12-29",
+    "indoor": "yes",
+    "layer": "-1",
+    "network": "ÖBB",
+    "operator": "ÖBB-Personenverkehr AG",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5939604200,
+   "lat": 48.120041,
+   "lon": 16.5653765,
+   "tags": {
+    "amenity": "vending_machine",
+    "brand": "CityAirportTrain",
+    "check_date": "2023-12-29",
+    "indoor": "yes",
+    "layer": "-1",
+    "operator": "City Air Terminal Betriebsgesellschaft m.b.H.",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5939604201,
+   "lat": 48.1201261,
+   "lon": 16.565227,
+   "tags": {
+    "amenity": "vending_machine",
+    "brand": "CityAirportTrain",
+    "check_date": "2024-06-23",
+    "indoor": "yes",
+    "layer": "-2",
+    "operator": "City Air Terminal Betriebsgesellschaft m.b.H.",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6037779144,
+   "lat": 48.1210478,
+   "lon": 16.5629958,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2023-12-29",
+    "currency:EUR": "yes",
+    "drinks": "coffee",
+    "level": "0",
+    "operator": "Café+Co",
+    "payment:coins": "yes",
+    "payment:contactless": "yes",
+    "vending": "drinks"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513368085,
+   "lat": 48.1196603,
+   "lon": 16.5632757,
+   "tags": {
+    "amenity": "bar",
+    "name": "Wolfgang Puck Kitchen and Bar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513403787,
+   "lat": 48.1175035,
+   "lon": 16.5695255,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2023-04-20",
+    "indoor_seating": "yes",
+    "name": "Beer & Snacks",
+    "name:en": "Beer & Snacks",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417286,
+   "lat": 48.1190492,
+   "lon": 16.5651548,
+   "tags": {
+    "brand": "Samsonite",
+    "brand:wikidata": "Q1203426",
+    "level": "1",
+    "name": "Samsonite",
+    "name:en": "Samsonite",
+    "shop": "bag"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417287,
+   "lat": 48.1190033,
+   "lon": 16.5652976,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417288,
+   "lat": 48.1189318,
+   "lon": 16.5655096,
+   "tags": {
+    "level": "1",
+    "name": "Veganista/LaLa",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "convenience",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417289,
+   "lat": 48.1189028,
+   "lon": 16.5655943,
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "check_date": "2023-12-08",
+    "level": "1",
+    "name": "Interchange",
+    "website": "https://interchangefx.com/at/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417290,
+   "lat": 48.1187638,
+   "lon": 16.5653984,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Brezelkönig",
+    "brand:wikidata": "Q111728604",
+    "cuisine": "pretzel",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "level": "1",
+    "name": "Brezelkönig",
+    "takeaway": "only",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417385,
+   "lat": 48.119463,
+   "lon": 16.5648468,
+   "tags": {
+    "amenity": "toilets",
+    "check_date": "2022-09-03",
+    "fee": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417485,
+   "lat": 48.1193955,
+   "lon": 16.5647456,
+   "tags": {
+    "name:en": "Duty Free",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417487,
+   "lat": 48.1175998,
+   "lon": 16.5689888,
+   "tags": {
+    "amenity": "toilets",
+    "check_date": "2024-10-20",
+    "fee": "no",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417585,
+   "lat": 48.11892,
+   "lon": 16.5649393,
+   "tags": {
+    "check_date": "2023-03-21",
+    "level": "1",
+    "name": "the travellers electronics company",
+    "shop": "electronics"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417586,
+   "lat": 48.1190183,
+   "lon": 16.5652606,
+   "tags": {
+    "brand": "Hugo Boss",
+    "brand:wikidata": "Q491627",
+    "check_date": "2023-03-21",
+    "level": "1",
+    "name": "Hugo Boss",
+    "shop": "clothes",
+    "short_name": "Boss"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417587,
+   "lat": 48.1189655,
+   "lon": 16.5654166,
+   "tags": {
+    "level": "1",
+    "name": "Relay",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "books",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417686,
+   "lat": 48.1187196,
+   "lon": 16.5655208,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "no",
+    "check_date": "2026-10-16",
+    "check_date:opening_hours": "2026-10-16",
+    "fee": "no",
+    "female": "yes",
+    "level": "0",
+    "male": "yes",
+    "opening_hours": "24/7",
+    "toilets:disposal": "flush",
+    "unisex": "no",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417688,
+   "lat": 48.1178585,
+   "lon": 16.5687089,
+   "tags": {
+    "name": "Heinemann",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417788,
+   "lat": 48.1176306,
+   "lon": 16.568899,
+   "tags": {
+    "amenity": "waste_disposal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6513417885,
+   "lat": 48.1177294,
+   "lon": 16.568601,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2025-11-10",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Cafe Franzl",
+    "name:en": "Franzl",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6609780357,
+   "lat": 48.1230852,
+   "lon": 16.5558208,
+   "tags": {
+    "amenity": "charging_station",
+    "description": "Flughafen Schwechat Garage PH 8",
+    "fixme": "recheck exct location",
+    "object:city": "Schwechat",
+    "object:country": "AT",
+    "object:housenumber": "1",
+    "object:postcode": "1300",
+    "object:street": "Nordstraße",
+    "opening_hours": "24/7",
+    "operator": "Wien Energie",
+    "operator:wikidata": "Q2568787",
+    "socket:type2": "1",
+    "socket:type2:output": "44 kW",
+    "socket:type2_combo": "1",
+    "socket:type2_combo:output": "50 kW"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6611980316,
+   "lat": 48.119272,
+   "lon": 16.5650259,
+   "tags": {
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "level": "3",
+    "name": "Henry",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6717818754,
+   "lat": 48.121847,
+   "lon": 16.5602775,
+   "tags": {
+    "amenity": "bicycle_parking",
+    "bicycle_parking": "safe_loops",
+    "capacity": "12",
+    "covered": "building_passage",
+    "fee": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6924919127,
+   "lat": 48.1188788,
+   "lon": 16.565656,
+   "tags": {
+    "amenity": "post_box",
+    "collection_times": "Mo-Fr 09:00",
+    "level": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6924919128,
+   "lat": 48.11884,
+   "lon": 16.5657555,
+   "tags": {
+    "amenity": "atm",
+    "cash_in": "no",
+    "check_date": "2023-03-21",
+    "level": "1",
+    "operator": "Interchange"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6924919130,
+   "lat": 48.1189882,
+   "lon": 16.5653534,
+   "tags": {
+    "level": "1",
+    "name": "Senses of Austria",
+    "shop": "gift",
+    "theme": "austrian"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7264224985,
+   "lat": 48.1197929,
+   "lon": 16.5639725,
+   "tags": {
+    "addr:city": "Wien-Flughafen",
+    "addr:country": "AT",
+    "addr:housenumber": "Objekt 115",
+    "addr:postcode": "1300",
+    "addr:street": "Abflugstraße",
+    "amenity": "bureau_de_change",
+    "email": "office@evalidation.tax",
+    "name": "EValidation",
+    "name:de": "EValidation TaxFree Service",
+    "name:en": "EValidation TaxFree Service",
+    "opening_hours": "Mo-Su 05:30-22:30",
+    "operator": "eValidation Austria GmbH",
+    "phone": "+436646195883",
+    "website": "http://evalidation.tax/de",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9546750874,
+   "lat": 48.1194165,
+   "lon": 16.5650285,
+   "tags": {
+    "amenity": "restaurant",
+    "indoor_seating": "yes",
+    "level": "3",
+    "name": "Kulinariat",
+    "opening_hours": "Mo-Su 06:00-22:30",
+    "outdoor_seating": "no",
+    "phone": "+43 1 700739508"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9546750875,
+   "lat": 48.1193955,
+   "lon": 16.5648695,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "burger",
+    "diet:vegetarian": "yes",
+    "name": "Big Daddy",
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "phone": "+43 664 80777 4002"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029754810,
+   "lat": 48.1203831,
+   "lon": 16.5593453,
+   "tags": {
+    "amenity": "atm",
+    "cash_in": "no",
+    "check_date": "2024-09-16",
+    "level": "1",
+    "operator": "Inter Change"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029754811,
+   "lat": 48.1197206,
+   "lon": 16.5607019,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029757910,
+   "lat": 48.1205356,
+   "lon": 16.557954,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "name": "Departure",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029761046,
+   "lat": 48.1198717,
+   "lon": 16.5603904,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "check_date": "2024-09-16",
+    "fee": "no",
+    "level": "1;2",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029761756,
+   "lat": 48.1201663,
+   "lon": 16.5573995,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "level": "1",
+    "name": "Abflug Departure",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029781219,
+   "lat": 48.1204768,
+   "lon": 16.5590419,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "WATCH & SUNGLASSES",
+    "note": "has sunglasses and jewelry",
+    "opening_hours:signed": "no",
+    "shop": "watches"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029781220,
+   "lat": 48.1203956,
+   "lon": 16.559239,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "name": "Abflug - Departure",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029786242,
+   "lat": 48.1199414,
+   "lon": 16.5605694,
+   "tags": {
+    "brand": "Capi",
+    "brand:wikidata": "Q123846871",
+    "check_date": "2024-09-16",
+    "description": "the travellers electronics company",
+    "level": "1",
+    "name": "Capi Electronics",
+    "shop": "electronics"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029786243,
+   "lat": 48.1205721,
+   "lon": 16.5581401,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Heinemann",
+    "opening_hours:signed": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029795215,
+   "lat": 48.1203662,
+   "lon": 16.5574016,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "juicy & the bowl",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029795470,
+   "lat": 48.1200477,
+   "lon": 16.556972,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "description": "desk with info on \"digital export validation\"",
+    "fixme": "what kind of information?",
+    "information": "office",
+    "level": "1",
+    "name": "Airline Service Center",
+    "opening_hours:signed": "no",
+    "tourism": "information",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029795471,
+   "lat": 48.1204999,
+   "lon": 16.5577946,
+   "tags": {
+    "brand": "Relay",
+    "brand:wikidata": "Q3424298",
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Relay",
+    "opening_hours:signed": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "newsagent",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029795635,
+   "lat": 48.119682,
+   "lon": 16.5608436,
+   "tags": {
+    "brand": "Swarovski",
+    "brand:wikidata": "Q611115",
+    "check_date": "2024-09-16",
+    "level": "1",
+    "name": "Swarovski",
+    "shop": "jewelry"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029796241,
+   "lat": 48.1183143,
+   "lon": 16.5670236,
+   "tags": {
+    "amenity": "fast_food",
+    "check_date": "2025-07-21",
+    "diet:vegetarian": "no",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Leberkas-Pepi",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029796242,
+   "lat": 48.1204803,
+   "lon": 16.5577116,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Senses of Austria",
+    "opening_hours:signed": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "no",
+    "shop": "gift",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029796649,
+   "lat": 48.1199079,
+   "lon": 16.5603644,
+   "tags": {
+    "amenity": "atm"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029798324,
+   "lat": 48.1198753,
+   "lon": 16.5608327,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Juice Factory",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029798818,
+   "lat": 48.1205926,
+   "lon": 16.5583932,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "Daily Roast",
+    "opening_hours:signed": "no",
+    "website": "https://www.dailyroast.at"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029798819,
+   "lat": 48.1204734,
+   "lon": 16.5584922,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "name": "Abflug - Departure",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029798935,
+   "lat": 48.1200263,
+   "lon": 16.5608524,
+   "tags": {
+    "check_date": "2024-09-16",
+    "level": "1",
+    "name": "Heinemann",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029798936,
+   "lat": 48.1197658,
+   "lon": 16.5605961,
+   "tags": {
+    "board_type": "public_transport",
+    "information": "board",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029799232,
+   "lat": 48.119922,
+   "lon": 16.5603364,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2025-07-27",
+    "level": "1",
+    "name": "the LaLa",
+    "payment:contactless": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029799568,
+   "lat": 48.1205136,
+   "lon": 16.5587446,
+   "tags": {
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "level": "1",
+    "name": "welcomeshop",
+    "opening_hours:signed": "no",
+    "shop": "clothes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10029800444,
+   "lat": 48.1197395,
+   "lon": 16.5606684,
+   "tags": {
+    "amenity": "restaurant",
+    "check_date": "2024-09-16",
+    "description": "Bar & Bistro",
+    "level": "1",
+    "name": "Zugvogel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10178950817,
+   "lat": 48.1193343,
+   "lon": 16.5646407,
+   "tags": {
+    "amenity": "bar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10178958517,
+   "lat": 48.1192454,
+   "lon": 16.5646564,
+   "tags": {
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10764277809,
+   "lat": 48.0925627,
+   "lon": 16.5834253,
+   "tags": {
+    "tourism": "viewpoint"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10786587105,
+   "lat": 48.1196623,
+   "lon": 16.5644156,
+   "tags": {
+    "addr:city": "Wien-Flughafen",
+    "addr:country": "AT",
+    "addr:housenumber": "3",
+    "addr:postcode": "1300",
+    "addr:street": "Terminal",
+    "branch": "Corso",
+    "brand": "Billa",
+    "brand:wikidata": "Q537781",
+    "check_date": "2026-05-18",
+    "name": "Billa",
+    "opening_hours": "Su-Sa 06:00-22:00",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10786643605,
+   "lat": 48.1191572,
+   "lon": 16.5639845,
+   "tags": {
+    "check_date": "2026-05-18",
+    "level": "0",
+    "name": "ÖBB Ticket Schalter",
+    "name:en": "Train Ticket Counter",
+    "shop": "ticket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10827614278,
+   "lat": 48.1172995,
+   "lon": 16.5699788,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2025-07-15",
+    "indoor": "yes",
+    "vending": "sweets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11007719805,
+   "lat": 48.1213024,
+   "lon": 16.5605672,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Aida",
+    "brand:wikidata": "Q794636",
+    "brand:wikipedia": "de:Aida (Unternehmen)",
+    "cuisine": "coffee_shop;pastry",
+    "name": "Aida",
+    "takeaway": "yes",
+    "website": "https://aida.at/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11136009506,
+   "lat": 48.1204179,
+   "lon": 16.5579362,
+   "tags": {
+    "amenity": "drinking_water",
+    "fee": "no",
+    "indoor": "yes",
+    "man_made": "water_tap",
+    "survey:date": "2024-09-06",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11285225412,
+   "lat": 48.120168,
+   "lon": 16.5572507,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2026-03-11",
+    "indoor": "yes",
+    "level": "1",
+    "vending": "drinks"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11285225413,
+   "lat": 48.1201354,
+   "lon": 16.5573006,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2026-03-11",
+    "indoor": "yes",
+    "level": "1",
+    "vending": "coffee"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11465591857,
+   "lat": 48.1195742,
+   "lon": 16.5638249,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Costa",
+    "brand:wikidata": "Q608845",
+    "cuisine": "coffee_shop",
+    "name": "Costa",
+    "note": "Burger King occupies both rooms and shares the front part of the left room with Costa Coffee, without separation.",
+    "outdoor_seating": "no",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11465595121,
+   "lat": 48.1196062,
+   "lon": 16.5645349,
+   "tags": {
+    "amenity": "vending_machine",
+    "indoor": "yes",
+    "level": "0",
+    "operator": "Billa Corso",
+    "vending": "food;drinks"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11466204949,
+   "lat": 48.1199817,
+   "lon": 16.5618531,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "cash_in": "no",
+    "drive_through": "no",
+    "level": "0",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11466357100,
+   "lat": 48.1197609,
+   "lon": 16.562586,
+   "tags": {
+    "description": "Taxi Transfer Offices by different providers.",
+    "level": "0",
+    "name": "City Transfer Taxi Services",
+    "operator": "various",
+    "shop": "travel_agency"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11466799307,
+   "lat": 48.120292,
+   "lon": 16.5630715,
+   "tags": {
+    "amenity": "vending_machine",
+    "covered": "yes",
+    "indoor": "no",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11466799308,
+   "lat": 48.120219,
+   "lon": 16.563552,
+   "tags": {
+    "amenity": "vending_machine",
+    "covered": "yes",
+    "indoor": "no",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11483366072,
+   "lat": 48.1214171,
+   "lon": 16.5603462,
+   "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11489407646,
+   "lat": 48.1208863,
+   "lon": 16.5606208,
+   "tags": {
+    "amenity": "police",
+    "level": "0",
+    "name": "Polizeistation",
+    "name:en": "Police station",
+    "opening_hours": "24/7",
+    "phone": "+431700732933"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11501057234,
+   "lat": 48.1216731,
+   "lon": 16.5612028,
+   "tags": {
+    "amenity": "parking_entrance",
+    "parking": "underground"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11703399669,
+   "lat": 48.1200163,
+   "lon": 16.5604788,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2024-09-16",
+    "level": "1",
+    "name": "the LaLa"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11828694744,
+   "lat": 48.1203302,
+   "lon": 16.5614979,
+   "tags": {
+    "amenity": "fast_food",
+    "check_date": "2025-07-27",
+    "check_date:opening_hours": "2025-07-27",
+    "cuisine": "sandwich",
+    "fixme": "check if this is at level 1",
+    "level": "0",
+    "name": "Trzesniewski",
+    "opening_hours:signed": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11828694745,
+   "lat": 48.1184425,
+   "lon": 16.5610176,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2024-04-18",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Ottakringer Zapfmeisterei",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11828694746,
+   "lat": 48.1186248,
+   "lon": 16.5609735,
+   "tags": {
+    "amenity": "fast_food",
+    "check_date": "2024-04-18",
+    "level": "1",
+    "name": "Johann Strauss"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11828694747,
+   "lat": 48.1185955,
+   "lon": 16.5614032,
+   "tags": {
+    "check_date": "2024-04-18",
+    "level": "1",
+    "name": "Heinemann Duty Free",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12078399716,
+   "lat": 48.1214242,
+   "lon": 16.5619828,
+   "tags": {
+    "amenity": "waste_basket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12078399717,
+   "lat": 48.1214423,
+   "lon": 16.5619581,
+   "tags": {
+    "amenity": "waste_basket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12078449898,
+   "lat": 48.1213509,
+   "lon": 16.5620373,
+   "tags": {
+    "amenity": "vending_machine",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12078467317,
+   "lat": 48.121359,
+   "lon": 16.5619625,
+   "tags": {
+    "amenity": "bicycle_repair_station",
+    "brand": "ONgineer",
+    "capacity": "2",
+    "opening_hours": "24/7",
+    "service:bicycle:diy": "yes",
+    "service:bicycle:pump": "yes",
+    "service:bicycle:repair": "yes",
+    "service:bicycle:stand": "yes",
+    "service:bicycle:tools": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12078467320,
+   "lat": 48.1213434,
+   "lon": 16.56198,
+   "tags": {
+    "amenity": "charging_station",
+    "capacity": "3",
+    "fee": "no",
+    "motorcar": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12159826602,
+   "lat": 48.1199525,
+   "lon": 16.5572636,
+   "tags": {
+    "amenity": "drinking_water",
+    "fee": "no",
+    "indoor": "yes",
+    "level": "1",
+    "man_made": "water_tap",
+    "survey:date": "2024-09-06",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12174400104,
+   "lat": 48.1185849,
+   "lon": 16.560832,
+   "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "fee": "no",
+    "level": "0"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12424524861,
+   "lat": 48.1246888,
+   "lon": 16.5681087,
+   "tags": {
+    "amenity": "charging_station",
+    "capacity": "2",
+    "covered": "no",
+    "motorcar": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12685223683,
+   "lat": 48.121406,
+   "lon": 16.5603956,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Haferkater"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12800831358,
+   "lat": 48.1181449,
+   "lon": 16.5675974,
+   "tags": {
+    "amenity": "waste_basket",
+    "level": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12925315882,
+   "lat": 48.1211807,
+   "lon": 16.5610997,
+   "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "no",
+    "material": "composite",
+    "seats": "16"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12925315883,
+   "lat": 48.1210787,
+   "lon": 16.5611587,
+   "tags": {
+    "amenity": "bench",
+    "armrest": "no",
+    "backrest": "no",
+    "material": "composite",
+    "seats": "12"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12925315884,
+   "lat": 48.1204936,
+   "lon": 16.5609578,
+   "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "plastic",
+    "seats": "6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12925315885,
+   "lat": 48.1207115,
+   "lon": 16.5611593,
+   "tags": {
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "material": "plastic",
+    "seats": "40"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12977783358,
+   "lat": 48.1174053,
+   "lon": 16.5697183,
+   "tags": {
+    "amenity": "smoking_area",
+    "level": "1 Schengen",
+    "name": "F35"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12977789913,
+   "lat": 48.1192985,
+   "lon": 16.5650937,
+   "tags": {
+    "amenity": "bar",
+    "level": "2",
+    "name": "Austrian *A Lounge (Schengen)",
+    "opening_hours": "Mo-Su 05:30-23:00",
+    "website": "https://www.austrian.com/de/de/lounges-vienna-airport.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12977807298,
+   "lat": 48.1174562,
+   "lon": 16.5697569,
+   "tags": {
+    "amenity": "smoking_area",
+    "level": "1 Schengen",
+    "name": "F34"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13006526223,
+   "lat": 48.1203177,
+   "lon": 16.560139,
+   "tags": {
+    "amenity": "drinking_water",
+    "fountain": "bottle_refill",
+    "indoor": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13006527589,
+   "lat": 48.1202286,
+   "lon": 16.5603323,
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "wheelchair": "limited"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13006612836,
+   "lat": 48.1185019,
+   "lon": 16.5607391,
+   "tags": {
+    "amenity": "drinking_water",
+    "fountain": "bottle_refill",
+    "indoor": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13028365957,
+   "lat": 48.1201405,
+   "lon": 16.5576164,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "check_date": "2025-11-10",
+    "check_date:smoking": "2025-11-10",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Demel",
+    "opening_hours": "11:30-20:00",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061394765,
+   "lat": 48.1193519,
+   "lon": 16.5650134,
+   "tags": {
+    "amenity": "smoking_area",
+    "level": "2.5 Schengen",
+    "name": "in front of SkyLounge"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061867633,
+   "lat": 48.1219853,
+   "lon": 16.56017,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2025-08-10",
+    "vending": "drinks"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13061867634,
+   "lat": 48.1219986,
+   "lon": 16.5601335,
+   "tags": {
+    "amenity": "photo_booth",
+    "brand": "Prontophot",
+    "brand:wikidata": "Q123401542",
+    "check_date": "2025-08-10",
+    "name": "Prontophot"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13230019352,
+   "lat": 48.1208477,
+   "lon": 16.5610863,
+   "tags": {
+    "fixme": "genauer Standort im Terminal",
+    "name": "Ltur",
+    "shop": "travel_agency",
+    "website": "https://www.ltur.com/at/information/shopfinder/l/wien/nordstrasse/1151498"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13230019353,
+   "lat": 48.1209014,
+   "lon": 16.5610287,
+   "tags": {
+    "fixme": "genauer Standort im Terminal",
+    "name": "Travelingo",
+    "shop": "travel_agency"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13293853751,
+   "lat": 48.1178779,
+   "lon": 16.5687977,
+   "tags": {
+    "amenity": "toilets",
+    "check_date": "2025-11-10",
+    "level": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13293900937,
+   "lat": 48.1180307,
+   "lon": 16.5683546,
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "dean&david",
+    "brand:wikidata": "Q66132404",
+    "check_date": "2025-11-10",
+    "cuisine": "salad;sandwich",
+    "name": "dean&david",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13316354007,
+   "lat": 48.1239078,
+   "lon": 16.5566908,
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "bus_stop",
+    "name": "Flughafen Wien Fracht / Parkhaus 8",
+    "public_transport": "platform",
+    "shelter": "separate"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13575053464,
+   "lat": 48.1199296,
+   "lon": 16.5602722,
+   "tags": {
+    "access": "restricted",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "description": "Terminál 1 odlety",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "level": "2",
+    "name": "Vienna Lounge",
+    "opening_hours": "Mo-Su 04:30-22:00",
+    "outdoor_seating": "no",
+    "smoking": "no",
+    "source": "survey",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13633000253,
+   "lat": 48.1180989,
+   "lon": 16.5678835,
+   "tags": {
+    "amenity": "drinking_water",
+    "fountain": "bubbler",
+    "level": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13720792977,
+   "lat": 48.1190821,
+   "lon": 16.5612006,
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "name": "Interchange",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13720792978,
+   "lat": 48.1191466,
+   "lon": 16.5611819,
+   "tags": {
+    "amenity": "atm",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13984896322,
+   "lat": 48.1170182,
+   "lon": 16.5631806,
+   "tags": {
+    "amenity": "fuel",
+    "compressed_air": "no",
+    "fuel:Petrol": "yes",
+    "name": "Fuel VIE",
+    "opening_hours": "24/7"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14100169776,
+   "lat": 48.1198058,
+   "lon": 16.5627489,
+   "tags": {
+    "addr:city": "Wien-Flughafen",
+    "addr:housenumber": "Objekt 115",
+    "addr:postcode": "1300",
+    "addr:street": "Abflugstraße",
+    "amenity": "place_of_worship",
+    "denomination": "sunni;catholic",
+    "name": "Andachtsraum Flughafen Wien",
+    "name:ar": "غرفة الصلاة مطار فيينا",
+    "name:de": "Andachtsraum Flughafen Wien",
+    "religion": "multifaith",
+    "website": "https://viennaairport.com/passagiere/flughafen/andachtsraum"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14232793633,
+   "lat": 48.1213803,
+   "lon": 16.5619703,
+   "tags": {
+    "amenity": "kick-scooter_parking"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14247410371,
+   "lat": 48.1198085,
+   "lon": 16.5616666,
+   "tags": {
+    "addr:city": "Wien-Schwechat Flughafen",
+    "addr:housenumber": "2320",
+    "addr:postcode": "1300",
+    "addr:street": "Einfahrtsstraße",
+    "internet_access": "no",
+    "name": "ZZZLeepAndGO",
+    "tourism": "hotel",
+    "website": "https://www.zzzleepandgo.com/index.php?page=info-vie&dove=MXP&lan1=en"
+   }
+  },
+  {
+   "type": "way",
+   "id": 7971109,
+   "center": {
+    "lat": 48.1198442,
+    "lon": 16.5607053
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "building:material": "glass",
+    "roof:colour": "gray",
+    "roof:shape": "flat",
+    "source": "geoimage"
+   }
+  },
+  {
+   "type": "way",
+   "id": 23772487,
+   "center": {
+    "lat": 48.1223807,
+    "lon": 16.5592552
+   },
+   "tags": {
+    "amenity": "parking",
+    "building": "parking",
+    "building:colour": "silver",
+    "building:levels": "10",
+    "building:material": "concrete",
+    "fee": "yes",
+    "name": "Parkhaus 3",
+    "parking": "multi-storey",
+    "ref": "133",
+    "roof:shape": "flat"
+   }
+  },
+  {
+   "type": "way",
+   "id": 23772513,
+   "center": {
+    "lat": 48.1219269,
+    "lon": 16.5600706
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "yes",
+    "building:levels": "3"
+   }
+  },
+  {
+   "type": "way",
+   "id": 23854598,
+   "center": {
+    "lat": 48.118043,
+    "lon": 16.5673408
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "alt_name": "Skylink",
+    "building": "transportation",
+    "building:colour": "black",
+    "building:levels": "5",
+    "height": "30",
+    "internet_access": "wlan",
+    "layer": "1",
+    "loc_name": "Gates F, G",
+    "name": "Pier Nord",
+    "ref": "118",
+    "roof:shape": "flat",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 29877899,
+   "center": {
+    "lat": 48.1195527,
+    "lon": 16.5632864
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "alt_name": "Skylink;Vienna Airport Terminal 3",
+    "building": "transportation",
+    "building:colour": "black",
+    "building:levels": "4",
+    "height": "25",
+    "name": "Terminal 3 (check-in)",
+    "ref": "115",
+    "roof:colour": "dimgray",
+    "roof:shape": "flat",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 30170597,
+   "center": {
+    "lat": 48.1291277,
+    "lon": 16.5356684
+   },
+   "tags": {
+    "addr:city": "Wien-Flughafen",
+    "addr:country": "AT",
+    "addr:postcode": "1300",
+    "addr:street": "Niki Lauda Allee",
+    "aeroway": "terminal",
+    "building": "yes",
+    "name": "General Aviation Center",
+    "ref": "140",
+    "short_name": "GAC"
+   }
+  },
+  {
+   "type": "way",
+   "id": 30171952,
+   "center": {
+    "lat": 48.1213248,
+    "lon": 16.5613243
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building:levels": "2",
+    "building:part": "yes",
+    "fixme": "probably nonstandard height (more than 6 meters)",
+    "name": "Terminal 1A (check-in)",
+    "roof:colour": "gray",
+    "roof:material": "metal"
+   }
+  },
+  {
+   "type": "way",
+   "id": 30171955,
+   "center": {
+    "lat": 48.1203878,
+    "lon": 16.5642019
+   },
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "motorcycle": "no",
+    "name": "P K3",
+    "name:en": "Bus Station Airport Vienna",
+    "parking": "surface",
+    "source": "Bing",
+    "surface": "asphalt",
+    "trailer": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 75732093,
+   "center": {
+    "lat": 48.1045818,
+    "lon": 16.5592147
+   },
+   "tags": {
+    "addr:city": "Schwechat",
+    "addr:country": "AT",
+    "addr:postcode": "1300",
+    "aerodrome": "international",
+    "aerodrome:type": "public",
+    "aeroway": "aerodrome",
+    "city_served": "Wien",
+    "ele": "183",
+    "iata": "VIE",
+    "icao": "LOWW",
+    "int_name": "Vienna International Airport",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "internet_access:ssid": "WirelessViennaAirport",
+    "name": "Vienna Airport",
+    "name:be": "Аэрапорт Вена-Швехат",
+    "name:cs": "Letiště Vídeň",
+    "name:de": "Flughafen Wien-Schwechat",
+    "name:en": "Vienna International Airport",
+    "name:eo": "Flughaveno Vieno",
+    "name:es": "Aeropuerto de Viena-Schwechat",
+    "name:et": "Viini rahvusvaheline lennujaam",
+    "name:eu": "Vienako nazioarteko aireportua",
+    "name:fi": "Wienin kansainvälinen lentoasema",
+    "name:fr": "Aéroport de Vienne-Schwechat",
+    "name:hr": "Zračna luka Beč",
+    "name:hu": "Bécs-Schwechati nemzetközi repülőtér",
+    "name:id": "Bandar Udara Internasional Wina",
+    "name:it": "Aeroporto di Vienna-Schwechat",
+    "name:ja": "ウィーン国際空港",
+    "name:ko": "빈 공항",
+    "name:mk": "Аеродром Виена",
+    "name:ml": "വിയന്ന അന്താരാഷ്ട്ര വിമാനത്താവളം",
+    "name:nl": "Luchthaven Wenen",
+    "name:pl": "Port lotniczy Wiedeń-Schwechat",
+    "name:pt": "Aeroporto Internacional de Viena",
+    "name:ro": "Aeroportul Internațional Viena",
+    "name:ru": "Венский международный аэропорт",
+    "name:sk": "Letisko Viedeň-Schwechat",
+    "name:sl": "Mednarodno letališče Dunaj",
+    "name:sr": "Аеродром Беч",
+    "name:tr": "Viyana Uluslararası Havalimanı",
+    "name:uk": "Віденський міжнародний аеропорт",
+    "name:vi": "Sân bay quốc tế Viên",
+    "name:zh": "維也納國際機場",
+    "nat_name": "Wien Schwechat",
+    "operator": "Flughafen Wien AG",
+    "passengers": "21100000",
+    "ref": "VIE",
+    "reg_name": "Schwechat",
+    "short_name:pl": "Wiedeń Schwechat",
+    "website": "https://www.viennaairport.com/",
+    "wikidata": "Q32999",
+    "wikipedia": "de:Flughafen Wien-Schwechat"
+   }
+  },
+  {
+   "type": "way",
+   "id": 95164992,
+   "center": {
+    "lat": 48.1135074,
+    "lon": 16.5748251
+   },
+   "tags": {
+    "amenity": "fire_station",
+    "building": "yes",
+    "building:colour": "gray",
+    "building:levels": "2",
+    "fire_station:type": "airport",
+    "name": "Feuerwehr 2",
+    "operator": "Flughafen Wien AG"
+   }
+  },
+  {
+   "type": "way",
+   "id": 136991746,
+   "center": {
+    "lat": 48.1209484,
+    "lon": 16.5577431
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "yes",
+    "building:colour": "black",
+    "building:levels": "2",
+    "ref": "838",
+    "roof:colour": "silver",
+    "source": "geoimage"
+   }
+  },
+  {
+   "type": "way",
+   "id": 137857242,
+   "center": {
+    "lat": 48.1208438,
+    "lon": 16.5595891
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "yes",
+    "building:levels": "5"
+   }
+  },
+  {
+   "type": "way",
+   "id": 166205887,
+   "center": {
+    "lat": 48.1209597,
+    "lon": 16.560696
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "building:colour": "silver",
+    "building:levels": "3",
+    "building:material": "glass",
+    "fixme": "these building parts need height tags added so they match better the Terminal 3 building",
+    "name": "Terminal 1 (check-in)",
+    "ref": "105"
+   }
+  },
+  {
+   "type": "way",
+   "id": 166205891,
+   "center": {
+    "lat": 48.1202074,
+    "lon": 16.5613376
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "building:colour": "silver",
+    "building:levels": "4",
+    "building:material": "glass",
+    "height": "15",
+    "name": "Terminal 2",
+    "ref": "102",
+    "roof:shape": "flat",
+    "source": "geoimage",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 220393067,
+   "center": {
+    "lat": 48.1243872,
+    "lon": 16.5476758
+   },
+   "tags": {
+    "amenity": "fire_station",
+    "building": "fire_station",
+    "fire_station:type": "airport",
+    "name": "Feuerwehr 1",
+    "operator": "Flughafen Wien AG"
+   }
+  },
+  {
+   "type": "way",
+   "id": 220393069,
+   "center": {
+    "lat": 48.1186957,
+    "lon": 16.5610399
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "building:colour": "gray",
+    "building:levels": "3",
+    "height": "16",
+    "loc_name": "Gates D",
+    "name": "Pier Ost",
+    "ref": "108",
+    "roof:colour": "lightgrey",
+    "roof:material": "gravel"
+   }
+  },
+  {
+   "type": "way",
+   "id": 327952068,
+   "center": {
+    "lat": 48.1214042,
+    "lon": 16.5621499
+   },
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "layer": "-2",
+    "lit": "yes",
+    "name": "Flughafen Wien",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3",
+    "surveillance": "indoor",
+    "tactile_paving": "yes",
+    "train": "yes",
+    "tunnel": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 341130069,
+   "center": {
+    "lat": 48.1216415,
+    "lon": 16.560305
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "bridge",
+    "building:levels": "2",
+    "building:min_level": "1",
+    "layer": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 461197872,
+   "center": {
+    "lat": 48.120361,
+    "lon": 16.5646245
+   },
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "layer": "-2",
+    "lit": "yes",
+    "name": "Flughafen Wien",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3",
+    "surface": "paved",
+    "surveillance": "indoor",
+    "tactile_paving": "yes",
+    "train": "yes",
+    "tunnel": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495253345,
+   "center": {
+    "lat": 48.1217461,
+    "lon": 16.5612173
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "parking": "surface"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495253431,
+   "center": {
+    "lat": 48.1215255,
+    "lon": 16.5621594
+   },
+   "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "lit": "yes",
+    "name": "Charterbus Terminal",
+    "public_transport": "station",
+    "surface": "concrete",
+    "vehicle": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495253450,
+   "center": {
+    "lat": 48.1213414,
+    "lon": 16.5615532
+   },
+   "tags": {
+    "amenity": "parking",
+    "fee": "yes",
+    "level": "1",
+    "name": "P K1",
+    "parking": "rooftop"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495253459,
+   "center": {
+    "lat": 48.1209846,
+    "lon": 16.5616075
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "yes",
+    "building:levels": "2",
+    "ref": "113",
+    "roof:shape": "flat"
+   }
+  },
+  {
+   "type": "way",
+   "id": 495253474,
+   "center": {
+    "lat": 48.120259,
+    "lon": 16.5580599
+   },
+   "tags": {
+    "aeroway": "terminal",
+    "building": "transportation",
+    "building:colour": "gray",
+    "building:levels": "3",
+    "height": "16",
+    "internet_access": "wlan",
+    "loc_name": "Gates C",
+    "name": "Pier West",
+    "ref": "109",
+    "roof:colour": "lightgrey",
+    "roof:levels": "0",
+    "roof:material": "gravel",
+    "roof:shape": "many"
+   }
+  },
+  {
+   "type": "way",
+   "id": 641010693,
+   "center": {
+    "lat": 48.1256254,
+    "lon": 16.5666073
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "note": "Abstellplatz/Tankstationen der Flughafenbusse (Cobus des Flughafen Wien)",
+    "operator": "Flughafen Wien",
+    "parking": "surface",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367623,
+   "center": {
+    "lat": 48.119764,
+    "lon": 16.5615936
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "female": "yes",
+    "indoor": "room",
+    "level": "0",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367624,
+   "center": {
+    "lat": 48.1197419,
+    "lon": 16.5615572
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367625,
+   "center": {
+    "lat": 48.1197206,
+    "lon": 16.5615225
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "male": "yes",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367626,
+   "center": {
+    "lat": 48.1196475,
+    "lon": 16.5623223
+   },
+   "tags": {
+    "check_date": "2026-05-18",
+    "indoor": "room",
+    "information": "office",
+    "level": "0",
+    "name": "Lost & Found",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367627,
+   "center": {
+    "lat": 48.1190744,
+    "lon": 16.5643678
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "female": "yes",
+    "indoor": "room",
+    "level": "0",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367628,
+   "center": {
+    "lat": 48.1191062,
+    "lon": 16.5643018
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367629,
+   "center": {
+    "lat": 48.1191274,
+    "lon": 16.5642419
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "male": "yes",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367630,
+   "center": {
+    "lat": 48.1193328,
+    "lon": 16.5638253
+   },
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "email": "service@interchange.co.at",
+    "indoor": "room",
+    "level": "0",
+    "name": "Interchange",
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "phone": "+43 1 7007 39514"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367632,
+   "center": {
+    "lat": 48.1193326,
+    "lon": 16.5634374
+   },
+   "tags": {
+    "indoor": "room",
+    "information": "office",
+    "level": "0",
+    "name": "Info Gepäckhalle",
+    "opening_hours": "06:30-22:45",
+    "phone": "+43 1 70070",
+    "tourism": "information"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367634,
+   "center": {
+    "lat": 48.1197078,
+    "lon": 16.564801
+   },
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "female": "yes",
+    "indoor": "room",
+    "level": "0",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367635,
+   "center": {
+    "lat": 48.1196927,
+    "lon": 16.5647338
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367636,
+   "center": {
+    "lat": 48.1197471,
+    "lon": 16.5647559
+   },
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "male": "yes",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367638,
+   "center": {
+    "lat": 48.1195575,
+    "lon": 16.5627613
+   },
+   "tags": {
+    "indoor": "area",
+    "level": "0",
+    "name": "sim local",
+    "shop": "mobile_phone"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367639,
+   "center": {
+    "lat": 48.1193882,
+    "lon": 16.563824
+   },
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "check_date": "2023-12-29",
+    "email": "service@interchange.co.at",
+    "indoor": "room",
+    "level": "0",
+    "name": "Interchange",
+    "opening_hours": "Mo-Su 05:00-23:00",
+    "phone": "+43 1 7007 39514"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367640,
+   "center": {
+    "lat": 48.119727,
+    "lon": 16.5621846
+   },
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "check_date": "2023-12-29",
+    "email": "service@interchange.co.at",
+    "indoor": "room",
+    "level": "0",
+    "name": "Interchange",
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "phone": "+43 1 7007 39514"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367641,
+   "center": {
+    "lat": 48.1200565,
+    "lon": 16.56193
+   },
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "cuisine": "coffee_shop",
+    "indoor": "room",
+    "level": "0",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367643,
+   "center": {
+    "lat": 48.120127,
+    "lon": 16.5621022
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "changing_table:location": "wheelchair_toilet",
+    "check_date": "2023-03-21",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "male": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367644,
+   "center": {
+    "lat": 48.1200763,
+    "lon": 16.5620143
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "female": "yes",
+    "indoor": "room",
+    "level": "0",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367645,
+   "center": {
+    "lat": 48.1200223,
+    "lon": 16.5621933
+   },
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2023-12-29",
+    "contact:email": "office.htm.wien@admiral.at",
+    "contact:phone": "+43 1 7007 32811",
+    "contact:website": "https://www.admiral.ag/filialen/detail/id/137/",
+    "indoor": "room",
+    "level": "0",
+    "name": "Cafe Admiral",
+    "opening_hours": "06:00-24:00",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367646,
+   "center": {
+    "lat": 48.1199716,
+    "lon": 16.5624065
+   },
+   "tags": {
+    "brand": "Bipa",
+    "brand:wikidata": "Q864933",
+    "brand:wikipedia": "de:Bipa",
+    "check_date:opening_hours": "2023-09-23",
+    "contact:email": "bipa@bipa.at",
+    "contact:phone": "+43 1 700739506",
+    "contact:website": "https://www.bipa.at",
+    "indoor": "room",
+    "level": "0",
+    "name": "Bipa",
+    "opening_hours": "06:00-22:00",
+    "shop": "chemist",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367647,
+   "center": {
+    "lat": 48.1198822,
+    "lon": 16.5624168
+   },
+   "tags": {
+    "amenity": "pub",
+    "indoor": "room",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Zapfmeisterei",
+    "operator": "Ottakringer"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367651,
+   "center": {
+    "lat": 48.1196237,
+    "lon": 16.5636509
+   },
+   "tags": {
+    "brand": "Anker",
+    "brand:wikidata": "Q557116",
+    "brand:wikipedia": "de:Ankerbrot",
+    "check_date": "2026-05-18",
+    "contact:phone": "+43 1 7007 39510",
+    "contact:website": "https://www.ankerbrot.at",
+    "indoor": "room",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "level": "0",
+    "name": "Anker",
+    "opening_hours": "05:00-24:00",
+    "shop": "bakery"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367652,
+   "center": {
+    "lat": 48.1196807,
+    "lon": 16.5633951
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "indoor": "room",
+    "level": "0",
+    "name": "Wolfgang Puck Kitchen and Bar"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367653,
+   "center": {
+    "lat": 48.1196976,
+    "lon": 16.5630376
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "dean&david",
+    "brand:wikidata": "Q66132404",
+    "cuisine": "salad;sandwich",
+    "drive_through": "no",
+    "indoor": "room",
+    "level": "0",
+    "name": "dean&david",
+    "opening_hours": "Mo-Su 06:30-20:00",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 686367655,
+   "center": {
+    "lat": 48.1197432,
+    "lon": 16.5628263
+   },
+   "tags": {
+    "brand": "Relay",
+    "brand:wikidata": "Q3424298",
+    "check_date": "2026-05-18",
+    "indoor": "room",
+    "level": "0",
+    "name": "Relay",
+    "shop": "newsagent"
+   }
+  },
+  {
+   "type": "way",
+   "id": 688744757,
+   "center": {
+    "lat": 48.1201224,
+    "lon": 16.562039
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "indoor": "room",
+    "level": "0",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506146,
+   "center": {
+    "lat": 48.1194336,
+    "lon": 16.5646161
+   },
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "indoor": "room",
+    "level": "1",
+    "male": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506147,
+   "center": {
+    "lat": 48.1194016,
+    "lon": 16.564466
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "female": "yes",
+    "indoor": "room",
+    "level": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506148,
+   "center": {
+    "lat": 48.1194099,
+    "lon": 16.5646045
+   },
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "indoor": "room",
+    "level": "1",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506149,
+   "center": {
+    "lat": 48.1193839,
+    "lon": 16.564484
+   },
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "changing_table:location": "wheelchair_toilet",
+    "check_date": "2023-03-24",
+    "fee": "no",
+    "indoor": "room",
+    "level": "1",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506155,
+   "center": {
+    "lat": 48.1192207,
+    "lon": 16.5648347
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "bar": "yes",
+    "check_date": "2023-07-19",
+    "cuisine": "italian",
+    "indoor": "area",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Jamie Oliver's Bar",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506156,
+   "center": {
+    "lat": 48.1193942,
+    "lon": 16.5648247
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "check_date": "2026-11-23",
+    "indoor": "area",
+    "level": "1",
+    "name": "Jamie's Deli",
+    "opening_hours": "05:00-21:30"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699506157,
+   "center": {
+    "lat": 48.1193432,
+    "lon": 16.5650513
+   },
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "italian",
+    "indoor": "area",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Jamie's Italian",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1238157939,
+   "center": {
+    "lat": 48.1217503,
+    "lon": 16.5603337
+   },
+   "tags": {
+    "amenity": "motorcycle_parking",
+    "covered": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1242214941,
+   "center": {
+    "lat": 48.1206629,
+    "lon": 16.5628114
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date:opening_hours": "2023-12-17",
+    "diet:halal": "yes",
+    "indoor_seating": "no",
+    "name": "Wiener Würstelstand",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1301004681,
+   "center": {
+    "lat": 48.1198235,
+    "lon": 16.5637318
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "name": "P K4",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1301004682,
+   "center": {
+    "lat": 48.1199467,
+    "lon": 16.5648259
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "name": "P K4",
+    "orientation": "parallel",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1301004683,
+   "center": {
+    "lat": 48.1199424,
+    "lon": 16.5633079
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "name": "P K4",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1301004684,
+   "center": {
+    "lat": 48.1200142,
+    "lon": 16.5645467
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "name": "P K4",
+    "orientation": "parallel",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1302361641,
+   "center": {
+    "lat": 48.120602,
+    "lon": 16.5615017
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1302361642,
+   "center": {
+    "lat": 48.1204879,
+    "lon": 16.5618481
+   },
+   "tags": {
+    "amenity": "parking",
+    "charge": "10 minutes free",
+    "fee": "yes",
+    "fixme": "update charge values",
+    "layer": "1",
+    "level": "1",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "source": "Bing",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1304262800,
+   "center": {
+    "lat": 48.121356,
+    "lon": 16.5619556
+   },
+   "tags": {
+    "amenity": "bicycle_parking",
+    "area": "yes",
+    "bicycle_parking": "building",
+    "capacity": "28",
+    "lit": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1352994788,
+   "center": {
+    "lat": 48.1217651,
+    "lon": 16.5603761
+   },
+   "tags": {
+    "amenity": "bicycle_parking",
+    "bicycle_parking": "stands",
+    "capacity": "16",
+    "informal": "yes",
+    "material": "stainless_steel"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1451952912,
+   "center": {
+    "lat": 48.1295733,
+    "lon": 16.541049
+   },
+   "tags": {
+    "bench": "yes",
+    "bus": "yes",
+    "highway": "platform",
+    "name": "Flughafen Wien Mazur Parkplatz",
+    "public_transport": "platform",
+    "shelter": "separate"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774308,
+   "center": {
+    "lat": 48.1201105,
+    "lon": 16.5646341
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774309,
+   "center": {
+    "lat": 48.1200862,
+    "lon": 16.5644893
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774310,
+   "center": {
+    "lat": 48.1200374,
+    "lon": 16.5640146
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774311,
+   "center": {
+    "lat": 48.1200343,
+    "lon": 16.5638303
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774312,
+   "center": {
+    "lat": 48.1200963,
+    "lon": 16.5632323
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1465774313,
+   "center": {
+    "lat": 48.1201292,
+    "lon": 16.5630908
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "disabled"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 4586208,
+   "center": {
+    "lat": 48.1208563,
+    "lon": 16.5632389
+   },
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "Flughafen Wien",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1;2",
+    "shelter": "yes",
+    "surface": "paved",
+    "surveillance": "indoor",
+    "tactile_paving": "yes",
+    "train": "yes",
+    "tunnel": "yes",
+    "type": "multipolygon",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6336527,
+   "center": {
+    "lat": 48.1251149,
+    "lon": 16.5538964
+   },
+   "tags": {
+    "colour": "#d01d3e",
+    "colour:text": "#3f429b",
+    "description": "Bus airport shuttle: Ankunft (Bus-Steig 1) => Mazur Parkplatz",
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus airport shuttle: Flughafen Wien Busterminal => Mazur Parkplatz",
+    "operator": "Blaguss",
+    "public_transport:version": "2",
+    "ref": "as",
+    "route": "bus",
+    "to": "Flughafen Wien Mazur Parkplatz",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6336528,
+   "center": {
+    "lat": 48.125003,
+    "lon": 16.5531805
+   },
+   "tags": {
+    "colour": "#d01d3e",
+    "colour:text": "#3f429b",
+    "description": "Bus airport shuttle: Mazur Parkplatz => Ankunft (Bus-Steig 1)",
+    "from": "Flughafen Wien Mazur Parkplatz",
+    "name": "Bus airport shuttle: Mazur Parkplatz => Flughafen Wien Busterminal",
+    "operator": "Blaguss",
+    "public_transport:version": "2",
+    "ref": "as",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6342766,
+   "center": {
+    "lat": 48.0440673,
+    "lon": 16.5124297
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 222: Flughafen Wien Busterminal => Ebreichsdorf Georg-Drasche-Siedlung",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss;k&k Busreisen",
+    "public_transport:version": "2",
+    "ref": "222",
+    "route": "bus",
+    "to": "Ebreichsdorf Georg-Drasche-Siedlung",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6342968,
+   "center": {
+    "lat": 48.0440673,
+    "lon": 16.5122759
+   },
+   "tags": {
+    "from": "Ebreichsdorf Georg-Drasche-Siedlung",
+    "name": "Bus 222: Ebreichsdorf Georg-Drasche-Siedlung => Unterwaltersdorf Gymnasium => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss;k&k Busreisen",
+    "public_transport:version": "2",
+    "ref": "222",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Unterwaltersdorf Gymnasium"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6343033,
+   "center": {
+    "lat": 48.0737947,
+    "lon": 16.4635559
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 221: Flughafen Wien Busterminal => Guntramsdorf Lokalbahn",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "221",
+    "route": "bus",
+    "to": "Guntramsdorf Lokalbahn",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6343083,
+   "center": {
+    "lat": 48.0809077,
+    "lon": 16.5527219
+   },
+   "tags": {
+    "from": "Gramatneusiedl Bahnhof",
+    "name": "Bus 221: Gramatneusiedl Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "221",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6343084,
+   "center": {
+    "lat": 48.0995622,
+    "lon": 16.5714332
+   },
+   "tags": {
+    "from": "Rauchenwarth Kirchenplatz",
+    "name": "Bus 221: Rauchenwarth Kirchenplatz => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "221",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6705753,
+   "center": {
+    "lat": 48.0330618,
+    "lon": 16.7089053
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 273: Flughafen Wien Busterminal => Fischamend Bahnhof => Neusiedl am See Pannonia Shopping Park => Neusiedl am See Schulzentrum",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Neusiedl am See Schulzentrum",
+    "type": "route",
+    "via": "Fischamend Bahnhof;Neusiedl am See Pannonia Shopping Park"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6706095,
+   "center": {
+    "lat": 48.0351191,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Schulzentrum",
+    "name": "Bus 273: Neusiedl am See Schulzentrum => Neusiedl am See Pannonia Shopping Park => Fischamend Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park;Fischamend Bahnhof"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9227796,
+   "center": {
+    "lat": 50.8361205,
+    "lon": 13.1781312
+   },
+   "tags": {
+    "brand": "Flixbus",
+    "brand:wikidata": "Q15712258",
+    "description": "The start, end, and stop locations have not been verified. This route may be out of service for an extended period and may not match the actual route (2026)",
+    "from": "Wien, Flughafen Schwechat",
+    "name": "Flixbus N66: Wien, Flughafen Schwechat => Hamburg ZOB",
+    "name:cs": "Flixbus N66: Vídeň, letiště Schwechat => Hamburk centrální autobusové nádraží",
+    "name:de": "Flixbus N66: Wien, Flughafen Schwechat => Hamburg ZOB",
+    "network": "Flixbus",
+    "network:website": "https://www.flixbus.de/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Fuhrmann Reisedienst",
+    "public_transport:version": "2",
+    "ref": "N66",
+    "route": "bus",
+    "service": "long_distance",
+    "to": "Hamburg ZOB",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9331466,
+   "center": {
+    "lat": 49.6083251,
+    "lon": 17.5623753
+   },
+   "tags": {
+    "from": "Wrocław, dworzec autobusowy",
+    "name": "Flixbus 919: Wrocław, dworzec autobusowy => Wien, Flughafen Schwechat",
+    "name:cs": "Flixbus 919: Vratislav, autobusové nádraží => Vídeň, letiště Schwechat",
+    "name:de": "Flixbus 919: Breslau, Busbahnhof => Wien, Flughafen Schwechat",
+    "name:pl": "Flixbus 919: Wrocław, dworzec autobusowy => Wiedeń, lotnisko Schwechat",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Gumdrop",
+    "public_transport:version": "2",
+    "ref": "919",
+    "route": "bus",
+    "to": "Wien, Flughafen Schwechat",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9331467,
+   "center": {
+    "lat": 49.6083251,
+    "lon": 17.5677162
+   },
+   "tags": {
+    "from": "Wien, Flughafen Schwechat",
+    "name": "Flixbus 919: Wien, Flughafen Schwechat => Wrocław, dworzec autobusowy",
+    "name:cs": "Flixbus 919: Vídeň, letiště Schwechat => Wroclaw, autobusové nádraží",
+    "name:de": "Flixbus 919: Wien, Flughafen Schwechat => Breslau, Busbahnhof",
+    "name:pl": "Flixbus 919: Wiedeń, lotnisko Schwechat => Wrocław, dworzec autobusowy",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Gumdrop",
+    "public_transport:version": "2",
+    "ref": "919",
+    "route": "bus",
+    "to": "Wrocław, dworzec autobusowy",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9333653,
+   "center": {
+    "lat": 48.1331754,
+    "lon": 17.2318589
+   },
+   "tags": {
+    "from": "Kraków, dworzec autobusowy MDA",
+    "name": "Flixbus 917: Kraków, dworzec autobusowy MDA => Ljubljana, avtobusna postaja",
+    "name:de": "Flixbus 917: Krakau, Busbahnhof MDA => Ljubljana, Busbahnhof",
+    "name:pl": "Flixbus 917: Kraków, dworzec autobusowy MDA => Ljubljana, dworzec autobusowy",
+    "name:sk": "Flixbus 917: Krakov, autobusová stanica MDA => Ľubľana, autobusová stanica",
+    "name:sl": "Flixbus 917: Krakov, avtobusna postaja MDA => Ljubljana, avtobusna postaja",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Vincek",
+    "public_transport:version": "2",
+    "ref": "917",
+    "route": "bus",
+    "to": "Ljubljana, avtobusna postaja",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9333762,
+   "center": {
+    "lat": 48.1319381,
+    "lon": 17.2314865
+   },
+   "tags": {
+    "from": "Ljubljana, avtobusna postaja",
+    "name": "Flixbus 917: Ljubljana, avtobusna postaja => Kraków, dworzec autobusowy MDA",
+    "name:de": "Flixbus 917: Ljubljana, Busbahnhof => Krakau, Busbahnhof MDA",
+    "name:pl": "Flixbus 917: Ljubljana, dworzec autobusowy => Kraków, dworzec autobusowy MDA",
+    "name:sk": "Flixbus 917: Ľubľana, autobusová stanica => Krakov, autobusová stanica MDA",
+    "name:sl": "Flixbus 917: => Krakov, avtobusna postaja MDA",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "note": "detour Žilina Kysucká",
+    "operator": "Vincek",
+    "public_transport:version": "2",
+    "ref": "917",
+    "route": "bus",
+    "to": "Kraków, dworzec autobusowy MDA",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9334322,
+   "center": {
+    "lat": 47.8045817,
+    "lon": 17.8183811
+   },
+   "tags": {
+    "description": "Parndorf Outlet Center wird nur einmal am Tag bedient, der Wiener Hauptbahnhof nur morgens und abends",
+    "description:hu": "A Parndorf Outlet Center-et naponta egyszer, a bécsi központi pályaudvar csak reggel és este szolgálják fel",
+    "from": "Wien, Hbf. (International Busterminal)",
+    "name": "Flixbus 902: Wien, Hbf. (International Busterminal) => Budapest, Repülőtér",
+    "name:de": "Flixbus 902: Wien, Hbf. (International Busterminal) => Budapest, Flughafen",
+    "name:hu": "Flixbus 902: Bécs, főpályaudvar (International Busterminal) => Budapest, Repülőtér",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Blaguss/Volanbusz Zrt. Hungary; Blaguss Agora",
+    "public_transport:version": "2",
+    "ref": "902",
+    "route": "bus",
+    "to": "Budapest, Repülőtér",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9334324,
+   "center": {
+    "lat": 47.8063564,
+    "lon": 17.8177578
+   },
+   "tags": {
+    "description": "Parndorf Outlet Center wird nur einmal am Tag bedient, der Wiener Hauptbahnho nur zwischen 16:20 und 00:55 Uhr.f",
+    "description:hu": "A Parndorf Outlet Center-et naponta egyszer, a bécsi főpályaudvar csak 16:20 és 00:55 között szolgálják fel.",
+    "from": "Budapest, Repülőtér",
+    "name": "Flixbus 902: Budapest, Repülőtér => Wien, Hbf. (International Busterminal)",
+    "name:de": "Flixbus 902: Budapest, Flughafen => Wien, Hbf. (International Busterminal)",
+    "name:hu": "Flixbus 902: Budapest, Airport => Bécs, főpályaudvar (nemzetközi busterminál)",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Blaguss/Volanbusz Zrt. Hungary; Blaguss Agora",
+    "public_transport:version": "2",
+    "ref": "902",
+    "route": "bus",
+    "to": "Wien, Hbf. (International Busterminal)",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9337248,
+   "center": {
+    "lat": 48.1077602,
+    "lon": 16.8041337
+   },
+   "tags": {
+    "from": "Bratislava, Flughafen",
+    "name": "Flixbus 901: Bratislava, Flughafen => Wien Erdberg, Busterminal VIB",
+    "name:de": "Flixbus 901: Bratislava, Flughafen => Wien Erdberg, Busterminal VIB",
+    "name:sk": "Flixbus 901: Bratislava, letisko => Viedeň Erdberg, autobusový terminál VIB",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Blaguss Slovakia s.r.o",
+    "public_transport:version": "2",
+    "ref": "901",
+    "route": "bus",
+    "to": "Wien Erdberg, Busterminal VIB",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9337249,
+   "center": {
+    "lat": 48.1056855,
+    "lon": 16.8043252
+   },
+   "tags": {
+    "from": "Wien Erdberg, Busterminal VIB",
+    "name": "Flixbus 901: Wien Erdberg, Busterminal VIB => Bratislava, Flughafen",
+    "name:de": "Flixbus 901: Wien Erdberg, Busterminal VIB => Bratislava, Flughafen",
+    "name:sk": "Flixbus 901: Viedeň Erdberg, autobusový terminál VIB => Bratislava, letisko",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Blaguss Slovakia s.r.o",
+    "public_transport:version": "2",
+    "ref": "901",
+    "route": "bus",
+    "to": "Bratislava, Flughafen",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9337355,
+   "center": {
+    "lat": 48.1573302,
+    "lon": 16.4873139
+   },
+   "tags": {
+    "from": "Flughafen Wien, Schwechat",
+    "name": "Flixbus K472 (Blaguss Air Liner): Flughafen Wien, Schwechat => Wien Erdberg, Busterminal VIB",
+    "network": "Flixbus",
+    "network:website": "https://www.flixbus.at/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Blaguss GmbH",
+    "public_transport:version": "2",
+    "ref": "K472",
+    "route": "bus",
+    "to": "Wien Erdberg, Busterminal VIB",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9337356,
+   "center": {
+    "lat": 48.155601,
+    "lon": 16.4863898
+   },
+   "tags": {
+    "from": "Wien Erdberg, Busterminal VIB",
+    "name": "Flixbus K472 (Blaguss Air Liner): Wien Erdberg, Busterminal VIB => Flughafen Wien, Schwechat",
+    "network": "Flixbus",
+    "network:website": "https://www.flixbus.at/",
+    "network:wikidata": "Q15712258",
+    "operator": "Blaguss GmbH",
+    "public_transport:version": "2",
+    "ref": "K472",
+    "route": "bus",
+    "to": "Flughafen Wien, Schwechat",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9386914,
+   "center": {
+    "lat": 49.1150239,
+    "lon": 19.6742392
+   },
+   "tags": {
+    "description": "Start, end, and stop locations have not been verified. This route may be out of service long-term and may not match the actual route (2026)",
+    "from": "Medyka Granica",
+    "legacy": "1",
+    "name": "Flixbus N1291: Medyka Granica => Wien Erdberg, Busterminal VIB",
+    "name:de": "Flixbus N1291: Medyka Granica => Wien Erdberg, Busterminal VIB",
+    "name:pl": "Flixbus N1291: Medyka Granica => Wiedeń Erdberg, dworzec autobusowy VIB",
+    "name:sk": "Flixbus N1291: Medyka Granica => Viedeň Erdberg, autobusový terminál VIB",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "note": "detour Žilina Kysucká",
+    "operator": "TPO Pasztuscak;Polskibus",
+    "public_transport:version": "2",
+    "ref": "N1291",
+    "route": "bus",
+    "to": "Wien Erdberg, Busterminal VIB",
+    "type": "route",
+    "website": "https://www.flixbus.at"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9386915,
+   "center": {
+    "lat": 49.1134653,
+    "lon": 19.6748782
+   },
+   "tags": {
+    "from": "Wien Erdberg, Busterminal VIB",
+    "legacy": "1",
+    "name": "Flixbus N1291: Wien Erdberg, dworzec autobusowy VIB => Medyka Granica",
+    "name:de": "Flixbus N1291: Wien Erdberg, Busterminal VIB => Medyka Granica",
+    "name:pl": "Flixbus N1291: Wiedeń Erdberg, dworzec autobusowy VIB => Medyka Granica",
+    "name:sk": "Flixbus N1291: Viedeň Erdberg, autobusová stanica VIB => Medyka Granica",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "TPO Pasztuscak;Polskibus",
+    "public_transport:version": "2",
+    "ref": "N1291",
+    "route": "bus",
+    "to": "Medyka Granica",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9445741,
+   "center": {
+    "lat": 50.8361879,
+    "lon": 13.1775137
+   },
+   "tags": {
+    "from": "Hamburg ZOB",
+    "name": "Flixbus N66: Hamburg ZOB => Wien, Flughafen Schwechat",
+    "name:cs": "Flixbus N66: Hamburk centrální autobusové nádraží => Vídeň, letiště Schwechat",
+    "name:de": "Flixbus N66: Hamburg ZOB => Wien, Flughafen Schwechat",
+    "network": "Flixbus",
+    "network:website": "https://www.flixbus.de/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Fuhrmann Reisedienst",
+    "public_transport:version": "2",
+    "ref": "N66",
+    "route": "bus",
+    "to": "Wien, Flughafen Schwechat",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9522506,
+   "center": {
+    "lat": 48.1056855,
+    "lon": 16.7851959
+   },
+   "tags": {
+    "from": "Wien, Hbf. (International Busterminal)",
+    "name": "Flixbus 901a: Wien, Hbf. (International Busterminal) => Bratislava, Letisko",
+    "name:de": "Flixbus 901a: Wien, Hbf. (International Busterminal) => Bratislava, Flughafen",
+    "name:sk": "Flixbus 901a: Viedeň, hlavná železničná stanica (International Busterminal) => Bratislava, Letisko",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "901a",
+    "route": "bus",
+    "to": "Bratislava, Letisko",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9522507,
+   "center": {
+    "lat": 48.1077602,
+    "lon": 16.7856511
+   },
+   "tags": {
+    "from": "Bratislava, Letisko",
+    "name": "Flixbus 901a: Bratislava, Letisko => Wien, Hbf. (International Busterminal)",
+    "name:de": "Flixbus 901a: Bratislava, Flughafen => Wien, Hbf. (International Busterminal)",
+    "name:sk": "Flixbus 901a: Bratislava, Letisko => Flixbus 901a: Bratislava, Letisko => Viedeň, hlavná železničná stanica (International Busterminal)",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "901a",
+    "route": "bus",
+    "to": "Wien, Hbf. (International Busterminal)",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9660076,
+   "center": {
+    "lat": 49.1134653,
+    "lon": 18.1819294
+   },
+   "tags": {
+    "from": "Wien Erdberg, Busterminal VIB",
+    "name": "Flixbus 1291: Wien Erdberg, Busterminal VIB => Kraków, dworzec autobusowy MDA",
+    "name:de": "Flixbus 1291: Wien Erdberg, Busterminal VIB => Krakau, Busbahnhof MDA",
+    "name:pl": "Flixbus 1291: Wiedeń Erdberg, dworzec autobusowy VIB => Kraków, dworzec autobusowy MDA",
+    "name:sk": "Flixbus 1291: Viedeň Erdberg, autobusová stanica VIB => Krakov, autobusová stanica MDA",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "1291",
+    "route": "bus",
+    "to": "Kraków, dworzec autobusowy MDA",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9660077,
+   "center": {
+    "lat": 49.1150239,
+    "lon": 18.1813658
+   },
+   "tags": {
+    "from": "Kraków, dworzec autobusowy MDA",
+    "name": "Flixbus 1291: Kraków, dworzec autobusowy MDA => Wien Erdberg, Busterminal VIB",
+    "name:de": "Flixbus 1291: Krakau, Busbahnhof MDA => Wien Erdberg, Busterminal VIB",
+    "name:pl": "Flixbus 1291: Kraków, dworzec autobusowy MDA => Wiedeń Erdberg, dworzec autobusowy VIB",
+    "name:sk": "Flixbus 1291: Krakov, autobusová stanica MDA => Viedeň Erdberg, autobusový terminál VIB",
+    "network": "Flixbus",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "1291",
+    "route": "bus",
+    "to": "Wien Erdberg, Busterminal VIB",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9720725,
+   "center": {
+    "lat": 48.1191992,
+    "lon": 16.5644365
+   },
+   "tags": {
+    "indoor": "area",
+    "level": "1",
+    "name": "Heinemann Duty Free",
+    "shop": "duty_free",
+    "type": "multipolygon"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12638336,
+   "center": {
+    "lat": 48.1591433,
+    "lon": 16.4524079
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Flughafen Wien Busterminal",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1187:",
+    "name": "Bus VAB1: Flughafen Wien => Westbahnhof",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB1",
+    "route": "bus",
+    "to": "Westbahnhof",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12638337,
+   "center": {
+    "lat": 48.1585044,
+    "lon": 16.4503702
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Westbahnhof",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1187:",
+    "name": "Bus VAB1: Westbahnhof => Flughafen Wien",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB1",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12638338,
+   "center": {
+    "lat": 48.1818047,
+    "lon": 16.4852678
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Flughafen Wien Busterminal",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1183:",
+    "name": "Bus VAB3: Flughafen Wien => Donauzentrum",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB3",
+    "route": "bus",
+    "to": "Donauzentrum",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12638340,
+   "center": {
+    "lat": 48.1812349,
+    "lon": 16.4832177
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Donauzentrum",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1183:",
+    "name": "Bus VAB3: Donauzentrum => Flughafen Wien",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB3",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14712995,
+   "center": {
+    "lat": 48.1077602,
+    "lon": 16.7498317
+   },
+   "tags": {
+    "duration": "01:25",
+    "from": "Bratislava, Autobusová stanica",
+    "name": "Bus 102806: Bratislava, Autobusová stanica -> Wien, Flughafen Schwechat -> Wien Hauptbahnhof",
+    "official_name": "Bratislava – Schwechat – Viedeň",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102806",
+    "route": "bus",
+    "to": "Wien Hauptbahnhof",
+    "type": "route",
+    "via": "Wien, Flughafen Schwechat"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14712996,
+   "center": {
+    "lat": 48.1077602,
+    "lon": 16.7511425
+   },
+   "tags": {
+    "duration": "01:25",
+    "from": "Bratislava, Autobusová stanica",
+    "name": "Bus RegioJet: Bratislava, Autobusová stanica -> Wien Hauptbahnhof",
+    "network": "RegioJet",
+    "network:short": "RJ",
+    "network:wikidata": "Q221186",
+    "official_name": "Bratislava - Vídeň",
+    "operator": "STUDENT AGENCY k.s.",
+    "public_transport:version": "2",
+    "ref": "RJ",
+    "route": "bus",
+    "to": "Wien Hauptbahnhof",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14712997,
+   "center": {
+    "lat": 48.1056855,
+    "lon": 16.7522026
+   },
+   "tags": {
+    "duration": "01:30",
+    "from": "Wien Hauptbahnhof",
+    "name": "Bus RegioJet: Wien Hauptbahnhof -> Bratislava, Autobusová stanica",
+    "network": "RegioJet",
+    "network:short": "RJ",
+    "network:wikidata": "Q221186",
+    "official_name": "Vídeň - Bratislava",
+    "operator": "STUDENT AGENCY k.s.",
+    "public_transport:version": "2",
+    "ref": "RJ",
+    "route": "bus",
+    "to": "Bratislava, Autobusová stanica",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14712998,
+   "center": {
+    "lat": 48.1056855,
+    "lon": 16.7501472
+   },
+   "tags": {
+    "duration": "01:35",
+    "from": "Wien Hauptbahnhof",
+    "name": "Bus 102806: Wien Hauptbahnhof -> Schwechat -> Bratislava, Autobusová stanica",
+    "official_name": "Bratislava – Schwechat – Viedeň",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102806",
+    "route": "bus",
+    "to": "Bratislava, Autobusová stanica",
+    "type": "route",
+    "via": "Schwechat"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16327771,
+   "center": {
+    "lat": 48.122458,
+    "lon": 16.5856953
+   },
+   "tags": {
+    "from": "Fischamend Bahnhof",
+    "name": "Bus 221: Fischamend Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "221",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16327776,
+   "center": {
+    "lat": 48.0807375,
+    "lon": 16.5529097
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 221: Flughafen Wien Busterminal => Gramatneusiedl Bahnhof",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "221",
+    "route": "bus",
+    "to": "Gramatneusiedl Bahnhof",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16327960,
+   "center": {
+    "lat": 48.0440673,
+    "lon": 16.5202292
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 222: Flughafen Wien Busterminal => Ebreichsdorf Bahnhof",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss;k&k Busreisen",
+    "public_transport:version": "2",
+    "ref": "222",
+    "route": "bus",
+    "to": "Ebreichsdorf Bahnhof",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16354634,
+   "center": {
+    "lat": 48.0809077,
+    "lon": 16.5571298
+   },
+   "tags": {
+    "from": "Gramatneusiedl Bahnhof",
+    "name": "Bus 222: Gramatneusiedl Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss;k&k Busreisen",
+    "public_transport:version": "2",
+    "ref": "222",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16354636,
+   "center": {
+    "lat": 48.0440673,
+    "lon": 16.5122759
+   },
+   "tags": {
+    "from": "Ebreichsdorf Georg-Drasche-Siedlung",
+    "name": "Bus 222: Ebreichsdorf Georg-Drasche-Siedlung => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss;k&k Busreisen",
+    "public_transport:version": "2",
+    "ref": "222",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379401,
+   "center": {
+    "lat": 48.0330618,
+    "lon": 16.7089053
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 273: Flughafen Wien Busterminal => Neusiedl am See Pannonia Shopping Park => Neusiedl am See Schulzentrum",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Neusiedl am See Schulzentrum",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379402,
+   "center": {
+    "lat": 48.0330618,
+    "lon": 16.7089053
+   },
+   "tags": {
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 273: Flughafen Wien Busterminal => Fischamend Bahnhof => Neusiedl am See Schulzentrum",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Neusiedl am See Schulzentrum",
+    "type": "route",
+    "via": "Fischamend Bahnhof"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379546,
+   "center": {
+    "lat": 48.0384485,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Hauptplatz",
+    "name": "Bus 273: Neusiedl am See Hauptplatz => Neusiedl am See Pannonia Shopping Park => Göttlesbrunn Volksschule => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park;Göttlesbrunn Volksschule"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379547,
+   "center": {
+    "lat": 48.0384485,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Hauptplatz",
+    "name": "Bus 273: Neusiedl am See Hauptplatz => Fischamend Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Fischamend Bahnhof"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379548,
+   "center": {
+    "lat": 48.0384485,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Hauptplatz",
+    "name": "Bus 273: Neusiedl am See Hauptplatz => Neusiedl am See Pannonia Shopping Park => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379549,
+   "center": {
+    "lat": 48.0384485,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Hauptplatz",
+    "name": "Bus 273: Neusiedl am See Hauptplatz => Neusiedl am See Pannonia Shopping Park => Fischamend Bahnhof => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park;Fischamend Bahnhof"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379550,
+   "center": {
+    "lat": 48.0351191,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Schulzentrum",
+    "name": "Bus 273: Neusiedl am See Schulzentrum => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16379551,
+   "center": {
+    "lat": 48.0351191,
+    "lon": 16.7071937
+   },
+   "tags": {
+    "from": "Neusiedl am See Schulzentrum",
+    "name": "Bus 273: Neusiedl am See Schulzentrum => Neusiedl am See Pannonia Shopping Park => Flughafen Wien Busterminal",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "network:wikipedia": "de:Verkehrsverbund Ost-Region",
+    "operator": "Österreichische Postbus AG;Blaguss",
+    "public_transport:version": "2",
+    "ref": "273",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route",
+    "via": "Neusiedl am See Pannonia Shopping Park"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16920189,
+   "center": {
+    "lat": 48.1196507,
+    "lon": 16.5639378
+   },
+   "tags": {
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "cuisine": "burger",
+    "drive_through": "no",
+    "level": "0",
+    "name": "Burger King",
+    "note": "Burger King occupies both rooms and shares the front part of the left room with Costa Coffee, without separation.",
+    "opening_hours": "Su-Sa 05:00-23:00",
+    "takeaway": "yes",
+    "type": "multipolygon",
+    "website": "https://www.viennaairport.com/passagiere/shops__restaurants/detail?sug_id=1681746550857&_shop=&_gastro=yes"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17602798,
+   "center": {
+    "lat": 48.089096,
+    "lon": 16.840991
+   },
+   "tags": {
+    "duration": "01:00",
+    "from": "Flughafen Wien Busterminal",
+    "name": "Bus 102807: Flughafen Wien Busterminal -> Bratislava, Autobusová stanica",
+    "official_name": "Bratislava (Hlavná železničná stanica) – Schwechat",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102807",
+    "route": "bus",
+    "to": "Bratislava, Autobusová stanica",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17602799,
+   "center": {
+    "lat": 48.0894174,
+    "lon": 16.8385281
+   },
+   "tags": {
+    "duration": "01:05",
+    "from": "Bratislava, Autobusová stanica",
+    "name": "Bus 102807: Bratislava, Autobusová stanica -> Flughafen Wien Busterminal",
+    "official_name": "Bratislava (Hlavná železničná stanica) – Schwechat",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102807",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 18465344,
+   "center": {
+    "lat": 48.1672549,
+    "lon": 16.469993
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Flughafen Wien Busterminal",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1185:",
+    "name": "Bus VAB2: Flughafen Wien => Schwedenplatz/Morzinplatz",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB2",
+    "route": "bus",
+    "to": "Schwedenplatz/Morzinplatz",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 18465345,
+   "center": {
+    "lat": 48.1666186,
+    "lon": 16.468881
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Schwedenplatz/Morzinplatz",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1185:",
+    "name": "Bus VAB2: Schwedenplatz/Morzinplatz => Flughafen Wien",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB2",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19855994,
+   "center": {
+    "lat": 48.1274147,
+    "lon": 16.5399871
+   },
+   "tags": {
+    "access": "yes",
+    "addr:city": "Schwechat",
+    "addr:country": "AT",
+    "addr:housenumber": "143",
+    "addr:street": "Hainburger Bundesstraße",
+    "amenity": "parking",
+    "fee": "yes",
+    "name": "Mazur Parkplatz",
+    "operator": "Mazur Parkplatz GmbH",
+    "parking": "surface",
+    "type": "multipolygon"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21385537,
+   "center": {
+    "lat": 48.1697135,
+    "lon": 16.4768769
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Praterstern",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1186:",
+    "name": "Bus VAB5: Praterstern => Flughafen Wien",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB5",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21385538,
+   "center": {
+    "lat": 48.16954,
+    "lon": 16.4789428
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Flughafen Wien Busterminal",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1186:",
+    "name": "Bus VAB5: Flughafen Wien => Praterstern",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB5",
+    "route": "bus",
+    "to": "Praterstern",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21385540,
+   "center": {
+    "lat": 48.1605186,
+    "lon": 16.4645389
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Karlsplatz",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1184:",
+    "name": "Bus VAB4: Karlsplatz => Flughafen Wien",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB4",
+    "route": "bus",
+    "to": "Flughafen Wien Busterminal",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21385541,
+   "center": {
+    "lat": 48.160432,
+    "lon": 16.4681484
+   },
+   "tags": {
+    "brand": "Vienna Airport Bus",
+    "colour": "#57C4BF",
+    "colour:text": "#FFFFFF",
+    "from": "Flughafen Wien Busterminal",
+    "gtfs:feed": "AT-VOR",
+    "gtfs:route_id": "at:vor:1184:",
+    "name": "Bus VAB4: Flughafen Wien => Karlsplatz",
+    "network": "VAB",
+    "operator": "Österreichische Postbus AG",
+    "public_transport:version": "2",
+    "ref": "VAB4",
+    "route": "bus",
+    "to": "Karlsplatz",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21469347,
+   "center": {
+    "lat": 48.0841501,
+    "lon": 16.8385281
+   },
+   "tags": {
+    "duration": "01:00",
+    "from": "Bratislava, Autobusová stanica",
+    "name": "Bus 102806: Bratislava, Autobusová stanica -> Wien, Flughafen Schwechat",
+    "official_name": "Bratislava – Schwechat – Viedeň",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102806",
+    "route": "bus",
+    "to": "Wien, Flughafen Schwechat",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 21469349,
+   "center": {
+    "lat": 48.0838528,
+    "lon": 16.840991
+   },
+   "tags": {
+    "duration": "00:55",
+    "from": "Schwechat",
+    "name": "Bus 102806: Schwechat -> Bratislava, Autobusová stanica",
+    "official_name": "Bratislava – Schwechat – Viedeň",
+    "operator": "Slovak Lines Express, a.s.",
+    "public_transport:version": "2",
+    "ref": "102806",
+    "route": "bus",
+    "to": "Bratislava, Autobusová stanica",
+    "type": "route"
+   }
+  }
+ ]
+}

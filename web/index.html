@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ask the Airport – Košice</title>
+  <title>FlyAsk – Ask the Airport</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; background: #f5f7fa; }
     h1 { font-size: 1.3rem; }
@@ -15,23 +15,36 @@
     .sources a { color: #0066cc; }
     form { display: flex; gap: 8px; margin-top: 16px; }
     input { flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    #flight { flex: 0 0 110px; }
     button, select { padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
   </style>
 </head>
 <body>
-  <h1>✈️ Ask the Airport – Košice</h1>
+  <h1 id="title">✈️ FlyAsk – Ask the Airport</h1>
   <div id="chat"></div>
   <form id="form">
-    <select id="lang">
-      <option value="en">EN</option>
-      <option value="sk">SK</option>
-    </select>
-    <input id="question" placeholder="Is there a pharmacy?" autocomplete="off" required>
+    <select id="lang"><option value="en">EN</option></select>
+    <input id="flight" placeholder="Flight (opt.)" autocomplete="off">
+    <input id="question" placeholder="Ask about flights, services, transport, or rules..." autocomplete="off" required>
     <button type="submit">Ask</button>
   </form>
 
   <script>
     const chat = document.getElementById('chat');
+    const langSelect = document.getElementById('lang');
+
+    fetch('/info').then(r => r.json()).then(info => {
+      const label = `FlyAsk – ${info.name} (${info.iata})`;
+      document.title = label;
+      document.getElementById('title').textContent = '✈️ ' + label;
+      langSelect.innerHTML = '';
+      for (const [code] of Object.entries(info.languages || { en: 'English' })) {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = code.toUpperCase();
+        langSelect.append(opt);
+      }
+    }).catch(() => {});
 
     // textContent (not innerHTML) so answers can never inject HTML
     function addMessage(cls, text, sources = []) {
@@ -63,13 +76,14 @@
       const question = input.value.trim();
       if (!question) return;
       input.value = '';
+      const flight = document.getElementById('flight').value.trim() || null;
       addMessage('user', question);
       const pending = addMessage('bot', '…');
       try {
         const res = await fetch('/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ question, lang: document.getElementById('lang').value }),
+          body: JSON.stringify({ question, lang: langSelect.value, flight }),
         });
         const data = await res.json();
         pending.remove();

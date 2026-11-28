@@ -1,6 +1,6 @@
 """Run all test questions against a running server.
 
-Usage:  uvicorn app.api:app   (in another terminal)
+Usage:  uvicorn app.main:app   (in another terminal)
         python eval/run_eval.py
 """
 import json
@@ -16,14 +16,24 @@ def main() -> None:
 
     passed = 0
     for case in cases:
-        r = requests.post(URL, json={'question': case['question'], 'lang': case['lang']}, timeout=60)
-        r.raise_for_status()
-        data = r.json()
-        got = 'answer' if data['sources'] else 'dont_know'
+        try:
+            r = requests.post(URL, json={'question': case['question'], 'lang': case['lang']}, timeout=180)
+            r.raise_for_status()
+            data = r.json()
+        except requests.RequestException as error:   # one slow question must not stop the whole run
+            print(f"ERROR [{case['lang']}] {case['question']}: {error}")
+            continue
+        ids = [s['id'] for s in data['sources']]
+        got = 'answer' if ids else 'dont_know'
         ok = got == case['expect']
+        # "source": the answer must cite a source whose id starts with it, e.g. "osm-",
+        # or with one of them if it is a list
+        if ok and 'source' in case:
+            prefixes = case['source'] if isinstance(case['source'], list) else [case['source']]
+            ok = any(i.startswith(prefix) for i in ids for prefix in prefixes)
         passed += ok
         print(f"{'PASS' if ok else 'FAIL'}  [{case['lang']}] {case['question']}")
-        print(f"      -> {data['answer'][:100]}  sources={[s['id'] for s in data['sources']]}")
+        print(f"      -> {data['answer'][:160]}  sources={ids}")
     print(f'\n{passed}/{len(cases)} passed')
 
 
