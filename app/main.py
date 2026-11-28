@@ -1,5 +1,5 @@
-"""HTTP API. Run:  uvicorn app.api:app --reload
-Frontend: http://localhost:8000   Old chat: http://localhost:8000/chat/   API docs: http://localhost:8000/docs
+"""HTTP API. Run:  uvicorn app.main:app --reload
+Site: http://localhost:8000   Old chat: http://localhost:8000/chat/   API docs: http://localhost:8000/docs
 """
 import asyncio
 import logging
@@ -9,11 +9,9 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app.agent import Ctx, get_agent
-from app.messages import FALLBACK, UNAVAILABLE, text
+from app.agent import get_source, run_agent, verified_source_ids
 from app.routes.v1.endpoints.router import api_router
-from app.sources import registry
-from app.verify import verified_source_ids
+from app.settings import AIRPORT, FALLBACK, LANGUAGES, UNAVAILABLE, text
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(message)s')
 logging.getLogger('faiss').setLevel(logging.WARNING)
@@ -36,7 +34,7 @@ async def lifespan(_: FastAPI):
             await task
 
 
-app = FastAPI(title='Ask the Airport – Košice', lifespan=lifespan)
+app = FastAPI(title=f"FlyAsk – Ask the Airport ({AIRPORT['name']})", lifespan=lifespan)
 
 
 class AskRequest(BaseModel):
@@ -57,37 +55,35 @@ class AskResponse(BaseModel):
     sources: list[Source]
 
 
-def log_run(req: AskRequest, messages: list, claimed: list[str], verified: list[str]) -> None:
-    """Debug log: which tools the agent called and which sources survived the check."""
-    calls = [
-        f"{c['name']}({c['args']})"
-        for m in messages if m.type == 'ai'
-        for c in m.tool_calls if c['name'] != 'AgentAnswer'
-    ]
-    log.info('Q[%s]: %s | tools: %s | claimed: %s | verified: %s',
-             req.lang, req.question, calls or 'none', claimed, verified)
-
-
 @app.post('/ask', response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
     try:
-        result = get_agent().invoke(
-            {'messages': [{'role': 'user', 'content': req.question}]},
-            context=Ctx(lang=req.lang, flight=req.flight),
-        )
+        out, messages = run_agent(req.question, req.lang, req.flight)
     except Exception:
         log.exception('Agent failed')
         return AskResponse(answer=text(UNAVAILABLE, req.lang), sources=[])
 
-    out = result['structured_response']
-    ids = verified_source_ids(result['messages'], out.source_ids)
-    log_run(req, result['messages'], out.source_ids, ids)
+    ids = verified_source_ids(messages, out.source_ids)
+    tools_called = [call['name'] for m in messages if m.type == 'ai' for call in m.tool_calls]
+    log.info('Q[%s]: %s | tools: %s | claimed: %s | verified: %s',
+             req.lang, req.question, tools_called, out.source_ids, ids)
 
-    if not ids:  # no verified source -> no answer
+    if not ids:
         return AskResponse(answer=text(FALLBACK, req.lang), sources=[])
 
-    known = registry()
-    return AskResponse(answer=out.answer, sources=[Source(id=i, **known[i]) for i in ids])
+    sources = [Source(id=i, **get_source(i)) for i in ids]
+    return AskResponse(answer=out.answer, sources=sources)
+
+
+@app.get('/info')
+def info() -> dict:
+    """Basic airport metadata for the chat UI (no hardcoded airport in HTML)."""
+    return {
+        'icao': AIRPORT['icao'],
+        'iata': AIRPORT['iata'],
+        'name': AIRPORT['name'],
+        'languages': LANGUAGES,
+    }
 
 
 @app.get('/health')
@@ -95,9 +91,9 @@ def health() -> dict:
     return {'status': 'ok'}
 
 
-app.include_router(api_router)
+app.include_router(api_router)  # /api/v1: airports, board, flights, rules
 
 # Old chat UI.
 app.mount('/chat', StaticFiles(directory='web', html=True), name='web')
-# Must be LAST: '/' would otherwise shadow /ask, /api and /docs.
+# Must be LAST: '/' would otherwise catch /ask, /info, /api and /docs.
 app.mount('/', StaticFiles(directory='frontend', html=True), name='frontend')

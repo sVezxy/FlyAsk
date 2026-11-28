@@ -1,7 +1,7 @@
 """Import data/manual/records.csv into the database, then refresh the agent's rules file.
 
 Usage:  python -m scripts.import_manual
-Then (so the agent sees the change):  python -m app.ingest
+Then (so the agent sees the change):  python -m app.knowledge
 """
 import sys
 
@@ -20,7 +20,7 @@ def main() -> None:
     with SessionLocal() as db:
         print("rules:", import_records(db, rows))
         print("agent file:", export_rules(db))
-    print("Next: python -m app.ingest  (rebuild the agent's search index)")
+    print("Next: python -m app.knowledge  (rebuild the agent's search index)")
 
 
 if __name__ == "__main__":

@@ -1,39 +1,52 @@
-# Ask the Airport – Košice ✈️
+# FlyAsk – Ask the Airport ✈️
 
-Passenger assistant for Košice Airport (KSC): services and opening hours, airport rules,
-public transport, in English and Slovak. Every answer cites its sources;
+Passenger assistant for an airport (demo: Košice, KSC): services and opening hours, rules,
+public transport, in English and the local language. Every answer cites its sources;
 without a verified source the assistant says it doesn't know.
+
+**One setting, any airport.** The airport is chosen by its ICAO code (`AIRPORT_ICAO=LZKZ`).
+Everything else — name, phone, coordinates, time zone, local language, services, bus lines,
+EU rules — is downloaded from open data by `scripts/build_airport.py`. No airport facts in the code.
 
 ## How it works
 
 ```
-frontend/ ─────POST /ask──► app/api.py ──► app/agent.py ──► app/tools/*
-                                                              ├─ find_service        (services, opening hours)
-                                                              ├─ airport_rules       (security, liquids, luggage)
-                                                              ├─ airport_info        (terminal, Wi-Fi, address)
-                                                              ├─ next_departures     (timetable, data/transport.json)
-                                                              └─ how_to_get_to_city  (line, stop, travel time)
-               ◄── {answer, sources[]} ◄── app/verify.py: only sources really returned by tools
+frontend/, web/ ─POST /ask──► app/main.py ──► app/agent.py ──► app/tools.py
+                                                               ├─ find_service        services, hours, Wi-Fi, family,
+                                                               │                      accessibility, airport contact (OSM)
+                                                               ├─ airport_rules       EU rules: liquids, luggage, assistance,
+                                                               │                      passenger rights (Your Europe)
+                                                               ├─ how_to_get_to_city  stops and lines near the terminal (OSM)
+                                                               ├─ next_departures     timetable (city adapter, if any)
+                                                               └─ weather             forecast (Open-Meteo, live)
+               ◄── {answer, sources[], widgets[]} ◄── agent.py: only sources really returned by tools
 ```
 
-If no verified source remains, the answer is replaced by an honest "I don't know".
+If no verified source remains, the answer is replaced by an honest "I don't know" + the airport's phone.
 
 ## Project structure
 
 ```
 app/
-  config.py      settings (.env)               api.py      POST /ask, serves the chat
-  agent.py       model + prompt + tools        verify.py   source verification
-  sources.py     documents + source registry   messages.py fixed texts EN/SK
-  kb.py          FAISS search by category      ingest.py   python -m app.ingest
-  tools/         one file per core requirement (see app/tools/__init__.py for the contract)
-data/
-  docs/*.jsonl   knowledge, one file per source   raw/   downloaded data as-is
-  transport.json departures from the airport stop (scripts/parse_dpmk.py)
-scripts/         fetch_osm.py, parse_dpmk.py, smoke_test.py
+  main.py        FastAPI: POST /ask, /health, /api/v1 (routes/), frontend at /, old chat at /chat/
+  agent.py       model, prompt, source verification
+  tools.py       the agent's tools (one per core requirement)
+  knowledge.py   documents, FAISS index, search by category
+  settings.py    settings from .env, airport profile, fixed texts EN/SK
+  routes/v1/     /api/v1: airports, live board, flights (avionio), rules (database)
+  core/, models/ database settings and SQLAlchemy models (see "Database")
+  service/       OSM -> database daily sync, CSV import
+data/<ICAO>/     everything about one airport (scripts/build_airport.py)
+  profile.json   name, IATA, phone, coordinates, time zone, language
+  osm.json       OpenStreetMap snapshot: services, terminal, stops, lines
+  docs/*.jsonl   knowledge for search, one file per source (EU rules, timetable summary)
+  transport.json departures (only where a city adapter exists, e.g. scripts/parse_dpmk.py)
+data/manual/     records.csv: hand-written rules and passenger rights with sources
+scripts/         build_airport.py, parse_dpmk.py, smoke_test.py, seed.py, import_osm.py, import_manual.py
+alembic/         database migrations
 frontend/        web UI (from the Figma design), see "Frontend" below
-web/             old chat UI, served at /chat/
-eval/            test questions + runner
+web/             old chat page, served at /chat/
+eval/            test questions + runner, offline tool tests
 ```
 
 ## Frontend
@@ -63,15 +76,34 @@ Endpoints the frontend uses (all in `frontend/js/api.js`):
 
 `lang` is `uk`, `en` or `sk` (language switch, stored in `localStorage`); the backend answers in English for languages it does not support yet.
 
+## Database
+
+PostgreSQL (Docker) for static data; live flight data stays in memory (avionio cache).
+
+```bash
+docker compose up -d                 # PostgreSQL
+alembic upgrade head                 # create tables
+python -m scripts.seed               # countries + airports shown on the site
+python -m scripts.import_osm         # OSM services -> services table (the server also re-syncs daily)
+python -m scripts.import_manual      # data/manual/records.csv -> rules, then exports
+                                     # data/<ICAO>/docs/curated_rules.jsonl for the agent
+```
+
+Tables: `sources` (every fact links to one), `countries`, `airports`, `services` (OSM + manual),
+`rules` (EU / country / airport scope, rules and passenger rights). `OSM_SYNC_ENABLED=false` in `.env`
+turns the daily sync off. Endpoint: `GET /api/v1/airports/{iata}/rules?category=`.
+
 ## Run
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # LLM_BASE_URL + LLM_API_KEY of the local API
-python scripts/smoke_test.py  # check chat, tool calling, embeddings
-python -m app.ingest          # build the search index
-uvicorn app.api:app           # chat: http://localhost:8000, API: http://localhost:8000/docs
+cp .env.example .env                  # LLM_BASE_URL + LLM_API_KEY of the local API, AIRPORT_ICAO
+python scripts/smoke_test.py          # check chat, tool calling, embeddings
+python scripts/build_airport.py LZKZ  # download the airport's open data
+python scripts/parse_dpmk.py          # Košice only: bus timetable
+python -m app.knowledge               # build the search index
+uvicorn app.main:app                  # site: http://localhost:8000, chat: /chat/, API: /docs
 ```
 
 API:
@@ -81,37 +113,44 @@ curl -X POST localhost:8000/ask -H 'Content-Type: application/json' \
   -d '{"question": "Is there a pharmacy?", "lang": "en"}'
 ```
 
-Tests: `python eval/run_eval.py` (server must be running).
+Tests: `python eval/test_tools.py` (offline) and `python eval/run_eval.py` (server must be running).
+
+## Another airport
+
+```bash
+python scripts/build_airport.py LOWW
+AIRPORT_ICAO=LOWW python -m app.knowledge
+AIRPORT_ICAO=LOWW uvicorn app.main:app
+```
+
+Works at once: services and hours, Wi-Fi, family, accessibility, contact, stops and lines,
+EU rules in English + the local language, weather. Exact departure times need a timetable
+adapter for that city (every city publishes timetables differently); without it the assistant
+says it doesn't know. Fixed texts ("I don't know") exist in EN and SK; other languages get English.
 
 ## Knowledge data
 
-One file per source in `data/docs/` (e.g. `osm.jsonl`, `eu_rules.jsonl`), one JSON object per line:
+One file per source in `data/<ICAO>/docs/`, one JSON object per line:
 
 ```json
-{"id": "osm-node-123", "category": "service", "airport": "KSC", "title": "...", "text": "...",
- "url": "https://...", "updated": "2026-11-28", "license": "ODbL", "lang": "en"}
+{"id": "eu-luggage-restrictions-en-0", "category": "rule", "title": "...", "text": "...",
+ "url": "https://...", "updated": "2026-11-28", "license": "...", "lang": "en"}
 ```
 
-Required: `id` (unique), `category` (service | rule | transport | airport | passenger_rights),
-`title`, `text`, `url`, `updated`, `license`. Optional: `airport`, `lang`, `valid_from`, `valid_to`.
-After changing data: `python -m app.ingest`, then restart the server.
-
-## Extending
-
-- **New data source** → new file in `data/docs/`, re-run ingest.
-- **New tool** → new file in `app/tools/`, register it in `TOOLS` (`app/tools/__init__.py`).
-  Facts must start with a `[source-id]`; ids not from `data/docs` go into the file's `SOURCES`.
-- **New language** → `LANGUAGES` in `app/config.py` + texts in `app/messages.py`.
-- **New airport** → entry in `AIRPORT` config + documents with that `airport` value.
+Required: `id` (unique), `category` (rule | transport), `title`, `text`, `url`, `updated`, `license`.
+After changing data: `python -m app.knowledge`, then restart the server.
 
 ## Data sources & attribution
 
 | Source | Used for | License |
 |---|---|---|
-| OpenStreetMap (Overpass API) | services, opening hours | ODbL, © OpenStreetMap contributors |
-| Cestovný poriadok MHD – Mesto Košice / DPMK | public transport timetable | CC BY 4.0 |
-| TODO: EUR-Lex / Your Europe | rules, passenger rights | © European Union, reuse with attribution |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass API | airport profile, services and opening hours, Wi-Fi, accessibility, family, stops and lines | ODbL, © OpenStreetMap contributors |
+| [Wikidata](https://www.wikidata.org/) | country, local language, EU membership | CC0 |
+| [Open-Meteo.com](https://open-meteo.com/) | time zone, weather forecast (live) | CC BY 4.0 |
+| [Your Europe](https://europa.eu/youreurope/) (europa.eu) | liquids and luggage rules, assistance for reduced mobility, air passenger rights | © European Union, reuse authorised (Decision 2011/833/EU) |
+| Cestovný poriadok MHD – Mesto Košice / DPMK, [opendata.kosice.sk](https://opendata.kosice.sk/datasets/cestovn%C3%BD-poriadok-mhd) | Košice bus timetable. ⚠️ valid 2022-03-15 – 2023-12-31, the assistant warns about it | CC BY 4.0 |
 
-Derived data from CC BY-SA / ODbL sources is shared under the same license.
+Not used: `data/LZKZ/unused/ksc_rules.jsonl` (an earlier manual summary of the airport website),
+kept only for reference. Derived data from ODbL sources is shared under the same license.
 
 ## Team HungrySeed
