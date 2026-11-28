@@ -22,6 +22,9 @@ export const fetchBoard = (iata, type = 'departures') =>
   request(`/api/v1/airports/${enc(iata)}/board?type=${enc(type)}`);
 export const fetchAirportFlight = (iata, number) =>
   request(`/api/v1/airports/${enc(iata)}/flights/${enc(number.replace(/\s+/g, ''))}`);
+/** From the database: places (OSM + manual), rules and passenger rights. */
+export const fetchServices = (iata) => request(`/api/v1/airports/${enc(iata)}/services`);
+export const fetchRules = (iata) => request(`/api/v1/airports/${enc(iata)}/rules`);
 export const ask = (question, lang, flight) =>
   request('/ask', {
     method: 'POST',
@@ -53,7 +56,8 @@ export function ago(iso) {
   const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
   if (min < 1) return 'щойно';
   if (min < 60) return `${min} хв тому`;
-  return `${Math.round(min / 60)} год тому`;
+  if (min < 24 * 60) return `${Math.round(min / 60)} год тому`;
+  return `${Math.round(min / 1440)} дн тому`;
 }
 
 /** avionio status ("Delayed", "Estimated 21:15", "Landed 14:02") -> [badge class, Ukrainian text]. */
@@ -93,6 +97,12 @@ export function el(tag, attrs = {}, ...children) {
     if (c == null || c === false) continue;
     node.append(c instanceof Node ? c : document.createTextNode(String(c)));
   }
+  return node;
+}
+
+/** node.replaceChildren() that skips null/false (replaceChildren would print them as "null"). */
+export function fill(node, ...children) {
+  node.replaceChildren(...children.flat().filter((c) => c != null && c !== false));
   return node;
 }
 

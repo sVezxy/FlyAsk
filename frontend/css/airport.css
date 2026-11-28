@@ -265,3 +265,17 @@
     .board-panel, .nowopen, .help { padding: 20px; }
     table.board th:nth-child(3), table.board td:nth-child(3) { display: none; }
   }
+
+/* live data from the database (services, rules, rights) */
+.live-cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.live-cats .chip { height: 32px; font-size: 12.5px; }
+.live-cats .chip em { font-style: normal; color: var(--ink-3); font-weight: 600; }
+.live-cats .chip.on { background: var(--navy-900); border-color: var(--navy-900); color: var(--white); }
+.live-cats .chip.on em { color: var(--sand-300); }
+a.place { color: inherit; text-decoration: none; min-width: 0; transition: border-color .15s; }
+a.place:hover, a.place:focus-visible { border-color: var(--steel-500); }
+.place .ico { flex: none; }
+.place .tx { min-width: 0; }
+.place .tx b, .place .tx span { overflow: hidden; text-overflow: ellipsis; }
+.place em.badge-bad { color: var(--bad); } .place em.badge-steel { color: var(--ink-3); }
+.nowopen .board-more { margin-top: 12px; }
