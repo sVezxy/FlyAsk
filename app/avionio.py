@@ -1,4 +1,4 @@
-"""Scraper for public flight boards on avionio.com.
+"""Scraper for public flight boards and flight pages on avionio.com.
 
 Standalone module using only requests, re, html, and time.
 All errors (network, HTTP, invalid input, or parse failures) return None
@@ -205,3 +205,146 @@ def get_board(iata: str, board: str = "departures") -> dict | None:
         "source_url": url,
         "flights": flights,
     }
+
+
+_DEPARTURE_RE = re.compile(
+    r"Departure (\w{3}) • .*? "
+    r"Scheduled (\S+)(?: (\d{1,2} \w{3}))? "
+    r"(\w+) (\S+)(?: (\d{1,2} \w{3}))? "
+    r"(.+?) Terminal (.+?) Gate (.+?) Check-in"
+)
+
+_ARRIVAL_RE = re.compile(
+    r"Arrival (\w{3}) • .*? "
+    r"Scheduled (\S+)(?: (\d{1,2} \w{3}))? "
+    r"(\w+) (\S+)(?: (\d{1,2} \w{3}))? "
+    r"(.+?) Terminal (.+?) Gate (.+?) Baggage"
+)
+
+
+def _normalize_flight_slug(flight: str) -> str | None:
+    """Convert 'w9-5454', 'W95454', or 'OS 277' into avionio slug 'w9-5454'."""
+    if not isinstance(flight, str):
+        return None
+    text = flight.strip().lower()
+    if not text or "?" in text or "/" in text:
+        return None
+
+    match = re.fullmatch(r"([a-z0-9]{2,3})[-\s]+(\d{1,4}[a-z]?)", text)
+    if match and re.search(r"[a-z]", match.group(1)):
+        return f"{match.group(1)}-{match.group(2)}"
+
+    match = re.fullmatch(r"([a-z]{2}|[a-z]\d|\d[a-z])(\d{1,4}[a-z]?)", text)
+    if match:
+        return f"{match.group(1)}-{match.group(2)}"
+
+    return None
+
+
+def _clean_value(value: str | None) -> str | None:
+    """Convert avionio placeholders ('--', '--:--') into None."""
+    if value is None:
+        return None
+    cleaned = value.strip()
+    return None if not cleaned or cleaned in ("--", "--:--", "-") else cleaned
+
+
+def _extract_main_html(html_text: str) -> str | None:
+    """Return inner HTML of the <main> element on a flight page."""
+    match = re.search(
+        r"<main\b[^>]*>(.*?)</main>", html_text, re.DOTALL | re.IGNORECASE
+    )
+    return match.group(1) if match else None
+
+
+def _extract_city(card_html: str, section: str) -> str | None:
+    """Extract city name from the <h2> heading under Departure or Arrival."""
+    pattern = rf"\b{section}\b[^<]*</[^>]+>\s*<h2\b[^>]*>(.*?)</h2>"
+    match = re.search(pattern, card_html, re.DOTALL | re.IGNORECASE)
+    if not match:
+        return None
+    heading = _clean_text(match.group(1))
+    return heading.split("•", 1)[1].strip() if "•" in heading else None
+
+
+def _parse_leg(match: re.Match, city: str | None, extra_key: str) -> dict:
+    """Build a departure or arrival dict from a regex match."""
+    return {
+        "airport": match.group(1).upper(),
+        "city": city,
+        "scheduled_time": _clean_value(match.group(2)),
+        "scheduled_date": _clean_value(match.group(3)),
+        "status": match.group(4),
+        "actual_time": _clean_value(match.group(5)),
+        "actual_date": _clean_value(match.group(6)),
+        "terminal": _clean_value(match.group(7)),
+        "gate": _clean_value(match.group(8)),
+        extra_key: _clean_value(match.group(9)),
+    }
+
+
+def _parse_flight_page(html_text: str, slug: str) -> dict | None:
+    """Parse live flight details from an avionio flight page, or return None."""
+    main_html = _extract_main_html(html_text)
+    if main_html is None:
+        return None
+
+    card_html = main_html.split("Flight history", 1)[0]
+    card_text = _clean_text(card_html)
+
+    dep_match = _DEPARTURE_RE.search(card_text)
+    arr_match = _ARRIVAL_RE.search(card_text)
+    if not dep_match or not arr_match:
+        return None
+
+    flight_no = slug.replace("-", "").upper()
+    airline = None
+    flight_date = None
+    title_match = re.search(
+        r"Live status:\s+Flight\s+(\S+)\s+(.+?)\s+(\d{1,2}\s+\w{3}\s+\d{4})",
+        card_text,
+    )
+    if title_match:
+        flight_no = title_match.group(1)
+        airline = title_match.group(2).strip()
+        flight_date = title_match.group(3)
+
+    badge_match = re.search(
+        r"<p\b[^>]*\bclass=([\"'])[^\"']*\bsc\b[^\"']*\1[^>]*>(.*?)</p>",
+        card_html,
+        re.DOTALL | re.IGNORECASE,
+    )
+    live_status = _clean_text(badge_match.group(2)) if badge_match else None
+
+    return {
+        "flight": flight_no,
+        "flight_slug": slug,
+        "airline": airline,
+        "status": live_status or None,
+        "date": flight_date,
+        "source_url": f"{BASE_URL}/en/flight/{slug}",
+        "departure": _parse_leg(
+            dep_match, _extract_city(card_html, "Departure"), "checkin"
+        ),
+        "arrival": _parse_leg(
+            arr_match, _extract_city(card_html, "Arrival"), "baggage"
+        ),
+    }
+
+
+def get_flight(flight: str) -> dict | None:
+    """Fetch and parse live details for the nearest occurrence of a flight.
+
+    Accepts a slug ('w9-5454') or flight number ('W95454', 'OS 277').
+    Unpublished fields (gate, terminal, actual time) are returned as None.
+    """
+    slug = _normalize_flight_slug(flight)
+    if slug is None:
+        return None
+
+    html_text = _fetch(f"{BASE_URL}/en/flight/{slug}")
+    if html_text is None:
+        return None
+
+    return _parse_flight_page(html_text, slug)
+
