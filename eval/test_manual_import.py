@@ -4,6 +4,7 @@ Usage:
     python eval/test_manual_import.py
 """
 import csv
+import json
 import sys
 import tempfile
 import unittest
@@ -99,10 +100,34 @@ class ImportTests(Base_):
     def test_export_per_airport(self):
         import_records(self.db, [row(), row(id="sk-x", scope="country", country="SK")])
         with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "rules.jsonl"
-            export_rules(self.db, path)
-            ids = sorted(line.split('"id": "')[1].split('"')[0] for line in path.read_text().splitlines())
-        self.assertEqual(ids, ["eu-cash-ksc", "eu-cash-vie", "sk-x-ksc"])
+            for icao in ("LZKZ", "LOWW"):  # both airports have agent data
+                (Path(d) / icao).mkdir()
+                (Path(d) / icao / "profile.json").write_text("{}")
+            export_rules(self.db, Path(d))
+
+            def docs(icao):
+                lines = (Path(d) / icao / "docs" / "curated_rules.jsonl").read_text().splitlines()
+                return [json.loads(line) for line in lines]
+            ksc, vie = docs("LZKZ"), docs("LOWW")
+        self.assertEqual(sorted(x["id"] for x in ksc), ["eu-cash", "sk-x"])
+        self.assertEqual([x["id"] for x in vie], ["eu-cash"])  # Slovak rule not in Vienna
+        self.assertEqual(ksc[0]["category"], "rule")
+        self.assertEqual(ksc[0]["url"], URL)
+
+    def test_export_refuses_id_clash(self):
+        import_records(self.db, [row()])
+        with tempfile.TemporaryDirectory() as d:
+            docs = Path(d) / "LZKZ" / "docs"
+            docs.mkdir(parents=True)
+            (Path(d) / "LZKZ" / "profile.json").write_text("{}")
+            (docs / "eu_rules.jsonl").write_text('{"id": "eu-cash"}\n')
+            with self.assertRaises(ValueError):
+                export_rules(self.db, Path(d))
+
+    def test_export_skips_airport_without_agent_data(self):
+        import_records(self.db, [row()])
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn("no airport", export_rules(self.db, Path(d)))
 
 
 class EndpointTests(Base_):
