@@ -1,73 +1,256 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FlyAsk — аеропорт, який відповідає</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyAsk — аеропорт, який відповідає</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-  <header class="home-hero">
-    <div class="wrap">
-      <div class="topbar">
-        <a class="brand" href="index.html">
-          <span class="brand-logo">✈</span>
-          <span><span class="brand-name">FlyAsk</span><br><span class="brand-sub">Аеропорт, який відповідає</span></span>
-        </a>
-        <span class="spacer"></span>
-        <div class="langs" id="langs">
-          <button class="active" data-lang="uk">УКР</button>
-          <button data-lang="en">EN</button>
-          <button data-lang="sk">SK</button>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <svg class="hero-routes" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,.08)"/></pattern>
+    </defs>
+    <rect width="1440" height="860" fill="url(#dots)"/>
+    <path d="M-40 700 C 300 520, 560 760, 900 420 S 1300 140, 1500 160" stroke="rgba(210,193,182,.35)" stroke-width="1.5" fill="none" stroke-dasharray="4 8"/>
+    <path d="M-40 300 C 260 380, 520 160, 820 260 S 1240 520, 1500 420" stroke="rgba(255,255,255,.12)" stroke-width="1.5" fill="none" stroke-dasharray="4 8"/>
+    <circle cx="900" cy="420" r="5" fill="#D2C1B6"/><circle cx="900" cy="420" r="14" fill="none" stroke="rgba(210,193,182,.4)"/>
+  </svg>
+
+  <div class="container">
+    <nav class="nav">
+      <a class="logo" href="./">
+        <div class="logo-mark"><i data-i="plane"></i></div>
+        <div>FlyAsk<small>Аеропорт, який відповідає</small></div>
+      </a>
+      <div class="nav-links">
+        <a href="#how">Як це працює</a><a href="#airports">Аеропорти</a><a href="#trust">Довіра до даних</a><a href="#cta">Для аеропортів</a>
+      </div>
+      <div class="nav-right">
+        <div class="seg" role="group" aria-label="Мова відповідей" data-lang-seg>
+          <button type="button" data-lang="uk">УКР</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <span class="pill-note"><b>AI</b> Помічник пасажира в аеропорту</span>
+        <h1>Аеропорт, який<br><em>відповідає</em> на ваші питання</h1>
+        <p class="hero-lead">Де аптека, що можна брати в ручну поклажу, коли посадка і що робити, якщо рейс скасували — коротко, вашою мовою і завжди з джерелом.</p>
+
+        <form class="search" id="search" autocomplete="off">
+          <label class="search-field">
+            <i data-i="pin"></i>
+            <div><div class="label">Аеропорт</div><input name="airport" placeholder="Місто або код, напр. KSC" list="airport-list"></div>
+          </label>
+          <div class="divider"></div>
+          <label class="search-field" style="flex:.6">
+            <i data-i="plane"></i>
+            <div><div class="label">Рейс <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink-3)">· необов’язково</span></div><input name="flight" placeholder="напр. W46158"></div>
+          </label>
+          <button class="btn btn-primary" type="submit" id="search-btn"><i data-i="search"></i><span>Знайти</span></button>
+        </form>
+        <datalist id="airport-list"></datalist>
+        <p class="search-err" id="search-err" hidden></p>
+
+        <div class="popular" id="popular">Популярні:</div>
+
+        <div class="stats">
+          <div class="stat"><b>24/7</b><span>відповіді без черги</span></div>
+          <div class="stat"><b>3 мови</b><span>українська, English, slovenčina</span></div>
+          <div class="stat"><b>100%</b><span>відповідей з джерелом</span></div>
         </div>
       </div>
 
-      <div class="hero-body">
-        <div>
-          <span class="pill"><b>AI</b> Помічник пасажира в аеропорту</span>
-          <h1 class="hero-title">Аеропорт, який <em>відповідає</em> на ваші питання</h1>
-          <p class="hero-lead">Вкажіть аеропорт і номер рейсу з вашого квитка — покажемо статус, гейт і час вильоту, а помічник відповість на будь-яке питання.</p>
-
-          <form class="search-card" id="search" novalidate>
-            <div class="search-row">
-              <div class="field">
-                <label for="airport">Аеропорт</label>
-                <input class="input" id="airport" list="airport-list" placeholder="Місто або код, напр. KSC" autocomplete="off" required>
-                <datalist id="airport-list"></datalist>
-              </div>
-              <div class="field">
-                <label for="flight">Рейс</label>
-                <input class="input" id="flight" placeholder="напр. W46158" autocomplete="off" required>
-              </div>
-              <button class="btn btn-navy" id="submit" type="submit">🔍 Знайти</button>
-            </div>
-            <div class="popular" id="popular"><span>Популярні:</span></div>
-            <div class="error hidden" id="error"></div>
-          </form>
-
-          <div class="stats">
-            <div><b>24/7</b><span>відповіді без черги</span></div>
-            <div><b>3 мови</b><span>українська, English, slovenčina</span></div>
-            <div><b>100%</b><span>відповідей з джерелом</span></div>
+      <!-- chat preview (static illustration from the design) -->
+      <div class="preview">
+        <div class="phone">
+          <div class="phone-head">
+            <div class="avatar"><i data-i="sparkles"></i></div>
+            <div><b>Аеропорт Košice</b><span>FlyAsk · відповідає за кілька секунд</span></div>
           </div>
+          <div class="phone-body">
+            <div class="msg msg-user">Чи є в аеропорту аптека і коли вона працює?</div>
+            <div class="msg msg-bot">
+              Так. <b>Аптека Dr.Max</b> — зона вильоту, 1 поверх, біля гейту A2.
+              <div class="answer-row">
+                <span class="badge badge-ok"><span class="dot"></span>Відчинено · до 20:00</span>
+                <span class="chip" style="height:28px"><i data-i="map"></i>На карті</span>
+              </div>
+              <div class="src"><i data-i="doc"></i><span><b>Сайт аеропорту</b> · оновлено 12 хв тому</span></div>
+            </div>
+          </div>
+          <a class="phone-input" href="airport.html?airport=KSC#chat"><span class="grow">Запитайте що завгодно…</span><i data-i="mic"></i><span class="send"><i data-i="send"></i></span></a>
         </div>
 
-        <div class="preview">
-          <div class="preview-head">
-            <span class="brand-logo">✈</span>
-            <div><b>Аеропорт Košice</b><small>FlyAsk · відповідає за кілька секунд</small></div>
-          </div>
-          <div class="chat-body" style="background:#fff;padding:16px 0 0">
-            <div class="msg user">Чи є в аеропорту аптека і коли вона працює?</div>
-            <div class="msg bot">Так. Аптека Dr.Max — зона вильоту, 1 поверх, біля гейту A2. Відчинено до 20:00.<div class="src">Сайт аеропорту · оновлено 12 хв тому</div></div>
+        <div class="float-card fc-flight">
+          <div class="ico"><i data-i="clock"></i></div>
+          <div><b>XY123 → Vienna</b><span>Затримка 25 хв · гейт B4</span></div>
+        </div>
+        <div class="float-card fc-lang">
+          <div class="ico"><i data-i="lang"></i></div>
+          <div><b>Пишіть будь-якою мовою</b><span>Відповімо так само</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= FEATURES ================= -->
+<section class="block">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">З чим допомагаємо</div>
+        <h2>Усе, що зазвичай шукаєте на табло, сайті та в черзі до інфостійки</h2>
+      </div>
+      <p>Помічник поєднує сервіси аеропорту, дані про рейси та практичні поради — і пояснює їх простими словами.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="ico"><i data-i="food"></i></div>
+        <h3>Послуги й години роботи</h3>
+        <p>Аптека, кафе, обмін валют, кімната матері й дитини — де знайти і чи відчинено зараз.</p>
+        <div class="q">«Де можна поїсти до вильоту?»</div>
+      </div>
+      <div class="feature">
+        <div class="ico"><i data-i="shield"></i></div>
+        <h3>Правила без дрібного шрифту</h3>
+        <p>Безпека, рідини, павербанки, камера схову багажу — що можна, а що ні.</p>
+        <div class="q">«Чи можна взяти 200 мл крему?»</div>
+      </div>
+      <div class="feature dark">
+        <div class="ico"><i data-i="plane"></i></div>
+        <h3>Мій рейс</h3>
+        <p>Статус, гейт і час посадки — введіть номер рейсу, і ми стежитимемо за змінами.</p>
+        <div class="q">«XY123 — коли посадка?»</div>
+      </div>
+      <div class="feature">
+        <div class="ico"><i data-i="bus"></i></div>
+        <h3>Дорога до міста</h3>
+        <p>Автобус, таксі, трансфер — розклад, ціна та де зупинка після виходу з терміналу.</p>
+        <div class="q">«Як дістатися до центру?»</div>
+      </div>
+      <div class="feature alert">
+        <div class="ico"><i data-i="alert"></i></div>
+        <h3>Якщо щось пішло не так</h3>
+        <p>Затримка чи скасування: наступні кроки, ваші права й де отримати допомогу, зокрема PRM.</p>
+        <div class="q">«Рейс скасовано, я на візку — що робити?»</div>
+      </div>
+      <div class="feature">
+        <div class="ico"><i data-i="lang"></i></div>
+        <h3>Без мовного бар’єру</h3>
+        <p>Пишіть або говоріть своєю мовою — відповідь прийде нею ж, навіть якщо сайт аеропорту ні.</p>
+        <div class="q">«Где здесь камера хранения?»</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="block how" id="how">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Як це працює</div>
+        <h2>Три кроки від розгубленості до впевненості</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Оберіть аеропорт</h3>
+        <p>Знайдіть його за містом чи кодом або оберіть зі списку популярних.</p>
+        <span class="chip mini"><i data-i="search"></i>Košice · KSC</span>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Запитайте своїми словами</h3>
+        <p>Текстом чи голосом, будь-якою мовою. Або натисніть готову кнопку: «Послуги», «Мій рейс»…</p>
+        <span class="chip mini"><i data-i="mic"></i>«Де найближчий туалет?»</span>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Отримайте відповідь із джерелом</h3>
+        <p>Конкретно, з місцем на карті та посиланням, звідки ми це знаємо і наскільки дані свіжі.</p>
+        <span class="chip mini"><i data-i="check"></i>Джерело · оновлено 12 хв тому</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="block" id="trust">
+  <div class="container">
+    <div class="trust">
+      <div class="trust-copy">
+        <div class="eyebrow">Довіра до даних</div>
+        <h2>Чесно кажемо, коли не знаємо</h2>
+        <p>Помічник не вигадує. Кожна відповідь спирається на офіційні джерела, а якщо даних немає або вони застаріли — ви про це дізнаєтесь.</p>
+        <div class="ticks">
+          <div class="tick"><div class="ico"><i data-i="doc"></i></div><div><b>Джерело під кожною відповіддю</b><span>Сайт аеропорту, авіакомпанії, перевізника — з посиланням.</span></div></div>
+          <div class="tick"><div class="ico"><i data-i="refresh"></i></div><div><b>Видно, наскільки свіжі дані</b><span>«Оновлено 12 хв тому» замість здогадок.</span></div></div>
+          <div class="tick"><div class="ico"><i data-i="shield"></i></div><div><b>Нічого не обіцяємо від імені аеропорту</b><span>Компенсації й винятки — тільки з посиланням на правила.</span></div></div>
+        </div>
+      </div>
+      <div class="trust-demo">
+        <div class="msg msg-user">З якого гейту мій рейс XY123?</div>
+        <div class="msg msg-bot">
+          За останніми даними — <b>гейт B4</b>, посадка о 14:20.
+          <div class="unsure"><i data-i="info"></i><span>Дані про гейт оновлено 40 хв тому. Гейт може змінитися — звіряйтеся з табло біля паспортного контролю.</span></div>
+          <div class="src-list">
+            <div class="src-item"><span><i data-i="plane"></i>Табло вильотів KSC</span><em>40 хв тому</em></div>
+            <div class="src-item"><span><i data-i="doc"></i>Авіакомпанія · статус рейсу</span><em>1 год тому</em></div>
           </div>
         </div>
       </div>
     </div>
-  </header>
+  </div>
+</section>
 
-  <footer class="footer">Макет для хакатону «Ask the Airport» · дані рейсів: avionio.com · © 2026 HungrySeed</footer>
+<!-- ================= AIRPORTS ================= -->
+<section class="block" style="padding-top:0" id="airports">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Аеропорти</div>
+        <h2>Оберіть, де ви зараз</h2>
+      </div>
+    </div>
+    <!-- filled from AIRPORTS in js/landing.js -->
+    <div class="airports" id="airport-cards"></div>
+  </div>
+</section>
 
-  <script type="module" src="js/home.js"></script>
+<!-- ================= CTA ================= -->
+<div class="container" id="cta">
+  <div class="cta">
+    <div>
+      <h2>Менше стресу в аеропорту. Більше певності в кожному кроці.</h2>
+      <p>Відкрийте помічника свого аеропорту — реєстрація не потрібна.</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-ghost" href="#how">Як це працює</a>
+      <a class="btn btn-primary" href="airport.html?airport=KSC#chat"><i data-i="chat"></i>Почати розмову</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="logo"><div class="logo-mark"><i data-i="plane"></i></div>FlyAsk</div>
+    <span>Хакатон «Ask the Airport» · дані рейсів: <a href="https://www.avionio.com/" target="_blank" rel="noopener" style="text-decoration:underline">avionio.com</a></span>
+    <span>© 2026 HungrySeed</span>
+  </div>
+</footer>
+
+<script src="js/icons.js"></script>
+<script type="module" src="js/home.js"></script>
 </body>
 </html>
