@@ -1,0 +1,62 @@
+"""Settings (from .env), the airport profile, and fixed texts shown to passengers."""
+import json
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# --- OpenAI-compatible API (Perun) ---
+LLM_BASE_URL = os.getenv('LLM_BASE_URL', '')
+LLM_API_KEY = os.getenv('LLM_API_KEY', '')
+LLM_MODEL = os.getenv('LLM_MODEL', 'gpt-oss-120b')
+EMBED_MODEL = os.getenv('EMBED_MODEL', 'bge-m3')
+
+# --- Airport: chosen by ICAO code (e.g. LZKZ, LOWW) ---
+AIRPORT_ICAO = os.getenv('AIRPORT_ICAO', 'LZKZ').upper()
+
+DATA_DIR = f'data/{AIRPORT_ICAO}'
+DOCS_DIR = f'{DATA_DIR}/docs'
+INDEX_DIR = f'index/{AIRPORT_ICAO}'
+
+try:
+    with open(f'{DATA_DIR}/profile.json', encoding='utf-8') as f:
+        AIRPORT = json.load(f)
+except FileNotFoundError:
+    raise SystemExit(f'No data for {AIRPORT_ICAO}. Run: python scripts/build_airport.py {AIRPORT_ICAO}')
+
+# English + the airport's local language
+LANGUAGES = {'en': 'English'}
+if AIRPORT.get('lang'):
+    LANGUAGES[AIRPORT['lang']] = AIRPORT['lang_name']
+
+# --- Knowledge search ---
+TOP_K = 4
+MAX_DISTANCE = float(os.getenv('MAX_DISTANCE', '1.2'))
+
+# --- Fixed texts (returned when no verified source exists or API fails) ---
+FALLBACK = {
+    'en': "I can't confirm this from verified sources. "
+          'Please ask the airport information desk or check the airport website.',
+    'sk': 'Túto informáciu nemôžem potvrdiť z overených zdrojov. '
+          'Obráťte sa, prosím, na informačné centrum letiska alebo navštívte web letiska.',
+    'de': 'Ich kann diese Information nicht aus verifizierten Quellen bestätigen. '
+          'Bitte wenden Sie sich an den Informationsschalter oder besuchen Sie die Website des Flughafens.',
+}
+UNAVAILABLE = {
+    'en': 'The assistant is temporarily unavailable. Please ask the airport information desk.',
+    'sk': 'Asistent je dočasne nedostupný. Obráťte sa, prosím, na informačné centrum letiska.',
+    'de': 'Der Assistent ist vorübergehend nicht verfügbar. Bitte wenden Sie sich an den Informationsschalter.',
+}
+
+if AIRPORT.get('phone'):
+    phone = AIRPORT['phone']
+    for table in (FALLBACK, UNAVAILABLE):
+        table['en'] += f' Airport phone: {phone}.'
+        table['sk'] += f' Telefón letiska: {phone}.'
+        table['de'] += f' Flughafentelefon: {phone}.'
+
+
+def text(table: dict[str, str], lang: str) -> str:
+    """Return fixed text in the passenger's language, falling back to English."""
+    return table.get(lang, table['en'])

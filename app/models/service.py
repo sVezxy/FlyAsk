@@ -6,7 +6,7 @@ from app.models.base import Base, TimestampMixin
 # Same keys as CATEGORIES in app/osm.py, plus manual-only ones.
 SERVICE_CATEGORIES = (
     "food_and_drinks", "shops", "cash", "parking_and_cars", "pharmacy",
-    "wifi", "lounge", "family", "luggage_storage", "taxi", "transfer", "info",
+    "wifi", "lounge", "family", "luggage_storage", "taxi", "info",
 )
 
 

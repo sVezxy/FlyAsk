@@ -1,4 +1,4 @@
-"""Offline unit tests for app/avionio.py (Step a: departures/arrivals board).
+"""Offline unit tests for app/avionio.py (board and flight page scrapers).
 
 Uses built-in HTML fixtures and mocks requests.get (no network calls).
 
@@ -240,6 +240,202 @@ class TestAvionioBoard(unittest.TestCase):
             avionio._fetch("https://www.avionio.com/widget/en/ksc/departures?foo=1")
         )
         mock_get.assert_not_called()
+
+
+FLIGHT_FULL_HTML = """
+<html><body><main>
+  <h1>Live status: Flight IB795 Iberia <nobr>28 Nov 2026</nobr></h1>
+  <div id="flight">
+    <div class="card card-section">
+      <h2>IB795</h2>
+      <p class="sc sbg landed">Landed 18:58</p>
+      <p>Iberia</p>
+    </div>
+    <div class="card details">
+      <p class="color-grey">Departure</p>
+      <h2 class="h1"><a href="/en/airport/mad/departures">MAD &bull; Madrid</a></h2>
+      <p>Madrid Barajas Adolfo Suarez Airport</p>
+      <a href="#">Flights Madrid &rarr; Vienna</a>
+      <p>Scheduled</p><p>16:00</p><p>28 Nov</p>
+      <p>Departed</p><p>16:27</p><p>28 Nov</p>
+      <div><p>4</p><p>Terminal</p></div>
+      <div><p>H27</p><p>Gate</p></div>
+      <div><p>850 - 859</p><p>Check-in</p></div>
+    </div>
+    <div class="card details">
+      <p class="color-grey">Arrival</p>
+      <h2 class="h1"><a href="/en/airport/vie/arrivals">VIE &bull; Vienna</a></h2>
+      <p>Vienna Schwechat International Airport</p>
+      <p>Scheduled</p><p>19:05</p><p>28 Nov</p>
+      <p>Landed</p><p>18:58</p><p>28 Nov</p>
+      <div><p>3</p><p>Terminal</p></div>
+      <div><p>C34</p><p>Gate</p></div>
+      <div><p>10</p><p>Baggage</p></div>
+    </div>
+  </div>
+  <h2>Flight history for IB795 Iberia</h2>
+  <p>28 Nov 2026 16:00 MAD Madrid 19:05 VIE Vienna Landed 18:58</p>
+</main></body></html>
+"""
+
+FLIGHT_SPARSE_HTML = """
+<html><body><main>
+  <h1>Live status: Flight W95454 Wizz Air UK <nobr>28 Nov 2026</nobr></h1>
+  <div id="flight">
+    <div class="card card-section">
+      <h2>W95454</h2>
+      <p class="sc sbg estimated">Estimated 21:17</p>
+      <p>Wizz Air UK</p>
+    </div>
+    <div class="card details">
+      <p class="color-grey">Departure</p>
+      <h2 class="h1"><a href="/en/airport/ksc/departures">KSC &bull; Ko&scaron;ice</a></h2>
+      <p>Kosice Airport</p>
+      <p>Scheduled</p><p>20:40</p><p>28 Nov</p>
+      <p>Estimated</p><p>21:17</p><p>28 Nov</p>
+      <div><p>--</p><p>Terminal</p></div>
+      <div><p>--</p><p>Gate</p></div>
+      <div><p>--</p><p>Check-in</p></div>
+    </div>
+    <div class="card details">
+      <p class="color-grey">Arrival</p>
+      <h2 class="h1"><a href="/en/airport/ltn/arrivals">LTN &bull; London</a></h2>
+      <p>London Luton Airport</p>
+      <p>Scheduled</p><p>22:25</p><p>28 Nov</p>
+      <p>Estimated</p><p>--:--</p>
+      <div><p>--</p><p>Terminal</p></div>
+      <div><p>--</p><p>Gate</p></div>
+      <div><p>--</p><p>Baggage</p></div>
+    </div>
+  </div>
+</main></body></html>
+"""
+
+
+class TestAvionioFlight(unittest.TestCase):
+    """Offline tests for avionio.get_flight (Step b)."""
+
+    def setUp(self) -> None:
+        avionio.clear_cache()
+
+    @patch("app.avionio.requests.get")
+    def test_full_flight_page_parsing(self, mock_get) -> None:
+        mock_get.return_value = FakeResponse(200, FLIGHT_FULL_HTML)
+
+        result = avionio.get_flight("ib-795")
+
+        self.assertIsNotNone(result)
+        self.assertEqual(result["flight"], "IB795")
+        self.assertEqual(result["flight_slug"], "ib-795")
+        self.assertEqual(result["airline"], "Iberia")
+        self.assertEqual(result["status"], "Landed 18:58")
+        self.assertEqual(result["date"], "28 Nov 2026")
+        self.assertEqual(
+            result["source_url"], "https://www.avionio.com/en/flight/ib-795"
+        )
+
+        self.assertEqual(
+            result["departure"],
+            {
+                "airport": "MAD",
+                "city": "Madrid",
+                "scheduled_time": "16:00",
+                "scheduled_date": "28 Nov",
+                "status": "Departed",
+                "actual_time": "16:27",
+                "actual_date": "28 Nov",
+                "terminal": "4",
+                "gate": "H27",
+                "checkin": "850 - 859",
+            },
+        )
+        self.assertEqual(
+            result["arrival"],
+            {
+                "airport": "VIE",
+                "city": "Vienna",
+                "scheduled_time": "19:05",
+                "scheduled_date": "28 Nov",
+                "status": "Landed",
+                "actual_time": "18:58",
+                "actual_date": "28 Nov",
+                "terminal": "3",
+                "gate": "C34",
+                "baggage": "10",
+            },
+        )
+
+    @patch("app.avionio.requests.get")
+    def test_unpublished_placeholders_become_none(self, mock_get) -> None:
+        mock_get.return_value = FakeResponse(200, FLIGHT_SPARSE_HTML)
+
+        result = avionio.get_flight("W95454")
+
+        self.assertIsNotNone(result)
+        self.assertEqual(result["flight"], "W95454")
+        self.assertEqual(result["flight_slug"], "w9-5454")
+        self.assertEqual(result["airline"], "Wizz Air UK")
+        self.assertEqual(result["status"], "Estimated 21:17")
+
+        dep = result["departure"]
+        self.assertEqual(dep["airport"], "KSC")
+        self.assertEqual(dep["city"], "Košice")
+        self.assertEqual(dep["scheduled_time"], "20:40")
+        self.assertEqual(dep["actual_time"], "21:17")
+        self.assertIsNone(dep["terminal"])
+        self.assertIsNone(dep["gate"])
+        self.assertIsNone(dep["checkin"])
+
+        arr = result["arrival"]
+        self.assertEqual(arr["airport"], "LTN")
+        self.assertEqual(arr["city"], "London")
+        self.assertEqual(arr["scheduled_time"], "22:25")
+        self.assertIsNone(arr["actual_time"])
+        self.assertIsNone(arr["actual_date"])
+        self.assertIsNone(arr["terminal"])
+        self.assertIsNone(arr["gate"])
+        self.assertIsNone(arr["baggage"])
+
+    @patch("app.avionio.requests.get")
+    def test_flight_slug_normalization(self, mock_get) -> None:
+        mock_get.return_value = FakeResponse(200, FLIGHT_SPARSE_HTML)
+
+        cases = [
+            ("w9-5454", "https://www.avionio.com/en/flight/w9-5454"),
+            ("W95454", "https://www.avionio.com/en/flight/w9-5454"),
+            ("OS 277", "https://www.avionio.com/en/flight/os-277"),
+            (" 3O123 ", "https://www.avionio.com/en/flight/3o-123"),
+        ]
+        for raw_input, expected_url in cases:
+            avionio.clear_cache()
+            mock_get.reset_mock()
+            avionio.get_flight(raw_input)
+            mock_get.assert_called_once_with(
+                expected_url,
+                headers={"User-Agent": avionio.USER_AGENT},
+                timeout=10,
+            )
+
+    @patch("app.avionio.requests.get")
+    def test_invalid_flight_inputs_return_none_without_network(self, mock_get) -> None:
+        for bad in ("", "12345", "ABCDEF", "w9-5454?foo=1", "../etc", None):
+            self.assertIsNone(avionio.get_flight(bad))
+        mock_get.assert_not_called()
+
+    @patch("app.avionio.requests.get")
+    def test_unparseable_and_network_errors_return_none(self, mock_get) -> None:
+        mock_get.return_value = FakeResponse(200, "<html><body>No main</body></html>")
+        self.assertIsNone(avionio.get_flight("os-277"))
+
+        avionio.clear_cache()
+        mock_get.return_value = FakeResponse(
+            200, "<html><body><main>Unexpected page layout</main></body></html>"
+        )
+        self.assertIsNone(avionio.get_flight("os-277"))
+
+        avionio.clear_cache()
+        mock_get.side_effect = requests.ConnectionError("offline")
+        self.assertIsNone(avionio.get_flight("os-277"))
 
 
 if __name__ == "__main__":

@@ -1,24 +1,115 @@
-"""Tools the agent can call. Every tool output starts facts with a [source-id]."""
-import json
+"""Agent tools wired directly to app/avionio.py, app/osm.py, and app/knowledge.py.
+
+Every tool returns facts prefixed with [source-id] or NO_RELEVANT_DATA, and never
+raises exceptions. Dynamic tool sources are registered in TOOL_SOURCES so
+app/agent.py can verify every source id the model cites.
+"""
 from datetime import datetime
+from typing import Literal
 from zoneinfo import ZoneInfo
 
-import requests
 from langchain.tools import tool
 
-from app import kb
-from app.config import AIRPORT_ICAO, AIRPORT_TZ, TRANSPORT_PATH
+from app import avionio, osm
+from app.knowledge import search
+from app.settings import AIRPORT
 
 NO_DATA = 'NO_RELEVANT_DATA'
 
+# Dynamic sources added by tools at runtime: source_id -> {title, url, updated}
+TOOL_SOURCES: dict[str, dict] = {}
+
+ServiceCategory = Literal[
+    'food_and_drinks', 'shops', 'cash', 'parking_and_cars', 'pharmacy'
+]
+BoardKind = Literal['departures', 'arrivals']
+
+
+def now_local() -> datetime:
+    """Current local time at the configured airport."""
+    return datetime.now(ZoneInfo(AIRPORT['tz']))
+
+
+def _register_source(source_id: str, title: str, url: str, updated: str | None = None) -> str:
+    """Register a verifiable source URL in TOOL_SOURCES and return its id."""
+    TOOL_SOURCES[source_id] = {'title': title, 'url': url, 'updated': updated}
+    return source_id
+
+
+def _osm_id(source_url: str) -> str:
+    """Turn 'https://www.openstreetmap.org/node/123' into 'osm-node-123'."""
+    parts = source_url.rstrip('/').split('/')
+    return f'osm-{parts[-2]}-{parts[-1]}'
+
 
 @tool
-def kb_search(query: str) -> str:
-    """Search verified airport information: services, shops, food, pharmacy, lounges,
-    Wi-Fi, left luggage, reduced-mobility assistance, opening hours and airport rules
-    (security, liquids, luggage).
-    Returns passages prefixed with source ids in [brackets], or NO_RELEVANT_DATA."""
-    hits = kb.search(query)
+def find_service(category: ServiceCategory) -> str:
+    """Find reliable airport services from OpenStreetMap: food_and_drinks (cafes,
+    restaurants, bars), shops, cash (ATM, bank, currency exchange), parking_and_cars
+    (parking, car rental, taxi), or pharmacy.
+    If opening hours say 'not published', do not invent them.
+    Returns places prefixed with [source-id] or NO_RELEVANT_DATA."""
+    data = osm.get_services(AIRPORT['icao'], category)
+    if not data or not data['items']:
+        return NO_DATA
+
+    lines = []
+    for item in data['items']:
+        sid = _register_source(
+            _osm_id(item['source_url']),
+            f"OpenStreetMap: {item['name']} (ODbL)",
+            item['source_url'],
+        )
+        hours = item['opening_hours'] or 'not published in OpenStreetMap'
+        line = f"[{sid}] {item['name']} ({item['subtype']}). Opening hours: {hours}."
+        if item['details']:
+            line += f" Details: {item['details']}."
+        lines.append(line)
+    return '\n'.join(lines)
+
+
+@tool
+def get_transport() -> str:
+    """Find public transport stops and bus and tram lines near the airport terminal
+    (from OpenStreetMap). Does not contain minute-by-minute departure schedules.
+    Returns stops and routes prefixed with [source-id] or NO_RELEVANT_DATA."""
+    data = osm.get_transport(AIRPORT['icao'])
+    if not data or (not data['stops'] and not data['routes']):
+        return NO_DATA
+
+    lines = []
+    for stop in data['stops']:
+        sid = _register_source(
+            _osm_id(stop['source_url']),
+            f"OpenStreetMap: {stop['name']} stop (ODbL)",
+            stop['source_url'],
+        )
+        lines.append(f"[{sid}] Public transport stop ({stop['kind']}): {stop['name']}.")
+
+    for route in data['routes']:
+        sid = _register_source(
+            _osm_id(route['source_url']),
+            f"OpenStreetMap: {route['type']} {route['ref'] or 'route'} (ODbL)",
+            route['source_url'],
+        )
+        ref = route['ref'] or '?'
+        route_path = f"{route['from'] or '?'} -> {route['to'] or '?'}"
+        lines.append(f"[{sid}] {route['type']} line {ref}: {route_path}.")
+
+    return '\n'.join(lines)
+
+
+@tool
+def airport_rules(query: str) -> str:
+    """Look up EU rules for air passengers (Your Europe, europa.eu): security and
+    liquids in hand luggage, prohibited items, checked luggage, free assistance for
+    passengers with reduced mobility, and air passenger rights.
+    Mention that airlines or airports may have additional rules.
+    Returns passages prefixed with [source-id] or NO_RELEVANT_DATA."""
+    try:
+        hits = search(query, category='rule')
+    except Exception:
+        return NO_DATA
     if not hits:
         return NO_DATA
     return '\n\n'.join(
@@ -28,41 +119,82 @@ def kb_search(query: str) -> str:
 
 
 @tool
-def next_departures(limit: int = 5) -> str:
-    """Next public transport departures from the airport to the city centre."""
-    try:
-        with open(TRANSPORT_PATH, encoding='utf-8') as f:
-            departures = json.load(f)  # [{"time": "14:05", "line": "23", "to": "..."}]
-    except FileNotFoundError:
+def flight_board(board: BoardKind = 'departures', destination_or_origin: str = '') -> str:
+    """Check upcoming departures or arrivals on the airport flight board (avionio.com).
+    Optional `destination_or_origin` filters by city, airport IATA, or flight/codeshare
+    (e.g. 'London', 'VIE', 'W95454'). For live status, arrival time, terminal, and gate
+    of a specific flight, also call flight_status.
+    Returns flights prefixed with [source-id] or NO_RELEVANT_DATA."""
+    iata = AIRPORT.get('iata', '')
+    data = avionio.get_board(iata, board)
+    if not data or not data['flights']:
         return NO_DATA
-    now = datetime.now(ZoneInfo(AIRPORT_TZ)).strftime('%H:%M')
-    # TODO: weekday / weekend / holiday timetables
-    upcoming = [d for d in departures if d['time'] >= now][:limit]
-    if not upcoming:
-        return NO_DATA
-    lines = [f"{d['time']} line {d['line']} -> {d['to']}" for d in upcoming]
-    return '[gtfs-timetable] Next departures:\n' + '\n'.join(lines)
 
+    flights = data['flights']
+    needle = destination_or_origin.strip().lower()
+    if needle:
+        flights = [
+            f for f in flights
+            if needle in f['city'].lower()
+            or needle == f['airport_iata'].lower()
+            or needle in f['flight'].lower()
+            or any(needle in cs['flight'].lower() for cs in f['codeshares'])
+        ]
+        if not flights:
+            return NO_DATA
 
-# ---------- Bonus levels: write the tool here, then add it to TOOLS ----------
+    sid = _register_source(
+        f"avionio-{iata.lower()}-{board}",
+        f"Avionio {iata.upper()} {board} board (as is)",
+        data['source_url'],
+    )
+    lines = [
+        f"[{sid}] {iata.upper()} {board} (note: call flight_status for live status and gate):"
+    ]
+    for f in flights[:15]:
+        cs = ', '.join(c['flight'] for c in f['codeshares'])
+        cs_text = f" (codeshares: {cs})" if cs else ''
+        lines.append(
+            f"[{sid}] {f['date']} {f['time']} | {f['flight']} ({f['airline']}) "
+            f"| {f['airport_iata']} {f['city']} | board status: {f['status']}{cs_text}"
+        )
+    return '\n'.join(lines)
+
 
 @tool
-def airport_weather() -> str:  # Level 3
-    """Current aviation weather (METAR) at the airport. Useful for delay-related questions."""
-    try:
-        r = requests.get(
-            'https://aviationweather.gov/api/data/metar',
-            params={'ids': AIRPORT_ICAO, 'format': 'json'},
-            timeout=10,
-        )
-        r.raise_for_status()
-        data = r.json()
-    except (requests.RequestException, ValueError):
-        return NO_DATA
+def flight_status(flight: str) -> str:
+    """Get live details for a specific flight number (e.g. 'W95454', 'OS 652', 'os-652')
+    from avionio.com: departure & arrival cities, scheduled and estimated/actual times,
+    live status, terminal, and gate. Any field shown as 'not published' must be reported
+    honestly as not published.
+    Returns flight details prefixed with [source-id] or NO_RELEVANT_DATA."""
+    data = avionio.get_flight(flight)
     if not data:
         return NO_DATA
-    return f"[awc-metar] {data[0].get('rawOb', '')}"
+
+    sid = _register_source(
+        f"avionio-{data['flight_slug']}",
+        f"Avionio flight {data['flight']} (as is)",
+        data['source_url'],
+    )
+    dep = data['departure']
+    arr = data['arrival']
+
+    def pub(val: str | None) -> str:
+        return val if val else 'not published'
+
+    return (
+        f"[{sid}] Flight {data['flight']} ({pub(data['airline'])}) on {pub(data['date'])}. "
+        f"Live status: {pub(data['status'])}.\n"
+        f"[{sid}] Departure: {dep['airport']} {pub(dep['city'])} | "
+        f"scheduled {pub(dep['scheduled_time'])} ({pub(dep['scheduled_date'])}), "
+        f"{dep['status']} {pub(dep['actual_time'])} | "
+        f"terminal: {pub(dep['terminal'])}, gate: {pub(dep['gate'])}, check-in: {pub(dep['checkin'])}.\n"
+        f"[{sid}] Arrival: {arr['airport']} {pub(arr['city'])} | "
+        f"scheduled {pub(arr['scheduled_time'])} ({pub(arr['scheduled_date'])}), "
+        f"{arr['status']} {pub(arr['actual_time'])} | "
+        f"terminal: {pub(arr['terminal'])}, gate: {pub(arr['gate'])}, baggage: {pub(arr['baggage'])}."
+    )
 
 
-# Core tools. Bonus levels: append e.g. airport_weather (L3), flight_status (L2).
-TOOLS = [kb_search, next_departures]
+TOOLS = [find_service, get_transport, airport_rules, flight_board, flight_status]

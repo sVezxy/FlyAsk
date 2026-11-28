@@ -25,7 +25,7 @@ CATEGORIES = {
     "parking_and_cars": {"parking", "car_rental", "taxi"},
     "pharmacy": {"pharmacy"},
 }
-_TRANSIT_ROUTES = {"bus", "train", "light_rail", "tram", "subway"}
+_TRANSIT_ROUTES = {"bus", "light_rail", "tram", "subway"}  # no trains: out of scope
 
 
 def _osm_url(el: dict) -> str:
@@ -50,7 +50,7 @@ def _fetch_osm(icao: str) -> dict | None:
         '  nwr["railway"~"^(station|halt)$"](area.a);\n'
         '  nwr["railway"~"^(station|halt)$"](around.t:400);\n'
         ")->.s;\n.s out tags center;\n"
-        'rel(bn.s)["type"="route"]["route"~"^(bus|train|light_rail|tram|subway)$"];\nout tags;'
+        'rel(bn.s)["type"="route"]["route"~"^(bus|light_rail|tram|subway)$"];\nout tags;'
     )
     for endpoint in OVERPASS_URLS:
         try:
@@ -182,7 +182,7 @@ def get_transport(
     data_dir: Path | str = DATA_DIR,
     fetch_if_missing: bool = True,
 ) -> dict | None:
-    """Return deduplicated bus/train stops and route lines near the airport."""
+    """Return deduplicated bus stops and route lines near the airport (trains are out of scope)."""
     data = load_osm(icao, data_dir=data_dir, fetch_if_missing=fetch_if_missing)
     if data is None:
         return None
@@ -192,8 +192,8 @@ def get_transport(
 
     for el in data["elements"]:
         tags = el.get("tags") or {}
-        if (tags.get("highway") == "bus_stop" or tags.get("railway") in ("station", "halt")) and tags.get("name"):
-            kind = "train" if tags.get("railway") else "bus"
+        if tags.get("highway") == "bus_stop" and tags.get("name"):
+            kind = "bus"
             name = tags["name"].strip()
             stops.setdefault(
                 f"{kind}:{name.lower()}",

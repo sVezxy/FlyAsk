@@ -1,0 +1,16 @@
+{
+ "icao": "LOWW",
+ "iata": "VIE",
+ "name": "Vienna International Airport",
+ "local_name": "Vienna Airport",
+ "phone": "",
+ "website": "https://www.viennaairport.com/",
+ "lat": 48.1045818,
+ "lon": 16.5592147,
+ "osm_url": "https://www.openstreetmap.org/way/75732093",
+ "tz": "Europe/Vienna",
+ "country": "AT",
+ "lang": "de",
+ "lang_name": "German",
+ "eu": true
+}

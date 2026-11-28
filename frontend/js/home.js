@@ -58,7 +58,7 @@ async function init() {
     airports = await fetchAirports();
     renderAirports();
   } catch {
-    showError('Сервер недоступний. Запустіть бекенд: uvicorn app.api:app --reload');
+    showError('Сервер недоступний. Запустіть бекенд: uvicorn app.main:app --reload');
   }
 }
 

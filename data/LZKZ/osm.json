@@ -1,0 +1,1213 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-28T16:41:35Z",
+  "timestamp_areas_base": "2026-11-28T14:41:36Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 288511298,
+   "lat": 48.6731474,
+   "lon": 21.2377181,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Všeobecná úverová banka",
+    "brand:short": "VÚB",
+    "brand:wikidata": "Q12778981",
+    "brand:wikipedia": "sk:Všeobecná úverová banka",
+    "cash_in": "no",
+    "covered": "yes",
+    "currency:EUR": "yes",
+    "drive_through": "no",
+    "lit": "yes",
+    "name": "Všeobecná úverová banka",
+    "note": "Košice (letisko Košice)",
+    "opening_hours": "24/7",
+    "operator": "Všeobecná úverová banka",
+    "operator:wikidata": "Q12778981",
+    "operator:wikipedia": "sk:Všeobecná úverová banka",
+    "ref": "S6AV542L",
+    "short_name": "VUB",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 708959056,
+   "lat": 48.6682858,
+   "lon": 21.2356245,
+   "tags": {
+    "charge": "8.00 EUR/adult",
+    "email": "muzeum.letectva@stm-ke.sk",
+    "fee": "yes",
+    "museum": "aviation",
+    "name": "Múzeum letectva",
+    "opening_hours": "Tu-Fr 09:00-16:00; Sa-Su 10:00-17:00",
+    "operator": "Slovenské technické múzeum Košice",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "phone": "+421 55 68 322 72;+421 903 747 595",
+    "start_date": "2002-08-24",
+    "tourism": "museum",
+    "website": "https://stm-ke.sk/sk/pobocky/muzeum-letectva-v-kosiciach/zakladne-informacie",
+    "wheelchair": "limited",
+    "wikidata": "Q17512514",
+    "wikimedia_commons": "Category:Aviation museum in Košice",
+    "wikipedia": "sk:Múzeum letectva Košice"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1787109847,
+   "lat": 48.6734868,
+   "lon": 21.2373107,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Letisko",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "network:wikipedia": "en:Public transport in Košice",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "operator:wikipedia": "sk:Dopravný podnik mesta Košice",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1787115217,
+   "lat": 48.6727822,
+   "lon": 21.2368905,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Letisko",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "network:wikipedia": "en:Public transport in Košice",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "operator:wikipedia": "sk:Dopravný podnik mesta Košice",
+    "public_transport": "platform",
+    "shelter": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302032,
+   "lat": 48.6732467,
+   "lon": 21.2373791,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302033,
+   "lat": 48.6731943,
+   "lon": 21.2373576,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302034,
+   "lat": 48.6727976,
+   "lon": 21.2369227,
+   "tags": {
+    "amenity": "bench"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302035,
+   "lat": 48.6728441,
+   "lon": 21.2370124,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302036,
+   "lat": 48.6728943,
+   "lon": 21.2370911,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302037,
+   "lat": 48.6729444,
+   "lon": 21.2371491,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302038,
+   "lat": 48.6731505,
+   "lon": 21.2373286,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302039,
+   "lat": 48.6730794,
+   "lon": 21.2372775,
+   "tags": {
+    "amenity": "bench",
+    "backrest": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302040,
+   "lat": 48.6729257,
+   "lon": 21.2371187,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-08-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302041,
+   "lat": 48.6728273,
+   "lon": 21.2369696,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-08-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302042,
+   "lat": 48.6731245,
+   "lon": 21.2372982,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-08-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302043,
+   "lat": 48.6732312,
+   "lon": 21.2373617,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-08-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302044,
+   "lat": 48.6731883,
+   "lon": 21.2373341,
+   "tags": {
+    "amenity": "vending_machine",
+    "check_date": "2024-12-30",
+    "covered": "yes",
+    "currency:EUR": "yes",
+    "indoor": "no",
+    "manufacturer": "Mikomat",
+    "operator": "DPMK",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "ref": "047",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302045,
+   "lat": 48.6726816,
+   "lon": 21.2366774,
+   "tags": {
+    "amenity": "vending_machine",
+    "covered": "yes",
+    "currency:EUR": "yes",
+    "indoor": "no",
+    "operator": "Letisko Košice",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4983302046,
+   "lat": 48.6730555,
+   "lon": 21.237694,
+   "tags": {
+    "amenity": "vending_machine",
+    "covered": "yes",
+    "currency:EUR": "yes",
+    "indoor": "yes",
+    "operator": "Letisko Košice",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "vending": "parking_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5519935651,
+   "lat": 48.67326,
+   "lon": 21.2376635,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Steward Bistrorante"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5559793331,
+   "lat": 48.6728793,
+   "lon": 21.2370488,
+   "tags": {
+    "amenity": "post_box",
+    "drive_through": "no",
+    "operator": "Slovenská pošta",
+    "operator:wikidata": "Q1191849",
+    "operator:wikipedia": "en:Slovenská pošta",
+    "website": "https://www.posta.sk/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5559793332,
+   "lat": 48.6732707,
+   "lon": 21.2374292,
+   "tags": {
+    "amenity": "waste_basket",
+    "check_date": "2024-08-14"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5559793333,
+   "lat": 48.6730493,
+   "lon": 21.2372298,
+   "tags": {
+    "amenity": "taxi",
+    "capacity": "7",
+    "email": "airtaxi@air-taxi.sk",
+    "opening_hours": "24/7",
+    "operator": "Air-Taxi",
+    "phone": "+421 940 645 645",
+    "website": "https://www.air-taxi.sk/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5597143526,
+   "lat": 48.6727374,
+   "lon": 21.2369963,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Avis",
+    "brand:wikidata": "Q791136",
+    "brand:wikipedia": "en:Avis Car Rental",
+    "email": "ksc@avis.sk",
+    "name": "Avis",
+    "official_name": "Avis Car Rental",
+    "opening_hours": "Mo-Fr 07:30-16:30",
+    "operator": "United Rental Group, s.r.o.",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 902 933 893",
+    "website": "https://www.avis.sk/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717133,
+   "lat": 48.6679182,
+   "lon": 21.2345475,
+   "tags": {
+    "amenity": "waste_disposal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717134,
+   "lat": 48.6679198,
+   "lon": 21.2345734,
+   "tags": {
+    "amenity": "waste_disposal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717177,
+   "lat": 48.6727928,
+   "lon": 21.2370998,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Buchbinder",
+    "email": "airport.kosice@buchbinder.sk",
+    "name": "Buchbinder",
+    "opening_hours": "Mo-Fr 08:00-16:30",
+    "operator": "A. Klees Slovakia, s.r.o.",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 55 683 23 97",
+    "website": "https://aklees.sk/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717178,
+   "lat": 48.6728519,
+   "lon": 21.237193,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Budget",
+    "brand:wikidata": "Q1001437",
+    "brand:wikipedia": "en:Budget Rent a Car",
+    "email": "airportke@budget-sk.com",
+    "name": "Budget",
+    "official_name": "Budget Rent a Car",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "operator": "Budget",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 55 683 2256",
+    "website": "https://www.budget.com/en/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717180,
+   "lat": 48.6729893,
+   "lon": 21.2373532,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Europcar",
+    "brand:wikidata": "Q1376256",
+    "brand:wikipedia": "en:Europcar",
+    "check_date": "2024-08-14",
+    "email": "ksct01@europcar.sk",
+    "name": "Europcar",
+    "opening_hours": "24/7",
+    "operator": "Europcar Slovakia",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 918 627 459",
+    "website": "https://www.europcar.sk/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717181,
+   "lat": 48.6730546,
+   "lon": 21.237411,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Hertz",
+    "brand:wikidata": "Q1543874",
+    "brand:wikipedia": "en:The Hertz Corporation",
+    "email": "ksc@hertz.sk",
+    "name": "Hertz",
+    "opening_hours": "Mo-Fr 07:00-15:30; Su 07:00-15:30",
+    "operator": "Hertz Autopožičovňa s.r.o.",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 257 201 271",
+    "website": "https://www.hertz.com/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717182,
+   "lat": 48.6731179,
+   "lon": 21.2374535,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Sixt",
+    "brand:wikidata": "Q705664",
+    "brand:wikipedia": "en:Sixt",
+    "check_date:opening_hours": "2024-08-14",
+    "email": "kosice@sixt.sk",
+    "name": "Sixt",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "operator": "Sixt",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 55 623 49 49",
+    "website": "https://www.sixt.global/",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6042717183,
+   "lat": 48.6731808,
+   "lon": 21.2374733,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Enterprise",
+    "brand:wikidata": "Q17085454",
+    "brand:wikipedia": "en:Enterprise Rent-A-Car",
+    "email": "kosice@ehiglobal.sk",
+    "name": "Enterprise",
+    "official_name": "Enterprise Rent-A-Car",
+    "opening_hours": "Mo-Su 07:00-19:00",
+    "operator": "Enterprise",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 910 880 491",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6529932412,
+   "lat": 48.6724723,
+   "lon": 21.2360212,
+   "tags": {
+    "access": "yes",
+    "amenity": "charging_station",
+    "authentication:app": "yes",
+    "authentication:membership_card": "yes",
+    "bicycle": "no",
+    "brand": "ZSE Drive",
+    "brand:wikidata": "Q116450454",
+    "capacity": "2",
+    "fee": "yes",
+    "motorcar": "yes",
+    "name": "ZSE Drive",
+    "opening_hours": "24/7",
+    "operator": "Západoslovenská energetika",
+    "operator:short": "ZSE",
+    "operator:wikidata": "Q246921",
+    "parking:fee": "3€/h",
+    "socket:chademo": "1",
+    "socket:chademo:output": "50 kW",
+    "socket:type2": "1",
+    "socket:type2:output": "43 kW",
+    "socket:type2_combo": "1",
+    "socket:type2_combo:output": "50 kW"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6566573209,
+   "lat": 48.6726756,
+   "lon": 21.2367724,
+   "tags": {
+    "amenity": "bicycle_rental",
+    "brand": "ANTIK SmartWay",
+    "brand:wikidata": "Q108106650",
+    "covered": "no",
+    "email": "info@verejnybicykel.sk",
+    "fee": "yes",
+    "name": "Letisko Košice",
+    "network": "ANTIK SmartWay",
+    "network:wikidata": "Q108106650",
+    "opening_hours": "24/7",
+    "operator": "Antik Telecom",
+    "operator:type": "private",
+    "operator:wikidata": "Q30297477",
+    "operator:wikipedia": "sk:Antik Telecom",
+    "payment:app": "yes",
+    "phone": "+421 650 777 888",
+    "website": "https://www.verejnybicykel.sk/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6665126823,
+   "lat": 48.6726332,
+   "lon": 21.2370503,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Propeller",
+    "outdoor_seating": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6707382768,
+   "lat": 48.6727337,
+   "lon": 21.2374436,
+   "tags": {
+    "name": "Suveníry",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6707382769,
+   "lat": 48.6726318,
+   "lon": 21.2372987,
+   "tags": {
+    "duty_free": "yes",
+    "name": "Travel Value & Duty Free Shop",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8779668437,
+   "lat": 48.6726751,
+   "lon": 21.2365632,
+   "tags": {
+    "amenity": "motorcycle_rental",
+    "amenity_1": "charging_station",
+    "email": "info@verejnyskuter.sk",
+    "motorcycle": "rental",
+    "motorcycle:sales": "no",
+    "motorcycle:type": "electric",
+    "name": "Letisko Košice",
+    "opening_hours": "24/7",
+    "operator": "ANTIK Telecom s.r.o.",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 650 777 888",
+    "website": "https://www.verejnyskuter.sk/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9857550370,
+   "lat": 48.672844,
+   "lon": 21.2375527,
+   "tags": {
+    "amenity": "public_bookcase",
+    "indoor": "yes",
+    "lit": "yes",
+    "operator": "Knižnica pre mládež mesta Košice",
+    "public_bookcase:type": "wooden_cabinet"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9901062912,
+   "lat": 48.6757034,
+   "lon": 21.2522238,
+   "tags": {
+    "amenity": "restaurant",
+    "contact:email": "info@pilotbar.sk",
+    "contact:facebook": "https://www.facebook.com/pilot.bar.kosice",
+    "contact:phone": "+421 949 774 000",
+    "name": "Pilot Bar",
+    "website": "https://www.pilotbar.sk/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10661244708,
+   "lat": 48.6729933,
+   "lon": 21.2375074,
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "opening_hours": "24/7",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10931432953,
+   "lat": 48.6682496,
+   "lon": 21.234654,
+   "tags": {
+    "amenity": "cafe",
+    "name:signed": "no",
+    "opening_hours": "Tu-Fr 09:00-16:00; Sa,Su 10:00-17:00"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10931432954,
+   "lat": 48.6681911,
+   "lon": 21.2346353,
+   "tags": {
+    "amenity": "toilets",
+    "changing_table": "no",
+    "fee": "no",
+    "toilets:disposal": "flush",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11238171869,
+   "lat": 48.6725953,
+   "lon": 21.2371556,
+   "tags": {
+    "amenity": "toilets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12579654840,
+   "lat": 48.67591,
+   "lon": 21.2528767,
+   "tags": {
+    "amenity": "hunting_stand",
+    "shelter": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14168845226,
+   "lat": 48.6723785,
+   "lon": 21.2371235,
+   "tags": {
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "cold_water": "yes",
+    "fee": "no",
+    "indoor": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 80130299,
+   "center": {
+    "lat": 48.6613618,
+    "lon": 21.2398869
+   },
+   "tags": {
+    "addr:city": "Košice",
+    "addr:postcode": "041 75",
+    "addr:street": "Letisko Košice",
+    "aerodrome": "international",
+    "aerodrome:type": "international",
+    "aeroway": "aerodrome",
+    "ele": "230",
+    "email": "dispecing@airportkosice.sk",
+    "iata": "KSC",
+    "icao": "LZKZ",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Medzinárodné letisko Košice",
+    "name:en": "Košice International Airport",
+    "operator": "Letisko Košice - Airport Košice, a.s.",
+    "operator:type": "private",
+    "phone": "+421 55 683 2100",
+    "source": "EEA-urbanatlas2006",
+    "urbanatlas:CITIES": "Kosice",
+    "urbanatlas:CODE": "12400",
+    "urbanatlas:LUZ_OR_CIT": "SK002L",
+    "urbanatlas:PROD_DATE": "2009",
+    "website": "https://www.airportkosice.sk/",
+    "wikidata": "Q777774",
+    "wikipedia": "sk:Letisko Košice"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167302484,
+   "center": {
+    "lat": 48.6753077,
+    "lon": 21.2388113
+   },
+   "tags": {
+    "addr:city": "Košice",
+    "addr:conscriptionnumber": "997",
+    "addr:country": "SK",
+    "addr:housenumber": "997",
+    "addr:place": "Barca",
+    "addr:postcode": "04017",
+    "brand": "Felbermayr",
+    "brand:wikidata": "Q19687619",
+    "building": "yes",
+    "email": "m.rabatinova@felbermayr.sk",
+    "name": "Felbermayr",
+    "operator": "FELBERMAYR SLOVAKIA, s.r.o.",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+421 915 997 946",
+    "ref:minvskaddress": "7002246955",
+    "shop": "trade",
+    "source": "Bing",
+    "source:addr": "minvskaddress 2023-07",
+    "trade": "construction_equipment",
+    "website": "https://www.felbermayr.sk/"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167304711,
+   "center": {
+    "lat": 48.6729115,
+    "lon": 21.2373843
+   },
+   "tags": {
+    "addr:city": "Košice",
+    "addr:conscriptionnumber": "1221",
+    "addr:country": "SK",
+    "addr:housenumber": "1221",
+    "addr:place": "Barca",
+    "addr:postcode": "04017",
+    "aeroway": "terminal",
+    "air_conditioning": "yes",
+    "baby_feeding": "no",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Terminál 1",
+    "name:en": "Terminal 1",
+    "operator": "Letisko Košice",
+    "ref:minvskaddress": "7002240828",
+    "smoking": "no",
+    "source": "bing;survey",
+    "source:addr": "minvskaddress 2023-07",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167304723,
+   "center": {
+    "lat": 48.672413,
+    "lon": 21.2366337
+   },
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "capacity:disabled": "3",
+    "charge": "10 min. free;3 EUR/hour",
+    "covered": "no",
+    "description": "First 10 minutes free, then €3/hour.",
+    "email": "parking@airportkosice.sk",
+    "fee": "yes",
+    "name": "P2",
+    "opening_hours": "24/7",
+    "operator": "Letisko Košice",
+    "operator:type": "private",
+    "park_ride": "no",
+    "parking": "surface",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "supervised": "no",
+    "surface": "paved",
+    "website": "https://www.airportkosice.sk/pre-cestujucich/parkovanie",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 167304998,
+   "center": {
+    "lat": 48.6712957,
+    "lon": 21.2377575
+   },
+   "tags": {
+    "addr:city": "Košice",
+    "addr:conscriptionnumber": "984",
+    "addr:country": "SK",
+    "addr:housenumber": "984",
+    "addr:place": "Barca",
+    "addr:postcode": "04017",
+    "amenity": "fire_station",
+    "building": "yes",
+    "name": "HaZZ Airport Košice",
+    "operator": "Hasičský a záchranný zbor",
+    "operator:short": "HaZZ",
+    "operator:wikidata": "Q13417976",
+    "ref:minvskaddress": "7002247362",
+    "source": "Bing",
+    "source:addr": "minvskaddress 2023-07"
+   }
+  },
+  {
+   "type": "way",
+   "id": 575205547,
+   "center": {
+    "lat": 48.6730357,
+    "lon": 21.2354021
+   },
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "charge": "30.00 EUR/day",
+    "covered": "no",
+    "email": "parking@airportkosice.sk",
+    "fee": "yes",
+    "name": "P3",
+    "opening_hours": "24/7",
+    "operator": "Letisko Košice",
+    "operator:type": "private",
+    "parking": "surface",
+    "payment:cash": "yes",
+    "payment:coins": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "supervised": "no",
+    "surface": "paved",
+    "website": "https://www.airportkosice.sk/pre-cestujucich/parkovanie",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 591867693,
+   "center": {
+    "lat": 48.6734371,
+    "lon": 21.237357
+   },
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "covered": "no",
+    "departures_board": "timetable",
+    "highway": "platform",
+    "lit": "yes",
+    "name": "Letisko",
+    "name:en": "Airport",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "public_transport": "platform",
+    "surface": "paving_stones",
+    "tactile_paving": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 591867696,
+   "center": {
+    "lat": 48.6727589,
+    "lon": 21.2368049
+   },
+   "tags": {
+    "bus": "yes",
+    "covered": "no",
+    "departures_board": "no",
+    "highway": "platform",
+    "lit": "yes",
+    "name": "Letisko",
+    "name:en": "Airport",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "public_transport": "platform",
+    "surface": "paving_stones",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 633498575,
+   "center": {
+    "lat": 48.6719892,
+    "lon": 21.2361144
+   },
+   "tags": {
+    "amenity": "parking",
+    "capacity": "29",
+    "capacity:disabled": "1",
+    "fee": "yes",
+    "parking": "surface",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 641695012,
+   "center": {
+    "lat": 48.6682656,
+    "lon": 21.2342087
+   },
+   "tags": {
+    "access": "customers",
+    "amenity": "parking",
+    "capacity": "11",
+    "fee": "no",
+    "operator": "Múzeum letectva",
+    "park_ride": "no",
+    "parking": "surface",
+    "supervised": "no",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 699338743,
+   "center": {
+    "lat": 48.6723045,
+    "lon": 21.2349099
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "email": "parking@airportkosice.sk",
+    "fee": "no",
+    "parking": "surface",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040243,
+   "center": {
+    "lat": 48.6722345,
+    "lon": 21.2360707
+   },
+   "tags": {
+    "amenity": "parking",
+    "capacity": "6",
+    "fee": "yes",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040244,
+   "center": {
+    "lat": 48.6722037,
+    "lon": 21.2361935
+   },
+   "tags": {
+    "amenity": "parking",
+    "capacity": "6",
+    "fee": "yes",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040247,
+   "center": {
+    "lat": 48.6721802,
+    "lon": 21.2358611
+   },
+   "tags": {
+    "amenity": "parking",
+    "capacity": "12",
+    "fee": "yes",
+    "orientation": "diagonal",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040248,
+   "center": {
+    "lat": 48.6708245,
+    "lon": 21.2354623
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "fee": "no",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040253,
+   "center": {
+    "lat": 48.6725135,
+    "lon": 21.2358295
+   },
+   "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "fee": "yes",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040254,
+   "center": {
+    "lat": 48.6724709,
+    "lon": 21.2360595
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "charging"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040255,
+   "center": {
+    "lat": 48.672448,
+    "lon": 21.2360365
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "charging"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1178040259,
+   "center": {
+    "lat": 48.6725701,
+    "lon": 21.2361318
+   },
+   "tags": {
+    "amenity": "parking_space",
+    "capacity": "1",
+    "parking_space": "bus"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1487105271,
+   "center": {
+    "lat": 48.6770338,
+    "lon": 21.2513636
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "capacity": "12",
+    "fee": "no",
+    "orientation": "perpendicular",
+    "parking": "street_side",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1557615879,
+   "center": {
+    "lat": 48.6718391,
+    "lon": 21.2364018
+   },
+   "tags": {
+    "access": "private",
+    "amenity": "parking",
+    "fee": "no",
+    "parking": "surface",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 2854537,
+   "center": {
+    "lat": 48.6975389,
+    "lon": 21.2454683
+   },
+   "tags": {
+    "from": "Letisko",
+    "name": "23",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "network:wikipedia": "en:Public transport in Košice",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "operator:wikipedia": "sk:Dopravný podnik mesta Košice",
+    "ref": "23",
+    "route": "bus",
+    "to": "Staničné námestie",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 2854538,
+   "center": {
+    "lat": 48.6975724,
+    "lon": 21.2402108
+   },
+   "tags": {
+    "colour": "#0e8ccc",
+    "duration": "00:21",
+    "from": "Staničné námestie",
+    "name": "Bus 23: Staničné námestie => Letisko",
+    "network": "MHD Košice",
+    "network:wikidata": "Q104904552",
+    "network:wikipedia": "en:Public transport in Košice",
+    "operator": "Dopravný podnik mesta Košice",
+    "operator:short": "DPMK",
+    "operator:wikidata": "Q2265496",
+    "operator:wikipedia": "sk:Dopravný podnik mesta Košice",
+    "ref": "23",
+    "route": "bus",
+    "to": "Letisko",
+    "type": "route"
+   }
+  }
+ ]
+}

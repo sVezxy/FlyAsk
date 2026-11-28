@@ -1,4 +1,4 @@
-"""Background OSM sync: started by the FastAPI lifespan in app/api.py.
+"""Background OSM sync: started by the FastAPI lifespan in app/main.py.
 
 Every hour it checks which airports were synced more than OSM_SYNC_HOURS ago (or never)
 and re-imports only those (services, then transport routes to the city centre). Errors are logged; the server keeps running.
