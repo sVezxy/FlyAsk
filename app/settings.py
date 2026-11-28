@@ -49,6 +49,22 @@ UNAVAILABLE = {
     'de': 'Der Assistent ist vorübergehend nicht verfügbar. Bitte wenden Sie sich an den Informationsschalter.',
 }
 
+# Shown when the model called no tool: greeting, off-topic question, or prompt injection
+CAPABILITIES = {
+    'en': f"Hello! I'm the passenger assistant of {AIRPORT['name']}. I can help with flights "
+          '(departures, arrivals, live status, gate), cafes, shops, ATMs, parking and taxis, '
+          'public transport to the city, and EU passenger rules (hand luggage, assistance, '
+          'cancelled flights). For example: "Where can I get a coffee?"',
+    'sk': f"Dobrý deň! Som asistent pre cestujúcich – {AIRPORT['name']}. Pomôžem s letmi "
+          '(odlety, prílety, aktuálny stav, gate), kaviarňami, obchodmi, bankomatmi, parkovaním '
+          'a taxíkmi, verejnou dopravou do mesta a pravidlami EÚ pre cestujúcich (príručná '
+          'batožina, asistencia, zrušené lety). Napríklad: „Kde si môžem dať kávu?“',
+    'de': f"Hallo! Ich bin der Passagierassistent – {AIRPORT['name']}. Ich helfe bei Flügen "
+          '(Abflüge, Ankünfte, Live-Status, Gate), Cafés, Geschäften, Geldautomaten, Parken und '
+          'Taxis, öffentlichen Verkehrsmitteln in die Stadt und EU-Fluggastrechten (Handgepäck, '
+          'Unterstützung, annullierte Flüge). Zum Beispiel: „Wo kann ich einen Kaffee trinken?“',
+}
+
 if AIRPORT.get('phone'):
     phone = AIRPORT['phone']
     for table in (FALLBACK, UNAVAILABLE):

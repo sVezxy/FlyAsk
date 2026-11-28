@@ -2,17 +2,29 @@
 Chat: http://localhost:8000   API docs: http://localhost:8000/docs
 """
 import logging
+import re
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app.agent import get_source, run_agent, verified_source_ids
-from app.settings import AIRPORT, FALLBACK, LANGUAGES, UNAVAILABLE, text
+from app.agent import TOOL_NAMES, get_source, run_agent, verified_source_ids
+from app.settings import AIRPORT, CAPABILITIES, FALLBACK, LANGUAGES, UNAVAILABLE, text
 
 logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(message)s')
 logging.getLogger('faiss').setLevel(logging.WARNING)
 log = logging.getLogger(__name__)
+
+# '[osm-node-123]', '[eu-air-en-4]', '[avionio-os-652]' written into the answer text,
+# with the space before it (or after it, at the start of a line)
+SOURCE_ID = r'\[(?:osm|eu|avionio)-[\w-]+\]'
+SOURCE_TAG = re.compile(rf'(?m)^{SOURCE_ID}[ \t]*|[ \t]*{SOURCE_ID}')
+
+
+def clean_answer(answer: str) -> str:
+    """Remove [source-id] tags and Markdown bold: the chat UI shows plain text."""
+    return SOURCE_TAG.sub('', answer).replace('**', '').strip()
+
 
 app = FastAPI(title=f"FlyAsk – Ask the Airport ({AIRPORT['name']})")
 
@@ -48,11 +60,14 @@ def ask(req: AskRequest) -> AskResponse:
     log.info('Q[%s]: %s | tools: %s | claimed: %s | verified: %s',
              req.lang, req.question, tools_called, out.source_ids, ids)
 
+    # AgentAnswer (structured output) is not a real tool: no real tool -> greeting/off-topic
+    real_tools = [name for name in tools_called if name in TOOL_NAMES]
     if not ids:
-        return AskResponse(answer=text(FALLBACK, req.lang), sources=[])
+        table = FALLBACK if real_tools else CAPABILITIES
+        return AskResponse(answer=text(table, req.lang), sources=[])
 
     sources = [Source(id=i, **get_source(i)) for i in ids]
-    return AskResponse(answer=out.answer, sources=sources)
+    return AskResponse(answer=clean_answer(out.answer), sources=sources)
 
 
 @app.get('/info')
