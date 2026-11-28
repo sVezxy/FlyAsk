@@ -8,3 +8,7 @@ faiss-cpu
 python-dotenv
 requests
 pydantic
+pydantic-settings
+sqlalchemy>=2.0
+psycopg2-binary
+alembic
