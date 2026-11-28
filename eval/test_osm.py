@@ -76,7 +76,7 @@ class TestOsm(unittest.TestCase):
 
     def test_transport_stops_and_route_dedup(self) -> None:
         tr = osm.get_transport("LOWW", data_dir=self.data_dir)
-        self.assertEqual(len(tr["stops"]), 2)
+        self.assertEqual([s["name"] for s in tr["stops"]], ["Flughafen Wien Busterminal"])  # railway station ignored
         self.assertEqual(len(tr["routes"]), 1)
         self.assertEqual(tr["routes"][0]["ref"], "VAB2")
         self.assertEqual(tr["routes"][0]["to"], "Schwedenplatz")

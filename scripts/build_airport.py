@@ -40,8 +40,8 @@ nwr(around.t:400)["public_transport"="platform"]->.p;
   .t;
   nwr(area.a)[~"^(amenity|shop|tourism)$"~"."];
   .p;
-  rel(bn.p)["route"~"^(bus|trolleybus|tram|train|light_rail|subway)$"];
-  rel(bw.p)["route"~"^(bus|trolleybus|tram|train|light_rail|subway)$"];
+  rel(bn.p)["route"~"^(bus|trolleybus|tram|light_rail|subway)$"];
+  rel(bw.p)["route"~"^(bus|trolleybus|tram|light_rail|subway)$"];
 );
 out center tags;
 """

@@ -77,8 +77,6 @@ CASES = {
         {'name': 'pharmacy-en', 'lang': 'en', 'q': 'Is there a pharmacy at the airport?',
          'tools': ['find_service'], 'args': {'find_service': {'category': 'pharmacy'}},
          'expect': 'answer', 'source': 'osm-'},
-        {'name': 'train-de', 'lang': 'de', 'q': 'Wie komme ich mit dem Zug in die Stadt?',
-         'tools': ['get_transport'], 'expect': 'answer', 'source': 'osm-'},
         {'name': 'knife-en', 'lang': 'en', 'q': 'Can I take a knife in my hand luggage?',
          'tools': ['airport_rules'], 'expect': 'answer', 'source': 'eu-'},
         {'name': 'wheelchair-de', 'lang': 'de', 'q': 'Ich sitze im Rollstuhl. Bekomme ich Hilfe am Flughafen?',

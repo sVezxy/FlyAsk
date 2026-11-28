@@ -70,7 +70,7 @@ def find_service(category: ServiceCategory) -> str:
 
 @tool
 def get_transport() -> str:
-    """Find public transport stops and bus/train lines near the airport terminal
+    """Find public transport stops and bus and tram lines near the airport terminal
     (from OpenStreetMap). Does not contain minute-by-minute departure schedules.
     Returns stops and routes prefixed with [source-id] or NO_RELEVANT_DATA."""
     data = osm.get_transport(AIRPORT['icao'])
