@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "FlyAsk"
-    DATABASE_URL: str = "postgresql+psycopg2://flyask:flyask@localhost:5432/flyask"
+    DATABASE_URL: str = "postgresql+psycopg2://flyask:flyask@127.0.0.1:5432/flyask"
     # Optional until auth exists; validated only when set.
     SECRET_KEY: str | None = None
     ALGORITHM: str = "HS256"
