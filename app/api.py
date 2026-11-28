@@ -1,7 +1,9 @@
 """HTTP API. Run:  uvicorn app.api:app --reload
 Frontend: http://localhost:8000   Old chat: http://localhost:8000/chat/   API docs: http://localhost:8000/docs
 """
+import asyncio
 import logging
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -17,7 +19,24 @@ logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(messag
 logging.getLogger('faiss').setLevel(logging.WARNING)
 log = logging.getLogger(__name__)
 
-app = FastAPI(title='Ask the Airport – Košice')
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Start the daily OpenStreetMap -> database sync (app/service/scheduler.py)."""
+    from app.core.config import settings
+
+    task = None
+    if settings.OSM_SYNC_ENABLED:
+        from app.service.scheduler import osm_sync_loop
+        task = asyncio.create_task(osm_sync_loop())
+    yield
+    if task:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
+
+
+app = FastAPI(title='Ask the Airport – Košice', lifespan=lifespan)
 
 
 class AskRequest(BaseModel):
