@@ -1,8 +1,11 @@
 // Airport page: header, flight card, tabs, live board, chat.
 import {
   fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, ask,
-  ago, statusInfo, el, fill, icon, getLang, bindLangSwitch,
+  ago, statusInfo, el, fill, icon,
 } from './api.js';
+import {
+  t, tOr, translateTabs, locale, getLang, bindLangSwitch, setLocalLang, storedLocal,
+} from './i18n.js';
 
 const params = new URLSearchParams(location.search);
 const iata = (params.get('airport') || '').trim().toUpperCase();
@@ -11,12 +14,15 @@ if (!iata) location.replace('index.html');
 const state = {
   flight: (params.get('flight') || '').replace(/\s+/g, '').toUpperCase() || null,
   tab: params.get('tab') || 'home',
-  airport: { iata, city: iata, name: `Аеропорт ${iata}`, timezone: null },
-  tabs: null,
+  airport: { iata, city: iata, name: null, timezone: null },
+  rawTabs: null,        // data/airport-*.json as loaded (Ukrainian)
+  tabs: null,           // the same in the site language
+  card: null,           // redraws the flight card (after a language change)
   boardType: 'departures',
   boardFlights: [],
+  boardState: 'loading', // 'loading' | 'ok' | 'error'
   boardAll: false,
-  sources: {},          // key -> {title, url, fetched_at}
+  sources: {},          // key -> {title: () => text, url, fetched_at}
   busy: false,
   live: {},             // tab key -> {groups, items, ...} from the database, once loaded
   liveCat: {},          // tab key -> selected group
@@ -34,28 +40,42 @@ function updateUrl() {
 }
 
 // ---------------------------------------------------------------- header
+const airportName = () => tOr(`apname.${iata}`, state.airport.name || t('ap.default', { iata }));
+
 async function loadHeader() {
   try {
     const found = (await fetchAirports()).find((a) => a.iata === iata);
     if (found) state.airport = found;
   } catch { /* keep defaults */ }
-  const a = state.airport;
-  document.title = `FlyAsk — ${a.name}`;
-  $('ap-code').textContent = iata;
-  $('ap-name').textContent = a.name;
-  $('crumb').textContent = `Аеропорти › ${a.city}`;
-  $('chat-sub').textContent = `Відповідає з офіційних джерел ${iata}`;
-  const tick = () => {
-    const opts = { hour: '2-digit', minute: '2-digit' };
-    if (a.timezone) opts.timeZone = a.timezone;
-    $('ap-time').textContent = new Date().toLocaleTimeString('uk-UA', opts);
-  };
-  tick();
+  setLocalLang(state.airport.lang);   // third language button: SK / DE / PL (never switches by itself)
+  paintHeader();
   setInterval(tick, 30_000);
+}
+
+function tick() {
+  const opts = { hour: '2-digit', minute: '2-digit' };
+  if (state.airport.timezone) opts.timeZone = state.airport.timezone;
+  $('ap-time').textContent = new Date().toLocaleTimeString(locale(), opts);
+}
+
+function paintHeader() {
+  const a = state.airport;
+  document.title = `FlyAsk — ${airportName()}`;
+  $('ap-code').textContent = iata;
+  $('ap-name').textContent = airportName();
+  $('crumb').textContent = t('ap.crumb', { city: a.city });
+  $('chat-sub').textContent = t('chat.subIata', { iata });
+  tick();
 }
 
 // ---------------------------------------------------------------- flight card
 let flightReq = 0;
+
+/** Draw the card now and remember how, so a language change can draw it again. */
+function showCard(draw) {
+  state.card = draw;
+  draw();
+}
 
 function setCard(mode, ...children) {
   const card = $('flight-card');
@@ -73,23 +93,23 @@ function renderFlight(f) {
   const isDep = f.departure.airport === iata;
   const leg = isDep ? f.departure : f.arrival;
   let [cls, text] = statusInfo(f.status || leg.status);
-  if (leg.delay_min > 0 && cls !== 'bad') [cls, text] = ['warn', `Затримка ${leg.delay_min} хв`];
+  if (leg.delay_min > 0 && cls !== 'bad') [cls, text] = ['warn', t('fl.delay', { n: leg.delay_min })];
 
   setCard('flight',
     el('div', { class: 'route' },
       el('div', {}, el('div', { class: 'code' }, f.departure.airport), el('div', { class: 'city' }, f.departure.city || '')),
       el('div', { class: 'line' }, icon('plane')),
       el('div', {}, el('div', { class: 'code' }, f.arrival.airport), el('div', { class: 'city' }, f.arrival.city || ''))),
-    cell('Рейс', f.flight),
-    cell(isDep ? 'Виліт' : 'Приліт', leg.actual_time || leg.scheduled_time, leg.scheduled_time),
-    isDep ? cell('Реєстрація', leg.checkin) : cell('Багаж', leg.baggage),
-    cell('Термінал', leg.terminal),
-    cell('Гейт', leg.gate),
+    cell(t('fl.flight'), f.flight),
+    cell(isDep ? t('fl.dep') : t('fl.arr'), leg.actual_time || leg.scheduled_time, leg.scheduled_time),
+    isDep ? cell(t('fl.checkin'), leg.checkin) : cell(t('fl.baggage'), leg.baggage),
+    cell(t('fl.terminal'), leg.terminal),
+    cell(t('fl.gate'), leg.gate),
     el('span', { class: `badge badge-${cls}`, style: 'height:32px;padding:0 14px;font-size:13px' }, el('span', { class: 'dot' }), text),
     el('div', { class: 'src-link' },
       [f.airline, f.date].filter(Boolean).join(' · '),
       f.source_url ? [' · ', el('a', { href: f.source_url, target: '_blank', rel: 'noopener' }, 'avionio.com')] : null,
-      f.fetched_at ? ` · оновлено ${ago(f.fetched_at)}` : null),
+      f.fetched_at ? ` · ${t('fl.updated', { ago: ago(f.fetched_at) })}` : null),
   );
 }
 
@@ -98,24 +118,24 @@ async function loadFlight(number) {
   const req = ++flightReq;
   if (!number) {
     state.flight = null;
-    setCard('flight-msg', icon('info'), el('span', {}, 'Введіть номер рейсу вгорі або оберіть рейс у табло.'));
+    showCard(() => setCard('flight-msg', icon('info'), el('span', {}, t('fl.enter'))));
     afterFlightChange();
     return;
   }
-  setCard('flight-msg', el('span', { class: 'loading' }, `Шукаємо рейс ${number}…`));
+  showCard(() => setCard('flight-msg', el('span', { class: 'loading' }, t('fl.searching', { n: number }))));
   try {
     const f = await fetchAirportFlight(iata, number);
     if (req !== flightReq) return;           // a newer lookup started meanwhile
     state.flight = f.flight;
-    renderFlight(f);
-    state.sources.flight = { title: `Рейс ${f.flight}`, url: f.source_url, fetched_at: f.fetched_at, ico: 'plane' };
+    showCard(() => renderFlight(f));
+    state.sources.flight = { title: () => t('src.flight', { n: f.flight }), url: f.source_url, fetched_at: f.fetched_at, ico: 'plane' };
   } catch (err) {
     if (req !== flightReq) return;
     // An unknown number never becomes "the passenger's flight" (chat, suggestions, URL).
     if (state.flight === number) state.flight = null;
     if (!state.flight) delete state.sources.flight;
-    setCard('flight-msg', el('span', { class: 'err-text' },
-      err.status === 404 ? err.message : 'Не вдалося отримати дані рейсу. Спробуйте ще раз.'));
+    const key = err.status === 404 ? 'fl.notFound' : 'fl.error';
+    showCard(() => setCard('flight-msg', el('span', { class: 'err-text' }, t(key, { n: number, iata }))));
     afterFlightChange();
     $('flight-input').value = number;      // keep what was typed, so it can be corrected
     return;
@@ -133,24 +153,26 @@ function afterFlightChange() {
 
 // ---------------------------------------------------------------- board
 async function loadBoard({ quiet = false } = {}) {
-  const box = $('board');
   const type = state.boardType;
-  if (!quiet) box.replaceChildren(el('div', { class: 'loading' }, 'Завантажуємо табло…'));
+  if (!quiet) { state.boardState = 'loading'; renderBoard(); }
   try {
     const b = await fetchBoard(iata, type);
     if (type !== state.boardType) return;      // user switched meanwhile
     state.boardFlights = b.flights || [];
+    state.boardState = 'ok';
     state.sources.board = {
-      title: `Табло ${type === 'departures' ? 'вильотів' : 'прильотів'}`, url: b.source_url, fetched_at: b.fetched_at, ico: 'gate',
+      title: () => t(type === 'departures' ? 'src.dep' : 'src.arr'), url: b.source_url, fetched_at: b.fetched_at, ico: 'gate',
     };
     renderSources();
     renderBoard();
-  } catch (err) {
-    if (!quiet) box.replaceChildren(el('div', { class: 'err-text' }, err.message || 'Табло зараз недоступне.'));
+  } catch {
+    if (!quiet && type === state.boardType) { state.boardState = 'error'; renderBoard(); }
   }
 }
 
 function renderBoard() {
+  if (state.boardState === 'loading') { $('board').replaceChildren(el('div', { class: 'loading' }, t('board.loading'))); return; }
+  if (state.boardState === 'error') { $('board').replaceChildren(el('div', { class: 'err-text' }, t('board.unavailable'))); return; }
   const all = state.boardFlights;
   const shown = state.boardAll ? all : all.slice(0, BOARD_LIMIT);
   const dep = state.boardType === 'departures';
@@ -168,16 +190,17 @@ function renderBoard() {
   });
 
   if (!rows.length) {
-    $('board').replaceChildren(el('div', { class: 'board-sub', style: 'padding:14px 0' }, 'Рейсів зараз немає.'));
+    $('board').replaceChildren(el('div', { class: 'board-sub', style: 'padding:14px 0' }, t('board.none')));
     return;
   }
   fill($('board'),
     el('table', { class: 'board' },
-      el('thead', {}, el('tr', {}, el('th', {}, 'Час'), el('th', {}, dep ? 'Куди' : 'Звідки'), el('th', {}, 'Рейс'), el('th', {}, 'Статус'))),
+      el('thead', {}, el('tr', {}, el('th', {}, t('th.time')), el('th', {}, dep ? t('th.to') : t('th.from')),
+        el('th', {}, t('th.flight')), el('th', {}, t('th.status')))),
       el('tbody', {}, rows)),
     all.length > BOARD_LIMIT
       ? el('button', { type: 'button', class: 'board-more', onclick: () => { state.boardAll = !state.boardAll; renderBoard(); } },
-        state.boardAll ? 'Згорнути' : `Показати всі рейси (${all.length})`)
+        state.boardAll ? t('more.collapse') : t('more.flights', { n: all.length }))
       : null);
   markSelected();
 }
@@ -195,11 +218,11 @@ function stripLink(s) {
   return null;
 }
 
-function renderStrip(t) {
+function renderStrip(tab) {
   const box = $('nowopen');
-  const r = t.routes && offered(t.routes) ? t.routes : null;
-  const items = (t.strip?.items || []).filter(offered);
-  const s = items.length ? { ...t.strip, items } : null;
+  const r = tab.routes && offered(tab.routes) ? tab.routes : null;
+  const items = (tab.strip?.items || []).filter(offered);
+  const s = items.length ? { ...tab.strip, items } : null;
   if (r) {
     fill(box,
       el('div', { class: 'nowopen-head' }, el('h3', {}, r.title), stripLink({ ...r, link: r.link })),
@@ -210,10 +233,10 @@ function renderStrip(t) {
           el('span', { class: 'badge badge-ok' }, el('span', { class: 'dot' }), r.soon)),
         el('div', { class: 'rc-stops' }, r.stops.map(([n, d]) =>
           el('div', { class: 'rc-stop' }, el('i', { class: 'pt' }), el('div', {}, el('b', {}, n), el('span', {}, d))))),
-        el('div', { class: 'rc-deps' }, el('span', {}, 'Відправлення:'),
+        el('div', { class: 'rc-deps' }, el('span', {}, t('strip.deps')),
           r.deps.map((d, i) => el('em', { class: i === 0 ? 'next' : '' }, d)))),
-      el('div', { class: 'onward' }, el('span', {}, 'Далі з вокзалу:'),
-        r.onward.map((x) => el('button', { type: 'button', class: 'chip', 'data-ask': `Як доїхати до ${x.b}?` },
+      el('div', { class: 'onward' }, el('span', {}, t('strip.onward')),
+        r.onward.map((x) => el('button', { type: 'button', class: 'chip', 'data-ask': t('strip.howTo', { x: x.b }) },
           icon(x.ico), x.b, ' ', el('em', {}, `· ${x.s}`)))));
   } else if (s) {
     fill(box,
@@ -229,25 +252,17 @@ function renderStrip(t) {
 // ---------------------------------------------------------------- live data (database)
 // Tabs with a loader show real data under the tiles; if it fails or is empty,
 // the static strip from data/airport-*.json stays, so nothing ever breaks.
+// Labels are i18n keys (js/i18n.js): grp.<category>, sub.<subtype>, verdict.<verdict>, mode.<mode>.
 const LIVE_LIMIT = 9;
-const SERVICE_GROUPS = {
-  food_and_drinks: ['food', 'Їжа та кава'], shops: ['bag', 'Магазини'], cash: ['banknote', 'Гроші'],
-  parking_and_cars: ['car', 'Авто й паркування'], pharmacy: ['pill', 'Аптека'], wifi: ['wifi', 'Wi-Fi'],
-  lounge: ['sofa', 'Бізнес-зали'], family: ['baby', 'Для дітей'], luggage_storage: ['luggage', 'Камера схову'],
-  taxi: ['car', 'Таксі'], transfer: ['ticket', 'Трансфер'], info: ['info', 'Інформація'],
+const SERVICE_ICONS = {
+  food_and_drinks: 'food', shops: 'bag', cash: 'banknote', parking_and_cars: 'car', pharmacy: 'pill', wifi: 'wifi',
+  lounge: 'sofa', family: 'baby', luggage_storage: 'luggage', info: 'info',
 };
-const SUBTYPES = {
-  cafe: 'Кафе', restaurant: 'Ресторан', fast_food: 'Фастфуд', bar: 'Бар', pub: 'Паб', atm: 'Банкомат',
-  bank: 'Банк', bureau_de_change: 'Обмін валют', parking: 'Паркування', car_rental: 'Оренда авто',
-  taxi: 'Таксі', pharmacy: 'Аптека',
-};
-const VERDICTS = {
-  allowed: ['ok', 'можна'], forbidden: ['bad', 'не можна'], declare: ['warn', 'задекларувати'], limited: ['warn', 'з обмеженнями'],
-};
-const TRANSPORT_MODES = {
-  bus: ['bus', 'Автобус'], trolleybus: ['bus', 'Тролейбус'], tram: ['train', 'Трамвай'],
-  light_rail: ['train', 'Швидкісний трамвай'], subway: ['train', 'Метро'],
-};
+const SUBTYPES = new Set(['cafe', 'restaurant', 'fast_food', 'bar', 'pub', 'atm', 'bank', 'bureau_de_change',
+  'parking', 'car_rental', 'pharmacy']);
+const HIDDEN_SUBTYPES = new Set(['taxi']);   // not offered on the site
+const VERDICT_CLS = { allowed: 'ok', forbidden: 'bad', declare: 'warn', limited: 'warn' };
+const TRANSPORT_ICONS = { bus: 'bus', trolleybus: 'bus', tram: 'train', light_rail: 'train', subway: 'train' };
 const RULE_ICONS = {
   cash: 'banknote', liquids: 'droplet', alcohol_tobacco: 'wine', pets: 'paw', food: 'apple', currency: 'euro',
   luggage: 'luggage', dangerous_items: 'ban', customs_allowance: 'bag', duty_free: 'bag', delay: 'clock',
@@ -260,7 +275,9 @@ let rulesReq = null;
 let servicesReq = null;
 let transportReq = null;
 const getRules = () => (rulesReq ||= fetchRules(iata).catch((e) => { rulesReq = null; throw e; }));
-const getServices = () => (servicesReq ||= fetchServices(iata).catch((e) => { servicesReq = null; throw e; }));
+const getServices = () => (servicesReq ||= fetchServices(iata)
+  .then((list) => list.filter((s) => !HIDDEN_SUBTYPES.has(s.subtype) && !HIDDEN_SUBTYPES.has(s.category)))
+  .catch((e) => { servicesReq = null; throw e; }));
 const getTransport = () => (transportReq ||= fetchTransport(iata).catch((e) => { transportReq = null; throw e; }));
 
 // ---------------------------------------------------------------- what this airport has
@@ -314,13 +331,12 @@ function applyTabVisibility() {
 }
 
 async function rulesView(kind, title) {
-  const items = (await getRules()).filter((r) => r.kind === kind).map((r) => {
-    const [cls, verdict] = VERDICTS[r.verdict] || ['steel', 'докладніше →'];
-    return {
-      ico: RULE_ICONS[r.category] || (kind === 'rule' ? 'shield' : 'info'),
-      b: r.title, s: r.text, em: verdict, cls, href: r.source.url,
-    };
-  });
+  const items = (await getRules()).filter((r) => r.kind === kind).map((r) => ({
+    ico: RULE_ICONS[r.category] || (kind === 'rule' ? 'shield' : 'info'),
+    b: r.title, s: r.text,
+    em: VERDICT_CLS[r.verdict] ? t(`verdict.${r.verdict}`) : t('verdict.more'),
+    cls: VERDICT_CLS[r.verdict] || 'steel', href: r.source.url,
+  }));
   return items.length ? { title, items, groups: [], cols: 2 } : null;
 }
 
@@ -331,7 +347,7 @@ const LIVE = {
     if (!list.length) return null;
     const checked = list.map((s) => s.source?.checked_at).filter(Boolean).sort().pop();
     if (checked) {
-      state.sources.osm = { title: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', fetched_at: checked, ico: 'map' };
+      state.sources.osm = { title: () => 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', fetched_at: checked, ico: 'map' };
       renderSources();
     }
     // places with opening hours first, as before
@@ -339,33 +355,35 @@ const LIVE = {
     const counts = {};
     const items = sorted.map((s) => {
       counts[s.category] = (counts[s.category] || 0) + 1;
-      const [ico] = SERVICE_GROUPS[s.category] || ['info'];
+      const kind = SUBTYPES.has(s.subtype) ? t(`sub.${s.subtype}`) : (s.category === 'shops' ? t('sub.shop') : s.subtype);
       return {
-        group: s.category, ico, b: s.name,
-        s: [s.location, SUBTYPES[s.subtype] || (s.category === 'shops' ? 'Магазин' : s.subtype), s.details].filter(Boolean).join(' · '),
-        em: s.opening_hours ? `● ${s.opening_hours}` : 'години не вказані',
+        group: s.category, ico: SERVICE_ICONS[s.category] || 'info', b: s.name,
+        s: [s.location, kind, s.details].filter(Boolean).join(' · '),
+        em: s.opening_hours ? `● ${s.opening_hours}` : t('hours.none'),
         cls: s.opening_hours ? 'ok' : 'steel', href: s.source?.url,
       };
     });
-    const groups = Object.keys(SERVICE_GROUPS).filter((k) => counts[k])
-      .map((k) => ({ key: k, ico: SERVICE_GROUPS[k][0], label: SERVICE_GROUPS[k][1], count: counts[k] }));
-    return { title: 'Що є в аеропорту', link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups };
+    const groups = Object.keys(SERVICE_ICONS).filter((k) => counts[k])
+      .map((k) => ({ key: k, ico: SERVICE_ICONS[k], label: t(`grp.${k}`), count: counts[k] }));
+    return { title: t('live.services'), link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups };
   },
   async city() {
     const d = await getTransport();
     if (!d.routes.length) return null;
     const items = d.routes.map((r) => {
-      const [ico, mode] = TRANSPORT_MODES[r.mode] || ['bus', 'Маршрут'];
+      const known = r.mode in TRANSPORT_ICONS;
+      const mode = known ? t(`mode.${r.mode}`) : t('mode.route');
       return {
-        ico, b: `${mode} ${r.ref || ''} → ${r.to || r.exit_stop || 'центр'}`.replace(/\s+/g, ' '),
-        s: [r.exit_stop && `Виходьте: ${r.exit_stop}`, `${r.stops} зуп.`, r.operator].filter(Boolean).join(' · '),
-        em: r.exit_km <= 1 ? '● до центру' : `● ${r.exit_km} км від центру`, cls: 'ok', href: r.source_url,
+        ico: TRANSPORT_ICONS[r.mode] || 'bus',
+        b: `${mode} ${r.ref || ''} → ${r.to || r.exit_stop || t('city.centre')}`.replace(/\s+/g, ' '),
+        s: [r.exit_stop && t('city.exit', { s: r.exit_stop }), t('city.stops', { n: r.stops }), r.operator].filter(Boolean).join(' · '),
+        em: r.exit_km <= 1 ? t('city.toCentre') : t('city.km', { km: r.exit_km }), cls: 'ok', href: r.source_url,
       };
     });
-    return { title: `Як доїхати до центру ${d.city}`, link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups: [], cols: 1 };
+    return { title: t('live.city', { city: d.city }), link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups: [], cols: 1 };
   },
-  rules: () => rulesView('rule', 'Правила, що діють у цьому аеропорту'),
-  help: () => rulesView('passenger_right', 'Ваші права пасажира в ЄС'),
+  rules: () => rulesView('rule', t('live.rules')),
+  help: () => rulesView('passenger_right', t('live.help')),
 };
 const livePending = {};
 
@@ -374,7 +392,7 @@ function renderLive(key) {
   if (state.live[key]) { drawLive(key); return; }
   const box = $('nowopen');
   box.hidden = false;
-  box.replaceChildren(el('div', { class: 'loading' }, 'Завантажуємо дані…'));
+  box.replaceChildren(el('div', { class: 'loading' }, t('loading.data')));
   livePending[key] ||= LIVE[key]()
     .then((v) => { state.live[key] = v; })
     .catch(() => { /* not cached: tried again next time the tab opens */ })
@@ -410,7 +428,7 @@ function drawLive(key) {
         el('div', { class: 'tx' }, el('b', {}, x.b), el('span', {}, x.s || ''), el('em', { class: `badge-${x.cls}` }, x.em))))),
     items.length > LIVE_LIMIT
       ? el('button', { type: 'button', class: 'board-more', onclick: () => { state.liveAll = !state.liveAll; redraw(); } },
-        state.liveAll ? 'Згорнути' : `Показати всі (${items.length})`)
+        state.liveAll ? t('more.collapse') : t('more.all', { n: items.length }))
       : null);
 }
 
@@ -420,13 +438,13 @@ function renderTab(key) {
   if (!tabs[key] || !tabOffered(key)) key = 'home';
   if (key !== state.tab) state.liveAll = false;
   state.tab = key;
-  const t = tabs[key];
+  const tab = tabs[key];
 
   fill($('help'),
     el('div', { class: 'help-head' },
-      el('div', {}, el('h2', {}, t.h), el('p', {}, t.p)),
-      t.badge ? el('span', { class: 'badge badge-steel' }, icon(t.badge[0]), t.badge[1]) : null),
-    el('div', { class: `tiles${t.list ? ' list' : ''}` }, t.tiles
+      el('div', {}, el('h2', {}, tab.h), el('p', {}, tab.p)),
+      tab.badge ? el('span', { class: 'badge badge-steel' }, icon(tab.badge[0]), tab.badge[1]) : null),
+    el('div', { class: `tiles${tab.list ? ' list' : ''}` }, tab.tiles
       .filter((x) => offered(x) && (!x.go || tabOffered(x.go)))
       .map((x) => el('button', {
         type: 'button', class: `tile ${x.cls || ''}`,
@@ -436,7 +454,7 @@ function renderTab(key) {
       el('div', { class: 'tx' }, el('h3', {}, x.h), el('p', {}, (x.p_auto && x.go && autoP(x.go)) || x.p))))));
 
   $('board-panel').hidden = key !== 'home';
-  renderStrip(t);
+  renderStrip(tab);
   renderLive(key);
   document.querySelectorAll('.tab[data-tab]').forEach((b) => {
     const on = b.dataset.tab === key;
@@ -450,7 +468,7 @@ function renderTab(key) {
 function renderSources() {
   $('srcs').replaceChildren(...Object.values(state.sources).map((s) =>
     el('a', { class: 'chip', href: s.url, target: '_blank', rel: 'noopener' },
-      icon(s.ico || 'doc'), s.title, ' ', el('em', {}, `· ${ago(s.fetched_at)}`))));
+      icon(s.ico || 'doc'), s.title(), ' ', el('em', {}, `· ${ago(s.fetched_at)}`))));
 }
 setInterval(renderSources, 60_000);
 
@@ -468,21 +486,21 @@ function addAnswerSources(div, sources) {
   for (const s of sources) {
     div.append(el('div', { class: 'src' }, icon('doc'),
       el('span', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title),
-        s.updated ? ` · оновлено ${s.updated}` : '')));
+        s.updated ? ` · ${t('chat.updated', { d: s.updated })}` : '')));
   }
 }
 
 function resetChat() {
   body.replaceChildren(el('span', { class: 'day' },
-    `Сьогодні, ${new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}`));
-  addMsg('msg-bot', `Вітаю! Я помічник аеропорту ${state.airport.city}. Запитайте про рейс, послуги, правила чи дорогу до міста — відповім із джерелом.`);
+    t('chat.today', { time: new Date().toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) })));
+  addMsg('msg-bot', t('chat.hello', { city: state.airport.city }));
 }
 
 function renderSuggestions() {
   const items = [
-    ['plane', state.flight ? `Коли посадка на ${state.flight}?` : 'Коли посадка на мій рейс?'],
-    ['wheelchair', 'Рейс скасовано, я на візку'],
-    ['shield', 'Чи можна павербанк?'],
+    ['plane', state.flight ? t('sug.boarding', { f: state.flight }) : t('sug.boardingMine')],
+    ['wheelchair', t('sug.wheelchair')],
+    ['shield', t('sug.powerbank')],
   ];
   $('suggest').replaceChildren(...items.map(([ico, q]) =>
     el('button', { type: 'button', class: 'chip', 'data-ask': q }, icon(ico), q)));
@@ -503,12 +521,29 @@ async function sendQuestion(question) {
     addAnswerSources(addMsg('msg-bot', res.answer), res.sources || []);
   } catch {
     typing.remove();
-    addMsg('msg-bot error', 'Не вдалося з’єднатися з помічником. Спробуйте ще раз або зверніться до інфостійки.');
+    addMsg('msg-bot error', t('chat.error'));
   } finally {
     body.scrollTop = body.scrollHeight;
     state.busy = false;
     $('send').disabled = false;
   }
+}
+
+// ---------------------------------------------------------------- language
+/** The passenger picked another language: redraw everything JS has drawn (static HTML is done by i18n.js). */
+function onLangChange() {
+  paintHeader();
+  state.card?.();
+  renderBoard();
+  if (state.rawTabs) {
+    state.tabs = translateTabs(state.rawTabs);
+    // live views hold translated labels: rebuild them (data itself is cached); keep "known empty"
+    for (const k of Object.keys(state.live)) if (state.live[k]) delete state.live[k];
+    renderTab(state.tab);
+  }
+  renderSources();
+  renderSuggestions();
+  if (body.querySelectorAll('.msg').length <= 1) resetChat();   // only the greeting: greet again
 }
 
 // ---------------------------------------------------------------- events
@@ -534,31 +569,39 @@ document.querySelectorAll('#board-type button').forEach((b) => b.addEventListene
 
 // One delegated handler for tabs, tiles, strip links and suggestion chips.
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-tab], [data-go], [data-ask], [data-action]');
-  if (!t) return;
-  if (t.dataset.tab || t.dataset.go) { renderTab(t.dataset.tab || t.dataset.go); return; }
-  if (t.dataset.action === 'flight') {
-    if (state.flight) sendQuestion(`Коли посадка на ${state.flight}?`);
+  const el2 = e.target.closest('[data-tab], [data-go], [data-ask], [data-action]');
+  if (!el2) return;
+  if (el2.dataset.tab || el2.dataset.go) { renderTab(el2.dataset.tab || el2.dataset.go); return; }
+  if (el2.dataset.action === 'flight') {
+    if (state.flight) sendQuestion(t('sug.boarding', { f: state.flight }));
     else { window.scrollTo({ top: 0, behavior: 'smooth' }); $('flight-input').focus(); }
     return;
   }
-  if (t.dataset.ask) {
-    sendQuestion(t.dataset.ask);
+  if (el2.dataset.ask) {
+    sendQuestion(el2.dataset.ask);
     if (window.innerWidth <= 1100) $('chat').scrollIntoView({ behavior: 'smooth' });
   }
 });
 
-bindLangSwitch();
+// Until /api/v1/airports answers, assume a third language saved earlier belongs to this
+// airport's country; loadHeader() corrects it (and falls back to Ukrainian if it doesn't).
+bindLangSwitch(storedLocal(), onLangChange);
 
 // ---------------------------------------------------------------- start
+paintHeader();
 resetChat();
 renderSuggestions();
 Promise.all([
   // re-greet with the real city name, unless the passenger already started talking
   loadHeader().then(() => { if (body.querySelectorAll('.msg').length <= 1) resetChat(); }),
   Promise.all([fetchTabs(iata), loadAvailability()])
-    .then(([t]) => { state.tabs = t; applyTabVisibility(); renderTab(state.tab); })
-    .catch(() => $('help').replaceChildren(el('div', { class: 'err-text' }, 'Не вдалося завантажити розділи.'))),
+    .then(([raw]) => {
+      state.rawTabs = raw;
+      state.tabs = translateTabs(raw);
+      applyTabVisibility();
+      renderTab(state.tab);
+    })
+    .catch(() => $('help').replaceChildren(el('div', { class: 'err-text' }, t('tabs.error')))),
   loadFlight(state.flight),
   loadBoard(),
 ]).then(() => {

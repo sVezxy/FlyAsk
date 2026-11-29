@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,22 +8,24 @@
 <link rel="stylesheet" href="css/airport.css">
 </head>
 <body>
+<!-- Texts: data-t* keys from js/i18n.js (Ukrainian here is only the no-JS fallback). -->
 
 <header class="top">
   <div class="container">
     <div class="bar">
       <div class="bar-left">
-        <a class="back" href="index.html" aria-label="На головну" title="На головну"><i data-i="left"></i></a>
+        <a class="back" href="index.html" aria-label="На головну" title="На головну" data-t-aria="ap.back" data-t-title="ap.back"><i data-i="left"></i></a>
         <a class="logo" href="index.html">
           <div class="logo-mark"><i data-i="plane"></i></div>
           <div>FlyAsk<small id="crumb">Аеропорти</small></div>
         </a>
       </div>
       <div class="bar-right">
-        <div class="seg" role="group" aria-label="Мова відповідей" data-lang-seg>
-          <button type="button" data-lang="uk">УКР</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="sk">SK</button>
+        <!-- third button (SK / DE / PL) is added by js/i18n.js for the airport's country -->
+        <div class="seg" role="group" aria-label="Мова сайту" data-t-aria="lang.aria" data-lang-seg>
+          <button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">УКР</button>
         </div>
-        <button class="btn btn-ghost-dark" type="button" data-ask="Як дійти до мого гейту?"><i data-i="map"></i>Як дійти</button>
+        <button class="btn btn-ghost-dark" type="button" data-ask="Як дійти до мого гейту?" data-t-ask="ask.gate"><i data-i="map"></i><span data-t="ap.howToGo">Як дійти</span></button>
       </div>
     </div>
 
@@ -33,15 +35,15 @@
         <div>
           <h1 id="ap-name">Аеропорт</h1>
           <div class="ap-meta">
-            <span class="live"><i></i>Працює у звичайному режимі</span>
-            <span><i data-i="clock"></i><b id="ap-time">—</b>&nbsp;місцевого часу</span>
+            <span class="live"><i></i><span data-t="ap.live">Працює у звичайному режимі</span></span>
+            <span><i data-i="clock"></i><b id="ap-time">—</b>&nbsp;<span data-t="ap.localTime">місцевого часу</span></span>
           </div>
         </div>
       </div>
       <form class="flight-look" id="flight-form" autocomplete="off">
-        <label class="lbl" for="flight-input">Ваш рейс</label>
-        <input class="inp" id="flight-input" name="flight" placeholder="напр. W46158">
-        <button class="btn btn-sand" type="submit"><i data-i="search"></i>Знайти</button>
+        <label class="lbl" for="flight-input" data-t="ap.yourFlight">Ваш рейс</label>
+        <input class="inp" id="flight-input" name="flight" placeholder="напр. W46158" data-t-ph="flight.ph">
+        <button class="btn btn-sand" type="submit"><i data-i="search"></i><span data-t="search.btn">Знайти</span></button>
       </form>
     </div>
   </div>
@@ -51,33 +53,33 @@
   <div class="container">
 
     <!-- flight card: filled by renderFlight() -->
-    <section class="flight-msg" id="flight-card" aria-live="polite"><span class="loading">Завантажуємо…</span></section>
+    <section class="flight-msg" id="flight-card" aria-live="polite"><span class="loading" data-t="loading">Завантажуємо…</span></section>
 
     <div class="tabs" role="tablist" id="tabs">
-      <button class="tab on" type="button" data-tab="home" role="tab" aria-selected="true"><i data-i="home"></i>Головна</button>
-      <button class="tab" type="button" data-tab="services" role="tab" aria-selected="false"><i data-i="food"></i>Послуги</button>
-      <button class="tab" type="button" data-tab="rules" role="tab" aria-selected="false"><i data-i="shield"></i>Правила</button>
-      <button class="tab" type="button" data-tab="city" role="tab" aria-selected="false"><i data-i="bus"></i>До міста</button>
-      <button class="tab warn" type="button" data-tab="help" role="tab" aria-selected="false"><i data-i="alert"></i>Щось пішло не так</button>
+      <button class="tab on" type="button" data-tab="home" role="tab" aria-selected="true"><i data-i="home"></i><span data-t="tab.home">Головна</span></button>
+      <button class="tab" type="button" data-tab="services" role="tab" aria-selected="false"><i data-i="food"></i><span data-t="tab.services">Послуги</span></button>
+      <button class="tab" type="button" data-tab="rules" role="tab" aria-selected="false"><i data-i="shield"></i><span data-t="tab.rules">Правила</span></button>
+      <button class="tab" type="button" data-tab="city" role="tab" aria-selected="false"><i data-i="bus"></i><span data-t="tab.city">До міста</span></button>
+      <button class="tab warn" type="button" data-tab="help" role="tab" aria-selected="false"><i data-i="alert"></i><span data-t="tab.help">Щось пішло не так</span></button>
     </div>
 
     <div class="layout">
       <div>
-        <div class="panel help" id="help" role="tabpanel"><div class="loading">Завантажуємо…</div></div>
+        <div class="panel help" id="help" role="tabpanel"><div class="loading" data-t="loading">Завантажуємо…</div></div>
 
         <!-- live board (Головна) -->
         <section class="panel board-panel" id="board-panel">
           <div class="nowopen-head">
             <div>
-              <h3>Табло</h3>
-              <p class="board-sub" id="board-sub">Натисніть на рейс, щоб побачити деталі.</p>
+              <h3 data-t="board.h">Табло</h3>
+              <p class="board-sub" id="board-sub" data-t="board.sub">Натисніть на рейс, щоб побачити деталі.</p>
             </div>
-            <div class="seg seg-light" role="group" aria-label="Тип табло" id="board-type">
-              <button type="button" class="on" data-type="departures">Виліт</button>
-              <button type="button" data-type="arrivals">Приліт</button>
+            <div class="seg seg-light" role="group" aria-label="Тип табло" data-t-aria="board.type" id="board-type">
+              <button type="button" class="on" data-type="departures" data-t="board.dep">Виліт</button>
+              <button type="button" data-type="arrivals" data-t="board.arr">Приліт</button>
             </div>
           </div>
-          <div class="board-wrap" id="board"><div class="loading">Завантажуємо табло…</div></div>
+          <div class="board-wrap" id="board"><div class="loading" data-t="board.loading">Завантажуємо табло…</div></div>
         </section>
 
         <!-- per-tab strip (services / rules / city) -->
@@ -85,13 +87,13 @@
       </div>
 
       <!-- chat: POST /ask -->
-      <section class="panel chat" id="chat" aria-label="Чат з помічником">
+      <section class="panel chat" id="chat" aria-label="Чат з помічником" data-t-aria="chat.aria">
         <div class="chat-head">
           <div class="avatar"><i data-i="sparkles"></i></div>
-          <div><b>Помічник аеропорту</b><span id="chat-sub">Відповідає з офіційних джерел</span></div>
+          <div><b data-t="chat.title">Помічник аеропорту</b><span id="chat-sub">Відповідає з офіційних джерел</span></div>
           <div class="tools">
-            <button type="button" id="chat-reset" title="Почати заново" aria-label="Почати заново"><i data-i="refresh"></i></button>
-            <button type="button" id="chat-info" title="Як ми це дізналися" aria-label="Як ми це дізналися"><i data-i="info"></i></button>
+            <button type="button" id="chat-reset" title="Почати заново" aria-label="Почати заново" data-t-title="chat.reset" data-t-aria="chat.reset"><i data-i="refresh"></i></button>
+            <button type="button" id="chat-info" title="Як ми це дізналися" aria-label="Як ми це дізналися" data-t-title="chat.how" data-t-aria="chat.how"><i data-i="info"></i></button>
           </div>
         </div>
 
@@ -99,8 +101,8 @@
 
         <div class="suggest" id="suggest"></div>
         <form class="composer" id="composer" autocomplete="off">
-          <label class="field"><i data-i="chat"></i><input id="question" name="question" placeholder="Запитайте що завгодно…" maxlength="500" aria-label="Ваше питання"></label>
-          <button class="btn btn-primary btn-icon" type="submit" id="send" aria-label="Надіслати"><i data-i="send"></i></button>
+          <label class="field"><i data-i="chat"></i><input id="question" name="question" placeholder="Запитайте що завгодно…" data-t-ph="ask.anything" maxlength="500" aria-label="Ваше питання" data-t-aria="chat.question"></label>
+          <button class="btn btn-primary btn-icon" type="submit" id="send" aria-label="Надіслати" data-t-aria="chat.send"><i data-i="send"></i></button>
         </form>
       </section>
     </div>
@@ -108,12 +110,12 @@
     <div class="panel how-known" id="how-known">
       <div class="ico"><i data-i="shield"></i></div>
       <div>
-        <b>Як ми це дізналися</b>
-        <p>Відповіді спираються лише на офіційні джерела. Якщо даних немає або вони застаріли — ми так і скажемо.</p>
+        <b data-t="chat.how">Як ми це дізналися</b>
+        <p data-t="chat.howP">Відповіді спираються лише на офіційні джерела. Якщо даних немає або вони застаріли — ми так і скажемо.</p>
       </div>
       <div class="srcs" id="srcs"></div>
     </div>
-    <p class="disclaimer">Хакатон «Ask the Airport» · дані рейсів: avionio.com</p>
+    <p class="disclaimer"><span data-t="hackathon">Хакатон «Ask the Airport» · дані рейсів:</span> avionio.com</p>
   </div>
 </main>
 

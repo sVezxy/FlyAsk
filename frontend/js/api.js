@@ -2,6 +2,7 @@
 // API_BASE is empty when the frontend is served by the same FastAPI app;
 // set it (e.g. "http://localhost:8000") if the frontend is served separately.
 const API_BASE = '';
+import { t } from './i18n.js';
 
 async function request(path, options) {
   const res = await fetch(API_BASE + path, options);
@@ -53,37 +54,37 @@ export function resolveAirport(airports, query) {
     || (/^[a-z]{3}$/.test(q) ? { iata: q.toUpperCase(), city: q.toUpperCase(), name: q.toUpperCase() } : null);
 }
 
-/** "N хв тому" from an ISO timestamp. */
+/** "N хв тому" from an ISO timestamp, in the site language. */
 export function ago(iso) {
   const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-  if (min < 1) return 'щойно';
-  if (min < 60) return `${min} хв тому`;
-  if (min < 24 * 60) return `${Math.round(min / 60)} год тому`;
-  return `${Math.round(min / 1440)} дн тому`;
+  if (min < 1) return t('ago.now');
+  if (min < 60) return t('ago.min', { n: min });
+  if (min < 24 * 60) return t('ago.h', { n: Math.round(min / 60) });
+  return t('ago.d', { n: Math.round(min / 1440) });
 }
 
-/** avionio status ("Delayed", "Estimated 21:15", "Landed 14:02") -> [badge class, Ukrainian text]. */
+/** avionio status ("Delayed", "Estimated 21:15", "Landed 14:02") -> [badge class, text in the site language]. */
 const STATUS = [
-  [/cancel/, 'bad', 'Скасовано'],
-  [/divert/, 'bad', 'Змінено маршрут'],
-  [/delay/, 'warn', 'Затримка'],
-  [/boarding/, 'ok', 'Посадка'],
-  [/gate clos/, 'warn', 'Гейт закрито'],
-  [/check-?in/, 'ok', 'Реєстрація'],
-  [/depart/, 'steel', 'Вилетів'],
-  [/land/, 'steel', 'Приземлився'],
-  [/arriv/, 'steel', 'Прибув'],
-  [/estimat|expect/, 'ok', 'Очікується'],
-  [/on time/, 'ok', 'Вчасно'],
-  [/schedul/, 'ok', 'За розкладом'],
+  [/cancel/, 'bad', 'st.cancelled'],
+  [/divert/, 'bad', 'st.diverted'],
+  [/delay/, 'warn', 'st.delayed'],
+  [/boarding/, 'ok', 'st.boarding'],
+  [/gate clos/, 'warn', 'st.gateClosed'],
+  [/check-?in/, 'ok', 'st.checkin'],
+  [/depart/, 'steel', 'st.departed'],
+  [/land/, 'steel', 'st.landed'],
+  [/arriv/, 'steel', 'st.arrived'],
+  [/estimat|expect/, 'ok', 'st.expected'],
+  [/on time/, 'ok', 'st.onTime'],
+  [/schedul/, 'ok', 'st.scheduled'],
 ];
 export function statusInfo(status = '') {
   const s = status.toLowerCase();
   const time = (status.match(/\d{1,2}:\d{2}/) || [])[0];
-  for (const [re, cls, text] of STATUS) {
-    if (re.test(s)) return [cls, time ? `${text} ${time}` : text];
+  for (const [re, cls, key] of STATUS) {
+    if (re.test(s)) return [cls, time ? `${t(key)} ${time}` : t(key)];
   }
-  return ['steel', status || 'За розкладом'];
+  return ['steel', status || t('st.scheduled')];
 }
 
 /** Tiny DOM helper: el('div', {class: 'x'}, 'text', child). Text is always textContent. */
@@ -115,18 +116,5 @@ export function icon(name, cls = '') {
   return t.content.firstChild;
 }
 
-/** Answer language: shared by both pages. */
-export const getLang = () => localStorage.getItem('lang') || 'uk';
-export function bindLangSwitch(onChange) {
-  const btns = document.querySelectorAll('[data-lang-seg] [data-lang]');
-  const paint = (lang) => btns.forEach((b) => {
-    b.classList.toggle('on', b.dataset.lang === lang);
-    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  });
-  btns.forEach((b) => b.addEventListener('click', () => {
-    localStorage.setItem('lang', b.dataset.lang);
-    paint(b.dataset.lang);
-    onChange?.(b.dataset.lang);
-  }));
-  paint(getLang());
-}
+// Site language (interface + chat answers): js/i18n.js.
+export { getLang, bindLangSwitch, setLocalLang } from './i18n.js';
