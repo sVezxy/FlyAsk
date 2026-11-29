@@ -25,8 +25,8 @@ try:
 except FileNotFoundError:
     raise SystemExit(f'No data for {AIRPORT_ICAO}. Run: python scripts/build_airport.py {AIRPORT_ICAO}')
 
-# English + the airport's local language
-LANGUAGES = {'en': 'English'}
+# English, Ukrainian (the site's language) + the airport's local language
+LANGUAGES = {'en': 'English', 'uk': 'Ukrainian'}
 if AIRPORT.get('lang'):
     LANGUAGES[AIRPORT['lang']] = AIRPORT['lang_name']
 
@@ -38,6 +38,8 @@ MAX_DISTANCE = float(os.getenv('MAX_DISTANCE', '1.2'))
 FALLBACK = {
     'en': "I can't confirm this from verified sources. "
           'Please ask the airport information desk or check the airport website.',
+    'uk': 'Не можу підтвердити це з перевірених джерел. '
+          'Зверніться, будь ласка, до інформаційної стійки аеропорту або перегляньте сайт аеропорту.',
     'sk': 'Túto informáciu nemôžem potvrdiť z overených zdrojov. '
           'Obráťte sa, prosím, na informačné centrum letiska alebo navštívte web letiska.',
     'de': 'Ich kann diese Information nicht aus verifizierten Quellen bestätigen. '
@@ -45,6 +47,7 @@ FALLBACK = {
 }
 UNAVAILABLE = {
     'en': 'The assistant is temporarily unavailable. Please ask the airport information desk.',
+    'uk': 'Помічник тимчасово недоступний. Зверніться, будь ласка, до інформаційної стійки аеропорту.',
     'sk': 'Asistent je dočasne nedostupný. Obráťte sa, prosím, na informačné centrum letiska.',
     'de': 'Der Assistent ist vorübergehend nicht verfügbar. Bitte wenden Sie sich an den Informationsschalter.',
 }
@@ -53,6 +56,7 @@ if AIRPORT.get('phone'):
     phone = AIRPORT['phone']
     for table in (FALLBACK, UNAVAILABLE):
         table['en'] += f' Airport phone: {phone}.'
+        table['uk'] += f' Телефон аеропорту: {phone}.'
         table['sk'] += f' Telefón letiska: {phone}.'
         table['de'] += f' Flughafentelefon: {phone}.'
 
