@@ -1,12 +1,45 @@
 """Flight lookup endpoints (wrap app.avionio.get_flight)."""
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException
 
 from app import avionio
 
 router = APIRouter(prefix="/flights", tags=["flights"])
+
+
+def today_in(tz: str | None) -> date:
+    """Today's date at the airport (UTC if the time zone is unknown)."""
+    return datetime.now(ZoneInfo(tz) if tz else timezone.utc).date()
+
+
+def flight_date(data: dict) -> date | None:
+    """'28 Nov 2026' from avionio -> date; None if missing/unparseable."""
+    try:
+        return datetime.strptime((data.get("date") or "").strip(), "%d %b %Y").date()
+    except ValueError:
+        return None
+
+
+def board_date(day_month: str, today: date) -> date | None:
+    """'29 Nov' from a board row -> date, picking the year closest to today (Dec/Jan safe)."""
+    try:
+        d = datetime.strptime(f"{day_month.strip()} {today.year}", "%d %b %Y").date()
+    except ValueError:
+        return None
+    if d - today > timedelta(days=180):
+        d = d.replace(year=d.year - 1)
+    elif today - d > timedelta(days=180):
+        d = d.replace(year=d.year + 1)
+    return d
+
+
+def is_outdated(data: dict, tz: str | None) -> bool:
+    """avionio shows the *nearest* occurrence, often yesterday's. True if that is before today."""
+    d = flight_date(data)
+    return d is not None and d < today_in(tz)
 
 
 def _minutes(hhmm: str | None) -> int | None:
@@ -52,7 +85,9 @@ def fetch_flight(number: str) -> dict:
     data = avionio.get_flight(number)
     if data is None:
         raise HTTPException(404, f"Рейс {number} не знайдено або дані недоступні")
-    return with_delay(data)
+    out = with_delay(data)
+    out["outdated"] = is_outdated(data, None)  # refined with the airport's time zone in airports.py
+    return out
 
 
 @router.get("/{number}")
