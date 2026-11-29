@@ -441,7 +441,7 @@ async function sendQuestion(question) {
   body.append(typing);
   body.scrollTop = body.scrollHeight;
   try {
-    const res = await ask(question, getLang(), state.flight);
+    const res = await ask(question, getLang(), state.flight, iata);
     typing.remove();
     addAnswerSources(addMsg('msg-bot', res.answer), res.sources || []);
   } catch {

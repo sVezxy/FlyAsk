@@ -26,11 +26,12 @@ export const fetchAirportFlight = (iata, number) =>
 export const fetchServices = (iata) => request(`/api/v1/airports/${enc(iata)}/services`);
 export const fetchRules = (iata) => request(`/api/v1/airports/${enc(iata)}/rules`);
 export const fetchTransport = (iata) => request(`/api/v1/airports/${enc(iata)}/transport`);
-export const ask = (question, lang, flight) =>
+/** Chat: `airport` is the IATA code of the open airport, so the answer is about it. */
+export const ask = (question, lang, flight, airport) =>
   request('/ask', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, lang, flight }),
+    body: JSON.stringify({ question, lang, flight, airport }),
   });
 
 /** Static tab content (services, rules, transport): curated file per airport, generic otherwise. */
