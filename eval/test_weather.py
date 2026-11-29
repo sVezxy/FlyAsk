@@ -163,5 +163,57 @@ class TestWeatherEndpoint(unittest.TestCase):
         self.assertEqual(e.exception.status_code, 502)
 
 
+class TestChatWeatherTool(unittest.TestCase):
+    """The chat's `weather` tool: same Open-Meteo data, per open airport, at a given landing time."""
+    VIE = SimpleNamespace(iata='VIE', icao='LOWW', name='Vienna International', city='Vienna',
+                          tz='Europe/Vienna', country='AT')
+
+    def setUp(self) -> None:
+        from app import tools
+        self.tools = tools
+        tools.TOOL_SOURCES.clear()
+
+    def tool(self):
+        return {t.name: t for t in self.tools.make_tools(self.VIE)}['weather']
+
+    @patch('app.weather.now_and_next', return_value={
+        'current': {'time': '2026-11-29T14:15', 'temp': 3.0, 'kind': 'cloudy', 'precip': 0.0, 'wind': 10.0},
+        'hours': [{'time': '2026-11-29T15:00', 'temp': 4.0, 'kind': 'rain', 'precip': 1.2, 'prob': 80, 'wind': 20.0}]})
+    @patch('app.tools._airport_coords', return_value=(48.11, 16.57))
+    def test_now_at_the_open_airport(self, coords, now) -> None:
+        out = self.tool().invoke({})
+        coords.assert_called_once_with('VIE')
+        now.assert_called_once_with(48.11, 16.57)
+        self.assertTrue(out.startswith('[open-meteo-forecast] Weather in Vienna International'))
+        self.assertIn('3.0 °C, overcast', out)
+        self.assertIn('15:00 4.0 °C, rain, precipitation 1.2 mm (80% chance)', out)
+        self.assertEqual(self.tools.TOOL_SOURCES['open-meteo-forecast']['url'], 'https://open-meteo.com/')
+
+    @patch('app.weather.around', return_value=[
+        {'time': '2026-11-29T20:00', 'temp': 7.0, 'kind': 'showers', 'precip': 0.4, 'prob': 60, 'wind': 30.0}])
+    @patch('app.weather.geocode', return_value=(51.51, -0.13))
+    @patch('app.tools._airport_coords', return_value=None)
+    def test_destination_at_landing_time(self, _coords, geocode, around) -> None:
+        out = self.tool().invoke({'place': 'London', 'date': '29 Nov', 'time': '20:40'})
+        geocode.assert_called_once_with('London')
+        lat, lon, at = around.call_args.args
+        self.assertEqual((lat, lon), (51.51, -0.13))
+        self.assertEqual((at.month, at.day, at.hour, at.minute), (11, 29, 20, 40))
+        self.assertIn('Forecast for London on', out)
+        self.assertIn('rain showers', out)
+
+    @patch('app.weather.around', return_value=[])
+    @patch('app.tools._airport_coords', return_value=(48.11, 16.57))
+    def test_too_far_and_unknown_place(self, _coords, _around) -> None:
+        self.assertTrue(self.tool().invoke({'date': '2027-06-01', 'time': '10:00'}).startswith('NO_RELEVANT_DATA'))
+        with patch('app.weather.geocode', return_value=None):
+            self.assertEqual(self.tool().invoke({'place': 'Atlantis'}), 'NO_RELEVANT_DATA')
+
+    def test_agent_may_answer_weather(self) -> None:
+        from app.agent import make_prompt
+        self.assertIn('weather', self.tools.TOOL_NAMES)
+        self.assertIn('travel weather', make_prompt('en', 'OS652'))
+
+
 if __name__ == '__main__':
     unittest.main()

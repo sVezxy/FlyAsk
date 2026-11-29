@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 from langchain.tools import tool
 
 from app import avionio, osm
+from app import weather as wx
 from app.airport_context import AirportCtx, default_airport
 from app.knowledge import search
 
@@ -303,7 +304,117 @@ def make_tools(airport: AirportCtx) -> list:
             )
         return '\n'.join(lines)
 
-    return [find_service, get_transport, airport_rules, flight_board, flight_status]
+    @tool
+    def weather(place: str = '', date: str = '', time: str = '') -> str:
+        """Weather forecast (Open-Meteo), now or at a given local time up to 16 days ahead.
+        `place`: leave empty for this airport; otherwise a city name in English
+        (e.g. 'Vienna', 'London', 'Malaga', NOT local or declined forms like 'Wien' or 'Відні').
+        `date` (YYYY-MM-DD or '29 Nov') and `time` (HH:MM, local time of the place): when the
+        passenger needs it; leave both empty for now and the next hours.
+        For "weather when I land / arrive", first call flight_status for the passenger's flight,
+        then pass its arrival city, arrival date, and arrival time here.
+        Returns weather facts prefixed with [source-id] or NO_RELEVANT_DATA."""
+        return _weather(airport, place, date, time)
+
+    return [find_service, get_transport, airport_rules, flight_board, flight_status, weather]
+
+
+# ---------------------------------------------------------------- weather (same data as the page widget)
+WEATHER_WORDS = {
+    'clear': 'clear sky', 'partly': 'partly cloudy', 'cloudy': 'overcast', 'fog': 'fog',
+    'drizzle': 'drizzle', 'rain': 'rain', 'showers': 'rain showers', 'snow': 'snow',
+    'thunder': 'thunderstorm', 'unknown': 'unknown',
+}
+
+
+def _airport_coords(iata: str) -> tuple[float, float] | None:
+    """Coordinates of an airport from the database; None without one or without the airport."""
+    try:
+        from app.models import Airport
+        with _db() as db:
+            row = db.get(Airport, iata.upper())
+    except Exception:  # noqa: BLE001 - no database: fall back to geocoding the city
+        return None
+    return (row.lat, row.lon) if row is not None and row.lat is not None else None
+
+
+def _weather_place(airport: AirportCtx, place: str) -> tuple[float, float, str] | None:
+    """`place` ('' = this airport, a city or an IATA code) -> (lat, lon, label)."""
+    low = place.strip().lower()
+    mine = {'', 'airport', 'here', airport.iata.lower(), airport.icao.lower(),
+            airport.city.lower(), airport.name.lower()}
+    if low in mine:
+        found = _airport_coords(airport.iata) or wx.geocode(airport.city)
+        return (*found, f'{airport.name} ({airport.city})') if found else None
+    if len(low) == 3 and low.isalpha():
+        found = _airport_coords(low)
+        if found:
+            return (*found, low.upper())
+    found = wx.geocode(place)
+    return (*found, place.strip()) if found else None
+
+
+def _weather_when(date: str, time: str) -> datetime | None:
+    """'2026-11-29' / '29 Nov' / '29 Nov 2026' + 'HH:MM' -> naive local datetime."""
+    today = datetime.now().date()
+    day = None
+    for fmt in ('%Y-%m-%d', '%d %b %Y', '%d %B %Y'):
+        try:
+            day = datetime.strptime(date.strip(), fmt).date()
+            break
+        except ValueError:
+            pass
+    if day is None and date.strip():
+        try:
+            day = datetime.strptime(f'{date.strip()} {today.year}', '%d %b %Y').date()
+        except ValueError:
+            return None
+        if (today - day).days > 180:          # '3 Jan' asked in December
+            day = day.replace(year=day.year + 1)
+    try:
+        hh, mm = (time.strip() or '12:00').split(':')[:2]
+        return datetime.combine(day or today, datetime.min.time()).replace(hour=int(hh), minute=int(mm))
+    except ValueError:
+        return None
+
+
+def _hour_line(h: dict) -> str:
+    rain = f", precipitation {h['precip']} mm" if h['precip'] else ''
+    chance = f" ({h['prob']}% chance)" if h.get('prob') else ''
+    return (f"{h['time'][11:16]} {h['temp']} °C, {WEATHER_WORDS.get(h['kind'], h['kind'])}"
+            f"{rain}{chance}, wind {h['wind']} km/h")
+
+
+def _weather(airport: AirportCtx, place: str, date: str, time: str) -> str:
+    where = _weather_place(airport, place)
+    if where is None:
+        return NO_DATA
+    lat, lon, label = where
+    sid = _register_source('open-meteo-forecast', 'Open-Meteo weather forecast (CC BY 4.0)',
+                           wx.SOURCE['url'], updated=datetime.now().date().isoformat())
+
+    if not date.strip() and not time.strip():
+        now = wx.now_and_next(lat, lon)
+        if now is None:
+            return NO_DATA
+        cur = now['current']
+        lines = [f"[{sid}] Weather in {label} now ({cur['time'].replace('T', ' ')} local time): "
+                 f"{cur['temp']} °C, {WEATHER_WORDS.get(cur['kind'], cur['kind'])}, "
+                 f"wind {cur['wind']} km/h, precipitation {cur['precip']} mm."]
+        lines += [f"[{sid}] {_hour_line(h)}." for h in now['hours']]
+        return '\n'.join(lines)
+
+    at = _weather_when(date, time)
+    if at is None:
+        return NO_DATA
+    hours = wx.around(lat, lon, at)
+    if hours is None:
+        return NO_DATA
+    if not hours:
+        return f'{NO_DATA}: Open-Meteo forecasts only {wx.MAX_DAYS} days ahead; {at:%Y-%m-%d} is too far.'
+    lines = [f"[{sid}] Forecast for {label} on {at:%Y-%m-%d} around {at:%H:%M} (local time there), by hour:"]
+    lines += [f"[{sid}] {_hour_line(h)}." for h in hours]
+    return '\n'.join(lines)
 
 
 def _services_from_osm_file(airport: AirportCtx, category: str) -> str:

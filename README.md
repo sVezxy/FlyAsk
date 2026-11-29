@@ -174,4 +174,4 @@ After changing data: `python -m app.knowledge`, then restart the server.
 Not used: `data/LZKZ/unused/ksc_rules.jsonl` (an earlier manual summary of the airport website),
 kept only for reference. Derived data from ODbL sources is shared under the same license.
 
-## Team HungrySeed
+## Team Prompt&Pray
