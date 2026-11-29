@@ -76,15 +76,22 @@ def find_service(category: ServiceCategory) -> str:
 
 @tool
 def get_transport() -> str:
-    """Find public transport stops and bus/train lines near the airport terminal
+    """Find local public transport stops and bus/train lines near the airport terminal
     (from OpenStreetMap). Does not contain minute-by-minute departure schedules.
+    When asked how to get to the city centre, recommend ONLY lines going to the
+    airport's own city centre / main stations (not suburban villages or other cities/countries).
     Returns stops and routes prefixed with [source-id] or NO_RELEVANT_DATA."""
     data = osm.get_transport(AIRPORT['icao'])
     if not data or (not data['stops'] and not data['routes']):
         return NO_DATA
 
     updated = data.get('updated')
-    lines = []
+    lines = [
+        f"Local public transport near {AIRPORT['name']} "
+        "(for city centre questions, recommend ONLY lines going toward the "
+        "airport's own city centre / central stations, not suburban villages "
+        "or other cities/countries):"
+    ]
     for stop in data['stops']:
         sid = _register_source(
             _osm_id(stop['source_url']),
@@ -102,8 +109,9 @@ def get_transport() -> str:
             updated=updated,
         )
         ref = route['ref'] or '?'
+        net = f" ({route['network']})" if route.get('network') else ''
         route_path = f"{route['from'] or '?'} -> {route['to'] or '?'}"
-        lines.append(f"[{sid}] {route['type']} line {ref}: {route_path}.")
+        lines.append(f"[{sid}] {route['type']} line {ref}{net}: {route_path}.")
 
     return '\n'.join(lines)
 

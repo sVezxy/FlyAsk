@@ -31,9 +31,13 @@ SAMPLE_OSM = {
         {"type": "way", "id": 11, "tags": {"amenity": "parking", "name": "Staff", "access": "private"}},
         {"type": "node", "id": 12, "tags": {"amenity": "parking_entrance"}},
         {"type": "node", "id": 20, "tags": {"highway": "bus_stop", "name": "Flughafen Wien Busterminal"}},
-        {"type": "node", "id": 21, "tags": {"railway": "station", "name": "Flughafen Wien"}},
-        {"type": "relation", "id": 30, "tags": {"type": "route", "route": "bus", "ref": "VAB2", "from": "Airport", "to": "Schwedenplatz"}},
+        {"type": "way", "id": 21, "tags": {"railway": "platform", "name": "Flughafen Wien"}},
+        {"type": "relation", "id": 29, "tags": {"type": "route", "route": "bus", "ref": "VAB2", "network": "VAB", "from": "Schwedenplatz", "to": "Airport"}},
+        {"type": "relation", "id": 30, "tags": {"type": "route", "route": "bus", "ref": "VAB2", "network": "VAB", "from": "Airport", "to": "Schwedenplatz"}},
         {"type": "relation", "id": 31, "tags": {"type": "route", "route": "bus", "ref": "VAB2"}},
+        {"type": "relation", "id": 32, "tags": {"type": "route", "route": "bus", "ref": "N66", "network": "Flixbus", "service": "long_distance", "from": "Flughafen Wien", "to": "Hamburg ZOB"}},
+        {"type": "relation", "id": 33, "tags": {"type": "route", "route": "bus", "ref": "102807", "operator": "Slovak Lines Express", "from": "Flughafen Wien", "to": "Bratislava"}},
+        {"type": "relation", "id": 34, "tags": {"type": "route", "route": "bus", "ref": "as", "from": "Flughafen Wien Busterminal", "to": "Flughafen Wien Mazur Parkplatz"}},
     ]
 }
 
@@ -76,9 +80,16 @@ class TestOsm(unittest.TestCase):
 
     def test_transport_stops_and_route_dedup(self) -> None:
         tr = osm.get_transport("LOWW", data_dir=self.data_dir)
-        self.assertEqual(len(tr["stops"]), 2)
+        self.assertEqual([(s["kind"], s["name"]) for s in tr["stops"]], [
+            ("bus", "Flughafen Wien Busterminal"),
+            ("train", "Flughafen Wien"),
+        ])
+        # Intercity coaches (Flixbus, Slovak Lines) and airport parking shuttles are excluded,
+        # and outbound direction (Airport -> Schwedenplatz) is preferred over inbound.
         self.assertEqual(len(tr["routes"]), 1)
         self.assertEqual(tr["routes"][0]["ref"], "VAB2")
+        self.assertEqual(tr["routes"][0]["network"], "VAB")
+        self.assertEqual(tr["routes"][0]["from"], "Airport")
         self.assertEqual(tr["routes"][0]["to"], "Schwedenplatz")
         self.assertEqual(tr["routes"][0]["source_url"], "https://www.openstreetmap.org/relation/30")
 

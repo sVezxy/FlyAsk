@@ -26,6 +26,34 @@ CATEGORIES = {
     "pharmacy": {"pharmacy"},
 }
 _TRANSIT_ROUTES = {"bus", "train", "light_rail", "tram", "subway"}
+_RAIL_ROUTES = {"train", "light_rail", "subway", "tram"}
+_INTERCITY_COACHES = (
+    "flixbus",
+    "regiojet",
+    "student agency",
+    "eurolines",
+    "blablacar",
+    "polskibus",
+    "slovak lines",
+    "sindbad",
+    "ecolines",
+    "infobus",
+)
+_AIRPORT_WORDS = (
+    "airport",
+    "flughafen",
+    "letisko",
+    "letiště",
+    "letiste",
+    "aeroport",
+    "aéroport",
+    "aeropuerto",
+    "aeroporto",
+    "lotnisko",
+    "repülőtér",
+    "repuloter",
+    "luchthaven",
+)
 
 
 def _osm_url(el: dict) -> str:
@@ -180,23 +208,42 @@ def get_services(
     }
 
 
+def _is_intercity_coach(tags: dict) -> bool:
+    """Return True for long-distance or cross-border coach services."""
+    if tags.get("service") in ("long_distance", "international"):
+        return True
+    meta = " ".join(
+        str(tags.get(k) or "") for k in ("network", "brand", "operator", "name")
+    ).lower()
+    return any(coach in meta for coach in _INTERCITY_COACHES)
+
+
+def _mentions_airport(text: str | None) -> bool:
+    """Return True if a stop/terminus name refers to the airport itself."""
+    low = (text or "").lower()
+    return any(word in low for word in _AIRPORT_WORDS)
+
+
 def get_transport(
     icao: str,
     limit: int = 15,
     data_dir: Path | str = DATA_DIR,
     fetch_if_missing: bool = True,
 ) -> dict | None:
-    """Return deduplicated bus/train stops and route lines near the airport."""
+    """Return deduplicated local bus/train stops and city-bound routes near the airport."""
     data = load_osm(icao, data_dir=data_dir, fetch_if_missing=fetch_if_missing)
     if data is None:
         return None
 
     stops: dict[str, dict] = {}
-    routes: dict[tuple[str, str], dict] = {}
+    routes: dict[tuple[str, str], tuple[tuple[int, int, int], dict]] = {}
 
     for el in data["elements"]:
         tags = el.get("tags") or {}
-        if (tags.get("highway") == "bus_stop" or tags.get("railway") in ("station", "halt")) and tags.get("name"):
+        if (
+            tags.get("highway") == "bus_stop"
+            or tags.get("railway") in ("station", "halt", "platform")
+        ) and tags.get("name"):
             kind = "train" if tags.get("railway") else "bus"
             name = tags["name"].strip()
             stops.setdefault(
@@ -204,24 +251,43 @@ def get_transport(
                 {"name": name, "kind": kind, "source_url": _osm_url(el)},
             )
         elif tags.get("type") == "route" and tags.get("route") in _TRANSIT_ROUTES:
+            if _is_intercity_coach(tags):
+                continue
             route_type = tags["route"]
             ref = tags.get("ref") or None
+            from_stop = tags.get("from") or None
+            to_stop = tags.get("to") or None
+            from_ap = _mentions_airport(from_stop)
+            to_ap = _mentions_airport(to_stop)
+            # Skip internal airport-to-airport shuttles (e.g. terminal -> parking lot)
+            if from_ap and to_ap:
+                continue
+
             key = (route_type, (ref or tags.get("name") or str(el.get("id"))).lower())
             item = {
                 "type": route_type,
                 "ref": ref,
-                "from": tags.get("from") or None,
-                "to": tags.get("to") or None,
+                "network": tags.get("network") or None,
+                "from": from_stop,
+                "to": to_stop,
                 "source_url": _osm_url(el),
             }
-            if key not in routes or (item["from"] and item["to"] and not routes[key]["to"]):
-                routes[key] = item
+            # Prefer outbound direction (airport -> city) and complete metadata
+            score = (
+                1 if (from_ap and not to_ap) else 0,
+                1 if (from_stop and to_stop) else 0,
+                1 if item["network"] else 0,
+            )
+            if key not in routes or score > routes[key][0]:
+                routes[key] = (score, item)
+
+    def _route_sort_key(entry: dict) -> tuple:
+        rail_rank = 0 if entry["type"] in _RAIL_ROUTES else 1
+        ap_rank = 0 if (_mentions_airport(entry["from"]) or _mentions_airport(entry["to"])) else 1
+        return (rail_rank, ap_rank, entry["type"], (entry["ref"] or entry["to"] or "").lower())
 
     sorted_stops = sorted(stops.values(), key=lambda s: (s["kind"], s["name"].lower()))
-    sorted_routes = sorted(
-        routes.values(),
-        key=lambda r: (r["type"], (r["ref"] or r["to"] or "").lower()),
-    )
+    sorted_routes = sorted((item for _, item in routes.values()), key=_route_sort_key)
     return {
         "icao": icao.strip().upper(),
         "updated": _osm_updated(data),
