@@ -1,6 +1,6 @@
 // Landing page: airport + flight search, popular chips, airport cards, site language.
 import { fetchAirports, fetchAirportFlight, resolveAirport, el, icon } from './api.js';
-import { t, tOr, bindLangSwitch, setLocalLang, storedLocal } from './i18n.js';
+import { t, tOr, bindLangSwitch } from './i18n.js';
 
 const form = document.getElementById('search');
 const btn = document.getElementById('search-btn');
@@ -30,13 +30,6 @@ function paintButton() {
   btn.querySelector('span').textContent = busy ? t('search.busy') : t('search.btn');
 }
 
-/** Third language button follows the airport typed in the search (SK / DE / PL). A third
- *  language the passenger already chose stays offered, so the page never switches by itself. */
-function syncLocalLang() {
-  const a = resolveAirport(airports, form.airport.value);
-  setLocalLang(storedLocal() || a?.lang || null);
-}
-
 function renderAirports() {
   const list = document.getElementById('airport-list');
   const popular = document.getElementById('popular');
@@ -49,7 +42,7 @@ function renderAirports() {
     list.append(el('option', { value: a.iata }, `${a.city} — ${apName(a)}`));
     popular.append(' ', el('button', {
       type: 'button', class: 'chip', title: t('home.pick', { city: a.city }),
-      onclick: () => { form.airport.value = a.iata; showError(null); syncLocalLang(); form.flight.focus(); },
+      onclick: () => { form.airport.value = a.iata; showError(null); form.flight.focus(); },
     }, el('b', {}, a.iata), ` ${a.city}`));
 
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -85,7 +78,6 @@ async function init() {
   try {
     airports = await fetchAirports();
     renderAirports();
-    syncLocalLang();
   } catch {
     showError('home.err.server');
   }
@@ -115,12 +107,14 @@ form.addEventListener('submit', async (e) => {
     paintButton();
   }
 });
-form.airport.addEventListener('input', () => { showError(null); syncLocalLang(); });
+form.airport.addEventListener('input', () => showError(null));
 form.flight.addEventListener('input', () => showError(null));
 // Back/forward cache: never come back to a stuck "Шукаємо…" button.
 window.addEventListener('pageshow', () => { busy = false; paintButton(); });
 
-bindLangSwitch(storedLocal(), onLangChange);
+// Landing: always EN | УКР. The airport country's language (SK, DE, PL) is offered only on
+// airport pages; a choice made there is kept for them, the landing shows English meanwhile.
+bindLangSwitch(null, onLangChange);
 document.title = t('home.title');
 popularPlaceholder();
 init();

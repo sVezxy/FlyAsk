@@ -119,30 +119,38 @@ test('chat question goes with the chosen language', async () => {
   assert.match(sent.question, /boarding/i);   // the suggestion itself is Polish
 });
 
-test('landing: no third language until an airport is chosen; it follows the airport typed', async () => {
+test('landing: always EN | УКР, no country language however the airport is chosen', async () => {
   await page.eval(`localStorage.clear()`);
   await page.open('/');
   await page.until(`document.querySelector('#airport-cards .ap')`);
   let s = await state();
   assert.deepEqual([s.buttons, s.on, s.lang], [['EN', 'УКР'], 'EN', 'en']);
-  assert.deepEqual((await pageText()).replace('«Где здесь камера хранения?»', '').match(CYRILLIC) || [], [], 'landing is English');
-  await page.eval(`(() => { const i = document.querySelector('[name=airport]'); i.value = 'Kraków'; i.dispatchEvent(new Event('input')); })()`);
-  s = await state();
-  assert.deepEqual(s.buttons, ['EN', 'УКР', 'PL']);
-  assert.equal(s.on, 'EN');                  // offered, not switched
-  await page.eval(`(() => { const i = document.querySelector('[name=airport]'); i.value = 'VIE'; i.dispatchEvent(new Event('input')); })()`);
-  assert.deepEqual((await state()).buttons, ['EN', 'УКР', 'DE']);
-  await clickLang('DE');
-  await page.until(`document.documentElement.lang === 'de'`);
   // the Russian example question in "No language barrier" is intentional
-  const left = (await pageText()).replace('«Где здесь камера хранения?»', '').match(CYRILLIC) || [];
-  assert.deepEqual(left, []);
-  assert.equal(await page.eval('document.title'), 'FlyAsk — der Flughafen, der antwortet');
-  // chosen DE stays offered even if another airport is typed
-  await page.eval(`(() => { const i = document.querySelector('[name=airport]'); i.value = 'KSC'; i.dispatchEvent(new Event('input')); })()`);
-  s = await state();
-  assert.deepEqual([s.buttons, s.on], [['EN', 'УКР', 'DE'], 'DE']);
+  const english = () => pageText().then((x) => x.replace('«Где здесь камера хранения?»', '').match(CYRILLIC) || []);
+  assert.deepEqual(await english(), [], 'landing is English');
+  for (const typed of ['Kraków', 'VIE', 'KSC']) {          // typing an airport changes nothing
+    await page.eval(`(() => { const i = document.querySelector('[name=airport]'); i.value = '${typed}'; i.dispatchEvent(new Event('input')); })()`);
+    assert.deepEqual((await state()).buttons, ['EN', 'УКР'], typed);
+  }
+  await page.eval(`document.querySelector('#popular .chip').click()`);   // nor a popular chip
+  assert.deepEqual((await state()).buttons, ['EN', 'УКР']);
+  await clickLang('УКР');
+  await page.until(`document.documentElement.lang === 'uk'`);
+  assert.equal(await page.eval('document.title'), 'FlyAsk — аеропорт, який відповідає');
+  await clickLang('EN');
+  await page.until(`document.documentElement.lang === 'en'`);
   assert.doesNotMatch(await pageText(), TAXI);
+});
+
+test('country language chosen at an airport is kept for airports; the landing shows English meanwhile', async () => {
+  await page.eval(`localStorage.setItem('lang', 'de')`);
+  await page.open('/');
+  await page.until(`document.querySelector('#airport-cards .ap')`);
+  const s = await state();
+  assert.deepEqual([s.buttons, s.on, s.lang], [['EN', 'УКР'], 'EN', 'en']);
+  assert.equal(await page.eval(`localStorage.getItem('lang')`), 'de');   // not overwritten
+  await openAirport('VIE');
+  assert.equal((await state()).on, 'DE');                                // back at Vienna: German again
 });
 
 test('unknown flight message in the chosen language', async () => {
