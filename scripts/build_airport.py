@@ -123,12 +123,37 @@ def make_profile(icao: str, osm: dict) -> dict:
     return profile
 
 
+def _clean_inline(fragment: str) -> str:
+    """Strip tags and collapse whitespace inside a single table cell or caption."""
+    text = html.unescape(re.sub(r'<[^>]+>', ' ', fragment))
+    return re.sub(r'[ \t\r\n\xa0]+', ' ', text).strip()
+
+
+def _format_table(match: re.Match) -> str:
+    """Convert an HTML <table> into compact 'col1 | col2 | ...' lines."""
+    table_html = match.group(0)
+    rows = []
+    cap = re.search(r'(?is)<caption[^>]*>(.*?)</caption>', table_html)
+    if cap:
+        cap_text = _clean_inline(cap.group(1))
+        if cap_text:
+            rows.append(cap_text)
+    for tr in re.findall(r'(?is)<tr[^>]*>(.*?)</tr>', table_html):
+        cells = [_clean_inline(c) for c in re.findall(r'(?is)<t[hd][^>]*>(.*?)</t[hd]>', tr)]
+        cells = [c for c in cells if c]
+        if cells:
+            rows.append(' | '.join(cells))
+    return '\n' + '\n'.join(rows) + '\n' if rows else ' '
+
+
 def page_text(raw_html: str) -> tuple[str, str]:
-    """Your Europe page -> (title, article text without menus)."""
+    """Your Europe page -> (title, article text without menus/share footer, tables intact)."""
     title = re.search(r'<title>([^<]*)', raw_html).group(1).split(' - ')[0].strip()
     match = re.search(r'(?s)<main[^>]*>(.*?)</main>', raw_html)
     body = match.group(1) if match else raw_html
-    body = re.sub(r'(?s)<(script|style|nav|button|form)[^>]*>.*?</\1>', ' ', body)
+    body = re.sub(r'(?is)<(script|style|nav|button|form|footer)[^>]*>.*?</\1>', ' ', body)
+    body = re.sub(r'(?is)<div[^>]*id="share-page"[^>]*>.*$', ' ', body)
+    body = re.sub(r'(?is)<table[^>]*>.*?</table>', _format_table, body)
     body = re.sub(r'(?i)</(p|li|h[1-6]|tr|div)>', '\n', body)   # block ends -> new lines
     text = html.unescape(re.sub(r'<[^>]+>', ' ', body))
     lines = []
@@ -140,15 +165,32 @@ def page_text(raw_html: str) -> tuple[str, str]:
 
 
 def chunks(text: str) -> list[str]:
-    """Split text into pieces of about CHUNK_SIZE characters, on line ends."""
+    """Split text into ~CHUNK_SIZE pieces without splitting pipe-formatted tables."""
+    lines = text.split('\n')
+    blocks: list[str] = []
+    i = 0
+    while i < len(lines):
+        if ' | ' in lines[i]:
+            table_lines = []
+            if blocks and ' | ' not in blocks[-1] and len(blocks[-1]) < 140:
+                table_lines.append(blocks.pop())
+            while i < len(lines) and ' | ' in lines[i]:
+                table_lines.append(lines[i])
+                i += 1
+            blocks.append('\n'.join(table_lines))
+        else:
+            blocks.append(lines[i])
+            i += 1
+
     pieces, current = [], ''
-    for line in text.split('\n'):
-        if current and len(current) + len(line) > CHUNK_SIZE:
-            pieces.append(current)
+    for block in blocks:
+        if current and len(current) + len(block) > CHUNK_SIZE:
+            if len(current.strip()) >= 40:
+                pieces.append(current.strip())
             current = ''
-        current += line + '\n'
-    if current:
-        pieces.append(current)
+        current += block + '\n'
+    if len(current.strip()) >= 40:
+        pieces.append(current.strip())
     return pieces
 
 
