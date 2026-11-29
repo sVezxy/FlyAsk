@@ -27,6 +27,9 @@ export const fetchAirportFlight = (iata, number) =>
 export const fetchServices = (iata) => request(`/api/v1/airports/${enc(iata)}/services`);
 export const fetchRules = (iata) => request(`/api/v1/airports/${enc(iata)}/rules`);
 export const fetchTransport = (iata) => request(`/api/v1/airports/${enc(iata)}/transport`);
+/** Open-Meteo via the backend: now at the airport and, with a flight, the hours around landing. */
+export const fetchWeather = (iata, flight) =>
+  request(`/api/v1/airports/${enc(iata)}/weather${flight ? `?flight=${enc(flight)}` : ''}`);
 /** Chat: `airport` is the IATA code of the open airport, so the answer is about it. */
 export const ask = (question, lang, flight, airport) =>
   request('/ask', {

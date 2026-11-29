@@ -1,6 +1,6 @@
 // Airport page: header, flight card, tabs, live board, chat.
 import {
-  fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, ask,
+  fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, fetchWeather, ask,
   ago, statusInfo, el, fill, icon,
 } from './api.js';
 import {
@@ -27,6 +27,8 @@ const state = {
   live: {},             // tab key -> {groups, items, ...} from the database, once loaded
   liveCat: {},          // tab key -> selected group
   liveAll: false,
+  weather: undefined,   // /weather answer; undefined = loading, null = unavailable
+  wxSel: { now: 0, arr: 0 }, // picked hour in each weather card
 };
 const $ = (id) => document.getElementById(id);
 const BOARD_LIMIT = 12;
@@ -149,6 +151,7 @@ function afterFlightChange() {
   renderSuggestions();
   renderSources();
   markSelected();
+  loadWeather();                      // the flight decides the "when you land" card
 }
 
 // ---------------------------------------------------------------- board
@@ -454,6 +457,7 @@ function renderTab(key) {
       el('div', { class: 'tx' }, el('h3', {}, x.h), el('p', {}, (x.p_auto && x.go && autoP(x.go)) || x.p))))));
 
   $('board-panel').hidden = key !== 'home';
+  renderWeather();
   renderStrip(tab);
   renderLive(key);
   document.querySelectorAll('.tab[data-tab]').forEach((b) => {
@@ -462,6 +466,139 @@ function renderTab(key) {
     b.setAttribute('aria-selected', String(on));
   });
   updateUrl();
+}
+
+// ---------------------------------------------------------------- weather (Головна)
+// Hourly numbers from Open-Meteo (via the backend). Words and tips are made here from fixed
+// thresholds, so nothing is invented: rain -> umbrella, cold -> jacket, and so on.
+const WX = {   // kind from app/weather.py -> [icon, dictionary key]
+  clear: ['sun', 'wx.k.clear'], partly: ['cloudsun', 'wx.k.partly'], cloudy: ['cloud', 'wx.k.cloudy'],
+  fog: ['fog', 'wx.k.fog'], drizzle: ['rain', 'wx.k.drizzle'], rain: ['rain', 'wx.k.rain'],
+  showers: ['rain', 'wx.k.showers'], snow: ['snow', 'wx.k.snow'], thunder: ['storm', 'wx.k.thunder'],
+  unknown: ['cloud', 'wx.k.unknown'],
+};
+const WEATHER_REFRESH_MS = 15 * 60_000;   // = weather cache TTL on the backend
+let weatherReq = 0;
+
+const deg = (v) => `${Math.round(v)}°`;
+const wxKind = (h) => WX[h.kind] || WX.unknown;
+
+function wxTips(h) {
+  const tips = [];
+  if (h.kind === 'thunder') tips.push(['storm', 'wx.tip.storm', 'bad']);
+  if (h.precip >= 0.3 || h.prob >= 50 || ['rain', 'showers', 'drizzle'].includes(h.kind)) tips.push(['umbrella', 'wx.tip.umbrella', 'steel']);
+  if (h.temp <= 1 && (h.precip > 0 || h.kind === 'snow')) tips.push(['alert', 'wx.tip.ice', 'bad']);
+  else if (h.temp <= 5) tips.push(['thermo', 'wx.tip.cold', 'warn']);
+  if (h.temp >= 28) tips.push(['sun', 'wx.tip.heat', 'warn']);
+  if (h.kind === 'fog') tips.push(['fog', 'wx.tip.fog', 'warn']);
+  if (h.wind >= 35) tips.push(['wind', 'wx.tip.wind', 'warn']);
+  return tips.length ? tips : [['check', 'wx.tip.ok', 'ok']];
+}
+
+function wxReadout(h) {
+  const extra = h.precip > 0 ? t('wx.mm', { n: h.precip }) : (h.prob ? t('wx.prob', { n: h.prob }) : null);
+  return el('div', { class: 'wx-now' },
+    el('div', { class: `wx-ico k-${h.kind}` }, icon(wxKind(h)[0])),
+    el('div', {}, el('b', { class: 'wx-temp' }, deg(h.temp)),
+      el('span', { class: 'wx-desc' }, [t(wxKind(h)[1]), t('wx.wind', { n: Math.round(h.wind) }), extra].filter(Boolean).join(' · '))));
+}
+
+/** Clickable hours; `labels[i]` is what the chip says (time, or "now"). */
+function wxStrip(items, labels, sel, pick) {
+  return el('div', { class: 'wx-hours', role: 'group', 'aria-label': t('wx.hours') }, items.map((h, i) =>
+    el('button', {
+      type: 'button', class: `wx-h${i === sel ? ' on' : ''}`, 'aria-pressed': String(i === sel),
+      title: `${labels[i]} · ${deg(h.temp)} · ${t(wxKind(h)[1])}`, onclick: () => pick(i),
+    }, el('span', {}, labels[i]), icon(wxKind(h)[0]), el('b', {}, deg(h.temp)))));
+}
+
+function wxDay(iso) {
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
+  return d.toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
+}
+
+function renderWeather() {
+  const box = $('weather-panel');
+  box.hidden = state.tab !== 'home';
+  if (box.hidden) return;
+  const w = state.weather;
+  if (w === undefined) { box.replaceChildren(el('div', { class: 'loading' }, t('loading.data'))); return; }
+  if (!w) { box.replaceChildren(el('div', { class: 'err-text' }, t('wx.error'))); return; }
+
+  const here = w.here;
+  const nowItems = [here.current, ...here.hours];
+  const nowLabels = [t('wx.nowShort'), ...here.hours.map((h) => h.time.slice(11, 16))];
+  const nowSel = Math.min(state.wxSel.now, nowItems.length - 1);
+  const a = w.arrival;
+  const pickNow = (i) => { state.wxSel.now = i; renderWeather(); };
+  const pickArr = (i) => { state.wxSel.arr = i; renderWeather(); };
+
+  const nowCard = el('div', { class: 'wx-card' },
+    el('h4', {}, t('wx.now', { city: here.city })),
+    el('p', { class: 'wx-sub' }, nowSel ? t('wx.at', { time: nowLabels[nowSel] }) : t('wx.current')),
+    wxReadout(nowItems[nowSel]),
+    wxStrip(nowItems, nowLabels, nowSel, pickNow),
+    a ? null : el('div', { class: 'wx-tips' }, wxTips(nowItems[nowSel]).map(([ico, key, cls]) =>
+      el('span', { class: `badge badge-${cls}` }, icon(ico), t(key)))));
+
+  let arrCard;
+  if (!a && state.flight) {
+    arrCard = el('div', { class: 'wx-card' }, el('h4', {}, t('wx.arrivalQ')), el('p', { class: 'wx-desc' }, t('wx.arrNone')));
+  } else if (!a) {
+    arrCard = el('button', { type: 'button', class: 'wx-card wx-hint', 'data-action': 'flight' },
+      el('div', { class: 'wx-ico' }, icon('plane')),
+      el('h4', {}, t('wx.arrivalQ')), el('p', {}, t('wx.noFlight')));
+  } else {
+    const city = a.here ? here.city : a.city;
+    const time = a.at.slice(11, 16);
+    const day = a.at.slice(0, 10) !== here.current.time.slice(0, 10) ? ` · ${wxDay(a.at)}` : '';
+    const head = [el('h4', {}, t('wx.arrival', { city })), el('p', { class: 'wx-sub' }, t('wx.arrAt', { flight: a.flight, time }) + day)];
+    if (!a.hours.length) {
+      arrCard = el('div', { class: 'wx-card' }, head, el('p', { class: 'wx-desc' }, t('wx.tooFar')));
+    } else {
+      const sel = Math.min(state.wxSel.arr, a.hours.length - 1);
+      const h = a.hours[sel];
+      let cmp = null;
+      if (!a.here) {
+        const diff = Math.round(h.temp) - Math.round(here.current.temp);
+        const key = diff > 0 ? 'wx.warmer' : diff < 0 ? 'wx.colder' : 'wx.same';
+        cmp = el('p', { class: 'wx-cmp' }, t(key, { n: Math.abs(diff), city: here.city }));
+      }
+      arrCard = el('div', { class: 'wx-card wx-arr' }, head, wxReadout(h), cmp,
+        wxStrip(a.hours, a.hours.map((x) => x.time.slice(11, 16)), sel, pickArr),
+        el('div', { class: 'wx-tips' }, wxTips(h).map(([ico, key, cls]) =>
+          el('span', { class: `badge badge-${cls}` }, icon(ico), t(key)))));
+    }
+  }
+
+  fill(box,
+    el('div', { class: 'nowopen-head' }, el('h3', {}, t('wx.h')),
+      el('a', { href: w.source.url, target: '_blank', rel: 'noopener' }, w.source.title)),
+    el('div', { class: 'wx-grid' }, nowCard, arrCard));
+}
+
+/** The landing hour among the hours around it (the backend sends 1 hour before .. 4 after). */
+function landingIndex(a) {
+  if (!a?.hours?.length) return 0;
+  const i = a.hours.findIndex((h) => h.time.slice(0, 13) === a.at.slice(0, 13));
+  return i < 0 ? 0 : i;
+}
+
+async function loadWeather() {
+  const req = ++weatherReq;
+  try {
+    const w = await fetchWeather(iata, state.flight);
+    if (req !== weatherReq) return;          // the flight changed meanwhile
+    state.weather = w;
+    state.wxSel = { now: 0, arr: landingIndex(w.arrival) };
+    state.sources.weather = { title: () => t('src.weather'), url: w.source.url, fetched_at: w.fetched_at, ico: 'sun' };
+  } catch {
+    if (req !== weatherReq) return;
+    state.weather = null;
+    delete state.sources.weather;
+  }
+  renderWeather();
+  renderSources();
 }
 
 // ---------------------------------------------------------------- sources
@@ -612,7 +749,7 @@ function onLangChange() {
     // live views hold translated labels: rebuild them (data itself is cached); keep "known empty"
     for (const k of Object.keys(state.live)) if (state.live[k]) delete state.live[k];
     renderTab(state.tab);
-  }
+  } else renderWeather();
   renderSources();
   renderSuggestions();
   if (body.querySelectorAll('.msg').length <= 1) resetChat();   // only the greeting: greet again
@@ -680,3 +817,4 @@ Promise.all([
   if (location.hash === '#chat') { $('chat').scrollIntoView(); $('question').focus(); }
 });
 setInterval(() => { if (!document.hidden) loadBoard({ quiet: true }); }, BOARD_REFRESH_MS);
+setInterval(() => { if (!document.hidden) loadWeather(); }, WEATHER_REFRESH_MS);
