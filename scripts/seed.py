@@ -1,6 +1,7 @@
 """Seed countries and airports — only the ones the site already shows.
 
-Source of truth for names/cities/timezones: AIRPORTS in app/routes/v1/endpoints/airports.py.
+Source of truth for names/cities/timezones: AIRPORTS in app/routes/v1/endpoints/airports.py
+(the API serves that list; this script only mirrors it into the database).
 Here we only add technical fields (ICAO for OpenStreetMap, coordinates).
 Safe to run many times (upsert by primary key).
 

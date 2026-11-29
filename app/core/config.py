@@ -12,10 +12,7 @@ class Settings(BaseSettings):
     PUBLIC_API_URL: str = "http://localhost:8000"
     CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:5173"]
 
-    LLM_BASE_URL: str = ""
-    LLM_API_KEY: str = ""
-    LLM_MODEL: str = "gpt-oss-120b"
-    EMBED_MODEL: str = "bge-m3"
+    # LLM settings live in app/settings.py (the agent's config), not here.
 
     # Daily OpenStreetMap -> services sync (app/service/scheduler.py)
     OSM_SYNC_ENABLED: bool = True

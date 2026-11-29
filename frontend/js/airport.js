@@ -270,21 +270,25 @@ async function rulesView(kind, title) {
 
 const LIVE = {
   async services() {
-    const d = await fetchServices(iata);
-    if (!d.items.length) return null;
-    if (d.fetched_at) {
-      state.sources.osm = { title: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', fetched_at: d.fetched_at, ico: 'map' };
+    // API: list of {name, category, subtype, opening_hours, details, location, source: {url, checked_at}}
+    const list = await fetchServices(iata);
+    if (!list.length) return null;
+    const checked = list.map((s) => s.source?.checked_at).filter(Boolean).sort().pop();
+    if (checked) {
+      state.sources.osm = { title: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', fetched_at: checked, ico: 'map' };
       renderSources();
     }
+    // places with opening hours first, as before
+    const sorted = [...list].sort((a, b) => (!a.opening_hours - !b.opening_hours) || a.name.localeCompare(b.name));
     const counts = {};
-    const items = d.items.map((s) => {
+    const items = sorted.map((s) => {
       counts[s.category] = (counts[s.category] || 0) + 1;
       const [ico] = SERVICE_GROUPS[s.category] || ['info'];
       return {
         group: s.category, ico, b: s.name,
         s: [s.location, SUBTYPES[s.subtype] || (s.category === 'shops' ? 'Магазин' : s.subtype), s.details].filter(Boolean).join(' · '),
         em: s.opening_hours ? `● ${s.opening_hours}` : 'години не вказані',
-        cls: s.opening_hours ? 'ok' : 'steel', href: s.source_url,
+        cls: s.opening_hours ? 'ok' : 'steel', href: s.source?.url,
       };
     });
     const groups = Object.keys(SERVICE_GROUPS).filter((k) => counts[k])
