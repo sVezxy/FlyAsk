@@ -529,9 +529,81 @@ async function sendQuestion(question) {
   }
 }
 
+// ---------------------------------------------------------------- voice input
+// Browser speech recognition (Web Speech API: Chrome, Edge, Safari). The recognised text is
+// typed into the field as you speak and sent as a normal question when you stop. Recognition
+// uses the site language. Without browser support (Firefox) the mic button stays hidden.
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = $('mic');
+const voice = { rec: null, text: '', hint: null };
+
+function setMic(on) {
+  mic.classList.toggle('on', on);
+  mic.setAttribute('aria-pressed', String(on));
+  mic.dataset.tTitle = on ? 'mic.stop' : 'mic.start';
+  mic.dataset.tAria = mic.dataset.tTitle;
+  mic.title = t(mic.dataset.tTitle);
+  mic.setAttribute('aria-label', mic.title);
+  if (on) $('question').placeholder = t('mic.listening');
+  else if (!voice.hint) $('question').placeholder = t('ask.anything');   // keep an error hint visible
+}
+
+/** Short message in the field's placeholder (mic denied, nothing heard...). */
+function micHint(key) {
+  const input = $('question');
+  input.value = '';
+  input.placeholder = t(key);
+  clearTimeout(voice.hint);
+  voice.hint = setTimeout(() => { input.placeholder = t('ask.anything'); }, 5000);
+}
+
+function startVoice() {
+  if (state.busy) return;
+  const rec = new Recognition();
+  rec.lang = locale();
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 1;
+  voice.rec = rec;
+  voice.text = '';
+  rec.onresult = (e) => {
+    voice.text = [...e.results].map((r) => r[0].transcript).join('').trim();
+    $('question').value = voice.text;
+  };
+  rec.onerror = (e) => {
+    voice.text = '';
+    if (e.error === 'aborted') return;        // stopped by us (language change)
+    micHint({ 'not-allowed': 'mic.denied', 'service-not-allowed': 'mic.denied', 'no-speech': 'mic.noSpeech',
+      'audio-capture': 'mic.noDevice' }[e.error] || 'mic.error');
+  };
+  rec.onend = () => {
+    voice.rec = null;
+    const text = voice.text;
+    setMic(false);
+    if (voice.hint && !text) return;          // keep the error hint visible
+    if (text) { $('question').value = ''; sendQuestion(text); }
+  };
+  clearTimeout(voice.hint);
+  voice.hint = null;
+  setMic(true);
+  try {
+    rec.start();
+  } catch {
+    voice.rec = null;
+    setMic(false);
+    micHint('mic.error');
+  }
+}
+
+if (Recognition) {
+  mic.hidden = false;
+  mic.addEventListener('click', () => (voice.rec ? voice.rec.stop() : startVoice()));
+}
+
 // ---------------------------------------------------------------- language
 /** The passenger picked another language: redraw everything JS has drawn (static HTML is done by i18n.js). */
 function onLangChange() {
+  voice.rec?.abort();                 // recognition runs in the old language: stop it
   paintHeader();
   state.card?.();
   renderBoard();

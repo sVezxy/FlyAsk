@@ -240,6 +240,15 @@ export const DICT = {
   'sug.wheelchair': ['Рейс скасовано, я на візку', 'My flight is cancelled, I use a wheelchair', 'Let je zrušený, som na vozíku', 'Flug annulliert, ich sitze im Rollstuhl', 'Lot odwołany, poruszam się na wózku'],
   'sug.powerbank': ['Чи можна павербанк?', 'Can I take a power bank?', 'Môžem si vziať powerbanku?', 'Darf ich eine Powerbank mitnehmen?', 'Czy mogę zabrać powerbank?'],
 
+  // ---- voice input (Web Speech API; the browser's speech service recognises the audio)
+  'mic.start': ['Голосовий ввід — скажіть питання (розпізнає мовний сервіс браузера)', 'Voice input — speak your question (recognised by your browser’s speech service)', 'Hlasový vstup — povedzte otázku (rozpoznáva rečová služba prehliadača)', 'Spracheingabe — Frage sprechen (erkannt vom Sprachdienst Ihres Browsers)', 'Wprowadzanie głosowe — powiedz pytanie (rozpoznaje usługa mowy przeglądarki)'],
+  'mic.stop': ['Зупинити запис', 'Stop listening', 'Zastaviť nahrávanie', 'Zuhören beenden', 'Zatrzymaj nagrywanie'],
+  'mic.listening': ['Слухаю… говоріть', 'Listening… speak now', 'Počúvam… hovorte', 'Ich höre zu… sprechen Sie', 'Słucham… mów'],
+  'mic.denied': ['Доступ до мікрофона заблоковано — дозвольте його в браузері', 'Microphone access is blocked — allow it in the browser', 'Prístup k mikrofónu je zablokovaný — povoľte ho v prehliadači', 'Mikrofonzugriff blockiert — im Browser erlauben', 'Dostęp do mikrofonu zablokowany — zezwól w przeglądarce'],
+  'mic.noSpeech': ['Нічого не почув — спробуйте ще раз', 'Didn’t hear anything — try again', 'Nič som nepočul — skúste to znova', 'Nichts gehört — bitte erneut versuchen', 'Nic nie usłyszałem — spróbuj ponownie'],
+  'mic.noDevice': ['Мікрофон не знайдено', 'No microphone found', 'Mikrofón sa nenašiel', 'Kein Mikrofon gefunden', 'Nie znaleziono mikrofonu'],
+  'mic.error': ['Голосовий ввід зараз недоступний — напишіть, будь ласка', 'Voice input is not available right now — please type', 'Hlasový vstup teraz nie je dostupný — napíšte, prosím', 'Spracheingabe gerade nicht verfügbar — bitte tippen', 'Wprowadzanie głosowe jest teraz niedostępne — napisz'],
+
   // ---- api.js: time ago and flight statuses
   'ago.now': ['щойно', 'just now', 'práve teraz', 'gerade eben', 'przed chwilą'],
   'ago.min': ['{n} хв тому', '{n} min ago', 'pred {n} min', 'vor {n} Min.', '{n} min temu'],

@@ -2,79 +2,17 @@
 // Needs the server running:  uvicorn app.main:app --port 8000
 //   BASE=http://127.0.0.1:8000 node eval/test_frontend_langs.mjs
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 
-const BASE = process.env.BASE || 'http://127.0.0.1:8000';
-const CHROME = process.env.CHROME || 'google-chrome';
-const PORT = 9333;
+import { launch } from './cdp.mjs';
+
 const CYRILLIC = /[А-Яа-яЄєІіЇїҐґ]+/g;
 const TAXI = /таксі|taxi|taxík|taksówk/i;
 
-let chrome; let profile; let page;
-const errors = [];
+let page; let errors; let close;
 
-class Page {
-  constructor(ws) {
-    this.ws = ws; this.id = 0; this.wait = new Map();
-    ws.onmessage = ({ data }) => {
-      const m = JSON.parse(data);
-      if (m.id && this.wait.has(m.id)) { this.wait.get(m.id)(m); this.wait.delete(m.id); }
-      if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-      if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
-      if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '')) {
-        errors.push(`${m.params.entry.text} ${m.params.entry.url || ''}`);
-      }
-    };
-  }
-  send(method, params = {}) {
-    const id = ++this.id;
-    this.ws.send(JSON.stringify({ id, method, params }));
-    return new Promise((res) => this.wait.set(id, res));
-  }
-  async eval(expr) {
-    const r = await this.send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
-    if (r.result.exceptionDetails) throw new Error(`${expr}: ${r.result.exceptionDetails.exception?.description}`);
-    return r.result.result.value;
-  }
-  async until(expr, ms = 15000) {
-    const end = Date.now() + ms;
-    while (Date.now() < end) {
-      if (await this.eval(expr).catch(() => false)) return;
-      await new Promise((r) => setTimeout(r, 150));
-    }
-    throw new Error(`timeout: ${expr}`);
-  }
-  async open(path) {
-    await this.send('Page.navigate', { url: BASE + path });
-    await this.until('document.readyState === "complete"');
-  }
-}
-
-before(async () => {
-  profile = mkdtempSync(join(tmpdir(), 'flyask-chrome-'));
-  chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
-  let target;
-  for (let i = 0; i < 50 && !target; i++) {
-    await new Promise((r) => setTimeout(r, 200));
-    target = await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json()).catch(() => null);
-  }
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
-  await new Promise((r) => { ws.onopen = r; });
-  page = new Page(ws);
-  await page.send('Runtime.enable');
-  await page.send('Log.enable');
-  await page.send('Page.enable');
-});
-
-after(() => {
-  chrome?.kill();
-  try { rmSync(profile, { recursive: true, force: true }); } catch { /* chrome may still hold files */ }
-});
+before(async () => { ({ page, errors, close } = await launch(9333)); });
+after(() => close?.());
 
 const state = () => page.eval(`({
   lang: document.documentElement.lang,

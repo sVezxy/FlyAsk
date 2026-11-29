@@ -50,6 +50,13 @@ test('every dictionary row has all 5 languages and the same {placeholders}', () 
   }
 });
 
+test('columns are in LANGS order: no Ukrainian outside the first column', () => {
+  for (const [key, row] of Object.entries(DICT)) {
+    row.slice(1).forEach((s, i) => assert.doesNotMatch(s, /[А-Яа-яЄєІіЇїҐґ]/, `${key}[${LANGS[i + 1]}] has Ukrainian text`));
+  }
+  for (const [uk, row] of Object.entries(TABS)) row.forEach((s) => assert.doesNotMatch(s, /[А-Яа-яЄєІіЇїҐґ]/, uk));
+});
+
 test('every data-t* key in the HTML is in the dictionary', () => {
   for (const file of HTML) {
     for (const [, , key] of read(file).matchAll(/data-t(-html|-ph|-title|-aria|-ask)?="([^"]+)"/g)) {
