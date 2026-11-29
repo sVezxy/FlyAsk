@@ -189,6 +189,19 @@ class TestTools(unittest.TestCase):
         mock_flight.return_value = None
         self.assertEqual(tools.flight_status.invoke({'flight': 'ZZ999'}), tools.NO_DATA)
 
+    def test_eu_rules_compensation_tables_intact(self) -> None:
+        import json
+        from pathlib import Path
+
+        for icao in ('LZKZ', 'LOWW'):
+            path = Path('data') / icao / 'docs' / 'eu_rules.jsonl'
+            docs = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
+            full_tables = [d for d in docs if '250 |' in d['text'] and '400 |' in d['text'] and '600 |' in d['text']]
+            broken_tables = [d['id'] for d in docs if '250 |' in d['text'] and '600 |' not in d['text']]
+            self.assertGreaterEqual(len(full_tables), 8, f'{icao} should have full EN+local compensation tables')
+            self.assertEqual(broken_tables, [], f'{icao} has split compensation tables: {broken_tables}')
+            self.assertFalse(any('X (Twitter)' in d['text'] for d in docs), f'{icao} still contains share footer noise')
+
 
 if __name__ == '__main__':
     unittest.main()
