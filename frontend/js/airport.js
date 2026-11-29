@@ -6,6 +6,7 @@ import {
 import {
   t, tOr, translateTabs, locale, getLang, bindLangSwitch, setLocalLang, storedLocal,
 } from './i18n.js';
+import { showLoadingDots } from './onboarding.js';
 
 const params = new URLSearchParams(location.search);
 const iata = (params.get('airport') || '').trim().toUpperCase();
@@ -49,8 +50,13 @@ async function loadHeader() {
   try {
     let found = (await fetchAirports()).find((a) => a.iata === iata);
     if (!found) {
-      found = await onboardAirport(iata);
-      onboardedNow = Boolean(found);
+      const stopDots = showLoadingDots(document.querySelector('.ap-meta'), t('onb.loadingData'));
+      try {
+        found = await onboardAirport(iata);
+        onboardedNow = Boolean(found);
+      } finally {
+        stopDots();
+      }
     }
     if (found) state.airport = found;
   } catch { /* keep defaults */ }

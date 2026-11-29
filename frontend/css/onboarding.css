@@ -1,0 +1,21 @@
+/* Small "loading" dots while a new airport is connected (js/onboarding.js). */
+.dots-loader { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, .75); }
+.dots-loader .dots { display: inline-flex; gap: 4px; }
+.dots-loader .dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+  animation: dots-bounce 1s ease-in-out infinite; }
+.dots-loader .dots i:nth-child(2) { animation-delay: .15s; }
+.dots-loader .dots i:nth-child(3) { animation-delay: .3s; }
+
+/* landing search button: dots after the text while searching, counting 1 → 2 → 3 → 1… (js/home.js) */
+.btn-dots { display: none; align-items: center; gap: 4px; }
+.btn-dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.btn-dots i:nth-child(2) { animation: dots-count-2 1.2s infinite; }
+.btn-dots i:nth-child(3) { animation: dots-count-3 1.2s infinite; }
+.btn.is-loading .btn-dots { display: inline-flex; }
+.btn.is-loading svg { display: none; }
+.btn.is-loading:disabled { opacity: 1; cursor: progress; }
+
+@keyframes dots-count-2 { 0%, 33.3% { opacity: 0; } 33.4%, 100% { opacity: 1; } }
+@keyframes dots-count-3 { 0%, 66.6% { opacity: 0; } 66.7%, 100% { opacity: 1; } }
+@keyframes dots-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots-loader .dots i, .btn-dots i { animation: none !important; opacity: .7; } }

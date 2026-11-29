@@ -137,7 +137,7 @@ export const DICT = {
   'tab.services': ['Послуги', 'Services', 'Služby', 'Services', 'Usługi'],
   'tab.rules': ['Правила', 'Rules', 'Pravidlá', 'Regeln', 'Zasady'],
   'tab.city': ['До міста', 'To the city', 'Do mesta', 'In die Stadt', 'Do miasta'],
-  'tab.help': ['Щось пішло не так', 'Something went wrong', 'Niečo sa pokazilo', 'Etwas ist schiefgelaufen', 'Coś poszło nie tak'],
+  'tab.help': ['Допомога', 'Help', 'Pomoc', 'Hilfe', 'Pomoc'],
   'board.h': ['Табло', 'Flight board', 'Tabuľa letov', 'Fluganzeige', 'Tablica lotów'],
   'board.sub': ['Натисніть на рейс, щоб побачити деталі.', 'Tap a flight to see the details.', 'Kliknite na let a uvidíte podrobnosti.', 'Tippen Sie auf einen Flug, um Details zu sehen.', 'Kliknij lot, aby zobaczyć szczegóły.'],
   'board.type': ['Тип табло', 'Board type', 'Typ tabule', 'Art der Anzeige', 'Rodzaj tablicy'],
@@ -248,6 +248,9 @@ export const DICT = {
   'mic.noSpeech': ['Нічого не почув — спробуйте ще раз', 'Didn’t hear anything — try again', 'Nič som nepočul — skúste to znova', 'Nichts gehört — bitte erneut versuchen', 'Nic nie usłyszałem — spróbuj ponownie'],
   'mic.noDevice': ['Мікрофон не знайдено', 'No microphone found', 'Mikrofón sa nenašiel', 'Kein Mikrofon gefunden', 'Nie znaleziono mikrofonu'],
   'mic.error': ['Голосовий ввід зараз недоступний — напишіть, будь ласка', 'Voice input is not available right now — please type', 'Hlasový vstup teraz nie je dostupný — napíšte, prosím', 'Spracheingabe gerade nicht verfügbar — bitte tippen', 'Wprowadzanie głosowe jest teraz niedostępne — napisz'],
+
+  // ---- connecting a new airport (js/onboarding.js)
+  'onb.loadingData': ['Завантажуємо дані аеропорту', 'Loading airport data', 'Načítavame údaje letiska', 'Flughafendaten werden geladen', 'Ładujemy dane lotniska'],
 
   // ---- weather widget on Головна (Open-Meteo numbers; words and tips are made on the page)
   'wx.h': ['Погода', 'Weather', 'Počasie', 'Wetter', 'Pogoda'],

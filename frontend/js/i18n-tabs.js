@@ -15,7 +15,7 @@ export const TABS = {
   'Карта терміналу': ['Terminal map', 'Mapa terminálu', 'Terminalplan', 'Mapa terminalu'],
   'Як дійти до гейту чи послуги': ['How to reach a gate or service', 'Ako sa dostať k gate alebo službe', 'Weg zum Gate oder Service', 'Jak dojść do bramki lub usługi'],
   'Як дійти до мого гейту?': ['How do I get to my gate?', 'Ako sa dostanem k môjmu gate?', 'Wie komme ich zu meinem Gate?', 'Jak dojść do mojej bramki?'],
-  'Щось пішло не так': ['Something went wrong', 'Niečo sa pokazilo', 'Etwas ist schiefgelaufen', 'Coś poszło nie tak'],
+  'Якщо щось пішло не так': ['If something went wrong', 'Ak sa niečo pokazilo', 'Wenn etwas schiefgeht', 'Jeśli coś poszło nie tak'],
   'Затримка, скасування, PRM': ['Delay, cancellation, PRM', 'Meškanie, zrušenie, PRM', 'Verspätung, Annullierung, PRM', 'Opóźnienie, odwołanie, PRM'],
   'Послуги в терміналі': ['Services in the terminal', 'Služby v termináli', 'Services im Terminal', 'Usługi w terminalu'],
   'Що працює зараз і де це знайти — з сайту аеропорту.': ['What is open now and where to find it — from the airport website.', 'Čo je práve otvorené a kde to nájsť — z webu letiska.', 'Was gerade geöffnet ist und wo — von der Flughafen-Website.', 'Co jest teraz otwarte i gdzie to znaleźć — ze strony lotniska.'],
