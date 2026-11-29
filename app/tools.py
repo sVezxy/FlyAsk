@@ -11,6 +11,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 from langchain.tools import tool
+import requests
 
 from app import avionio, osm
 from app.knowledge import search
@@ -19,6 +20,8 @@ from app.settings import AIRPORT
 log = logging.getLogger(__name__)
 
 NO_DATA = 'NO_RELEVANT_DATA'
+OPEN_METEO_GEOCODE_URL = 'https://geocoding-api.open-meteo.com/v1/search'
+OPEN_METEO_FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
 
 # Dynamic sources added by tools at runtime: source_id -> {title, url, updated}
 TOOL_SOURCES: dict[str, dict] = {}
@@ -241,4 +244,119 @@ def flight_status(flight: str) -> str:
     )
 
 
-TOOLS = [find_service, get_transport, airport_rules, flight_board, flight_status]
+def _wmo_text(code: int | None) -> str:
+    """Short English label for an Open-Meteo WMO weather code."""
+    if code is None:
+        return 'unknown'
+    if code == 0:
+        return 'clear sky'
+    if code in (1, 2, 3):
+        return 'partly cloudy' if code < 3 else 'overcast'
+    if code in (45, 48):
+        return 'fog'
+    if 51 <= code <= 57:
+        return 'drizzle'
+    if 61 <= code <= 67:
+        return 'rain'
+    if 71 <= code <= 77:
+        return 'snow'
+    if 80 <= code <= 82:
+        return 'rain showers'
+    if code in (85, 86):
+        return 'snow showers'
+    if code >= 95:
+        return 'thunderstorm'
+    return f'weather code {code}'
+
+
+def _is_current_airport(city: str) -> bool:
+    """Return True if the argument refers to the configured airport itself."""
+    low = city.strip().lower()
+    if not low or low in ('airport', 'here', 'local'):
+        return True
+    known = {
+        AIRPORT.get('name', '').lower(),
+        AIRPORT.get('local_name', '').lower(),
+        AIRPORT.get('iata', '').lower(),
+        AIRPORT.get('icao', '').lower(),
+    }
+    return low in known
+
+
+def _geocode_city(city: str) -> tuple[float, float, str] | None:
+    """Resolve an English city name to (lat, lon, 'City, Country') via Open-Meteo."""
+    try:
+        r = requests.get(
+            OPEN_METEO_GEOCODE_URL,
+            params={'name': city.strip(), 'count': 5, 'language': 'en'},
+            timeout=10,
+        )
+        r.raise_for_status()
+        results = r.json().get('results') or []
+    except (requests.RequestException, ValueError):
+        return None
+    if not results:
+        return None
+    hit = max(results, key=lambda item: item.get('population') or 0)
+    label = f"{hit['name']}, {hit['country']}" if hit.get('country') else hit['name']
+    return hit['latitude'], hit['longitude'], label
+
+
+@tool
+def weather(city: str = '') -> str:
+    """Get current weather and today/tomorrow forecast (2 days only) from Open-Meteo.
+    Leave `city` empty for the current airport; otherwise pass the city name in English
+    (e.g. 'Vienna', 'London', 'Warsaw', NOT declined/local forms like 'Wien' or 'Viedni').
+    Returns weather facts prefixed with [source-id] or NO_RELEVANT_DATA."""
+    if _is_current_airport(city):
+        lat, lon, label = AIRPORT['lat'], AIRPORT['lon'], AIRPORT['name']
+    else:
+        loc = _geocode_city(city)
+        if loc is None:
+            return NO_DATA
+        lat, lon, label = loc
+
+    try:
+        r = requests.get(
+            OPEN_METEO_FORECAST_URL,
+            params={
+                'latitude': lat,
+                'longitude': lon,
+                'timezone': 'auto',
+                'forecast_days': 2,
+                'current': 'temperature_2m,precipitation,wind_speed_10m,weather_code',
+                'daily': 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum',
+            },
+            timeout=10,
+        )
+        r.raise_for_status()
+        data = r.json()
+        cur = data['current']
+        daily = data['daily']
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return NO_DATA
+
+    updated = str(cur.get('time', ''))[:10] or None
+    sid = _register_source(
+        'open-meteo-forecast',
+        'Open-Meteo weather forecast (CC BY 4.0)',
+        'https://open-meteo.com/',
+        updated=updated,
+    )
+    lines = [
+        f"[{sid}] Current weather in {label} ({cur.get('time')}): "
+        f"{cur['temperature_2m']} °C, {_wmo_text(cur.get('weather_code'))}, "
+        f"wind {cur['wind_speed_10m']} km/h, precipitation {cur['precipitation']} mm."
+    ]
+    for idx, day_label in ((0, 'Today'), (1, 'Tomorrow')):
+        if idx < len(daily.get('time', [])):
+            lines.append(
+                f"[{sid}] {day_label} ({daily['time'][idx]}): "
+                f"{_wmo_text(daily['weather_code'][idx])}, "
+                f"min {daily['temperature_2m_min'][idx]} °C / max {daily['temperature_2m_max'][idx]} °C, "
+                f"precipitation {daily['precipitation_sum'][idx]} mm."
+            )
+    return '\n'.join(lines)
+
+
+TOOLS = [find_service, get_transport, airport_rules, flight_board, flight_status, weather]

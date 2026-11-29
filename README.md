@@ -12,12 +12,13 @@ facts hardcoded in the app.
 ## Architecture
 
 ```text
-web/index.html ──POST /ask──► app/main.py ──► app/agent.py ──► app/tools.py (5 tools)
+web/index.html ──POST /ask──► app/main.py ──► app/agent.py ──► app/tools.py (6 tools)
                ──GET  /info                                    ├─ find_service   app/osm.py (OSM cache + Overpass)
                                                                ├─ get_transport  app/osm.py (stops & routes)
                                                                ├─ airport_rules  app/knowledge.py (FAISS + bge-m3)
                                                                ├─ flight_board   app/avionio.py (departures/arrivals)
-                                                               └─ flight_status  app/avionio.py (live status & gate)
+                                                               ├─ flight_status  app/avionio.py (live status & gate)
+                                                               └─ weather        Open-Meteo (city/airport forecast)
                ◄── {answer, sources[]} ◄── verified_source_ids() + clean_answer()
 ```
 
@@ -30,7 +31,7 @@ web/index.html ──POST /ask──► app/main.py ──► app/agent.py ─�
 app/
   main.py        FastAPI: POST /ask, GET /info, GET /health, chat static files
   agent.py       LangChain agent (Perun API), prompt rules, verified_source_ids()
-  tools.py       5 @tool wrappers around osm, avionio, and knowledge
+  tools.py       6 @tool wrappers around osm, avionio, knowledge, and Open-Meteo
   avionio.py     Standalone avionio.com flight board & live flight page scraper
   osm.py         Standalone OpenStreetMap (Overpass) services & transport loader with disk cache
   knowledge.py   FAISS index + search over data/<ICAO>/docs/*.jsonl
@@ -75,5 +76,5 @@ python eval/test_agent_tools.py
 | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) (Overpass API) | Airport services (food, shops, cash, parking/cars, pharmacy) & nearby transport stops/routes | ODbL, © OpenStreetMap contributors |
 | [Your Europe](https://europa.eu/youreurope/) (`europa.eu`) | EU security/liquids rules, reduced-mobility assistance, air passenger rights | © European Union, reuse authorised (Decision 2011/833/EU) |
-| [Wikidata](https://www.wikidata.org/) & [Open-Meteo](https://open-meteo.com/) | Country, local language, EU membership, timezone (`build_airport.py`) | CC0 / CC BY 4.0 |
+| [Wikidata](https://www.wikidata.org/) & [Open-Meteo](https://open-meteo.com/) | Country, local language, EU membership, timezone (`build_airport.py`) & live city/airport weather forecast | CC0 / CC BY 4.0 |
 | [Avionio](https://www.avionio.com/) | Departures/arrivals board widget & live flight pages (gate, terminal, times) | Public widget (*"Free, Without restrictions"*), `robots.txt` respected (no `?` URLs), mentor permission obtained. Site disclaimer: *"compilation of data from many sources… provided 'as is'"*. |

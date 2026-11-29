@@ -15,9 +15,9 @@ logging.basicConfig(level=logging.INFO, format='%(levelname)s %(name)s: %(messag
 logging.getLogger('faiss').setLevel(logging.WARNING)
 log = logging.getLogger(__name__)
 
-# '[osm-node-123]', '[eu-air-en-4]', '[avionio-os-652]' written into the answer text,
-# with the space before it (or after it, at the start of a line)
-SOURCE_ID = r'\[(?:osm|eu|avionio)-[\w-]+\]'
+# '[osm-node-123]', '[eu-air-en-4]', '[avionio-os-652]', '[open-meteo-forecast]'
+# written into the answer text, with the space before it (or after it, at the start of a line)
+SOURCE_ID = r'\[(?:osm|eu|avionio|open-meteo)-[\w-]+\]'
 SOURCE_TAG = re.compile(rf'(?m)^{SOURCE_ID}[ \t]*|[ \t]*{SOURCE_ID}')
 
 

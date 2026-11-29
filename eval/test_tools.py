@@ -164,6 +164,57 @@ class TestTools(unittest.TestCase):
             self.assertEqual(broken_tables, [], f'{icao} has split compensation tables: {broken_tables}')
             self.assertFalse(any('X (Twitter)' in d['text'] for d in docs), f'{icao} still contains share footer noise')
 
+    @patch('app.tools.requests.get')
+    def test_weather_airport_city_and_errors(self, mock_get) -> None:
+        class FakeResp:
+            def __init__(self, payload) -> None:
+                self._payload = payload
+
+            def raise_for_status(self) -> None:
+                pass
+
+            def json(self):
+                return self._payload
+
+        forecast_payload = {
+            'current': {'time': '2026-11-29T12:00', 'temperature_2m': 2.5, 'precipitation': 0.0,
+                        'wind_speed_10m': 10.0, 'weather_code': 0},
+            'daily': {'time': ['2026-11-29', '2026-11-30'], 'weather_code': [0, 61],
+                      'temperature_2m_min': [-2.0, 1.0], 'temperature_2m_max': [4.0, 6.0],
+                      'precipitation_sum': [0.0, 3.2]},
+        }
+        geocode_payload = {
+            'results': [
+                {'name': 'Vienna', 'country': 'United States', 'latitude': 38.9, 'longitude': -77.2, 'population': 16000},
+                {'name': 'Vienna', 'country': 'Austria', 'latitude': 48.2, 'longitude': 16.37, 'population': 1691468},
+            ]
+        }
+
+        # Current airport skips geocoding (1 request)
+        mock_get.return_value = FakeResp(forecast_payload)
+        out_here = tools.weather.invoke({'city': ''})
+        self.assertIn('[open-meteo-forecast]', out_here)
+        self.assertIn('2.5 °C, clear sky', out_here)
+        self.assertIn('Tomorrow (2026-11-30): rain', out_here)
+        self.assertEqual(mock_get.call_count, 1)
+        self.assertEqual(get_source('open-meteo-forecast')['updated'], '2026-11-29')
+
+        # Destination city picks highest-population match (Vienna, Austria over Vienna, US)
+        mock_get.reset_mock()
+        mock_get.side_effect = [FakeResp(geocode_payload), FakeResp(forecast_payload)]
+        out_city = tools.weather.invoke({'city': 'Vienna'})
+        self.assertIn('Vienna, Austria', out_city)
+        self.assertEqual(mock_get.call_count, 2)
+
+        # Unknown city -> NO_DATA
+        mock_get.side_effect = [FakeResp({'results': []})]
+        self.assertEqual(tools.weather.invoke({'city': 'NoSuchCity'}), tools.NO_DATA)
+
+        # Network error -> NO_DATA
+        import requests
+        mock_get.side_effect = requests.ConnectionError('offline')
+        self.assertEqual(tools.weather.invoke({'city': ''}), tools.NO_DATA)
+
 
 if __name__ == '__main__':
     unittest.main()
