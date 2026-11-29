@@ -52,6 +52,10 @@ UNAVAILABLE = {
     'de': 'Der Assistent ist vorübergehend nicht verfügbar. Bitte wenden Sie sich an den Informationsschalter.',
 }
 
+# Without a phone number: for airports other than AIRPORT_ICAO (we only know this one's phone).
+FALLBACK_PLAIN = dict(FALLBACK)
+UNAVAILABLE_PLAIN = dict(UNAVAILABLE)
+
 if AIRPORT.get('phone'):
     phone = AIRPORT['phone']
     for table in (FALLBACK, UNAVAILABLE):
