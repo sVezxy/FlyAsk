@@ -6,11 +6,10 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
+from app.airport_context import AirportCtx, default_airport
 from app.knowledge import DOC_SOURCES
-from app.settings import AIRPORT, LANGUAGES, LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
-from app.tools import TOOL_SOURCES, TOOLS, now_local
-
-TOOL_NAMES = [tool.name for tool in TOOLS]
+from app.settings import LANGUAGES, LLM_API_KEY, LLM_BASE_URL, LLM_MODEL
+from app.tools import TOOL_NAMES, TOOL_SOURCES, make_tools, now_local
 
 
 def get_source(source_id: str) -> dict | None:
@@ -24,12 +23,13 @@ class AgentAnswer(BaseModel):
     source_ids: list[str] = Field(description='Ids in [brackets] from tool results that support the answer')
 
 
-def make_prompt(lang: str, flight: str | None) -> str:
+def make_prompt(lang: str, flight: str | None, airport: AirportCtx | None = None) -> str:
     """System prompt for one question: airport, current time, language, honesty rules."""
-    airport = f"{AIRPORT['name']} ({AIRPORT['iata']})"
-    now = now_local().strftime('%A %Y-%m-%d %H:%M')
+    airport = airport or default_airport()
+    now = now_local(airport).strftime('%A %Y-%m-%d %H:%M')
+    name = f"{airport.name} ({airport.iata}), {airport.city}"
     language = LANGUAGES.get(lang, 'English')
-    return f"""You are the passenger assistant of {airport}.
+    return f"""You are the passenger assistant of {name}. Answer only about this airport.
 Current local time: {now}. Answer in {language}. Passenger's flight: {flight or 'not given'}.
 
 Rules:
@@ -58,12 +58,17 @@ def get_model() -> ChatOpenAI:
     )
 
 
-def run_agent(question: str, lang: str, flight: str | None) -> tuple[AgentAnswer, list]:
-    """Ask the agent one question. Returns its structured answer and all run messages."""
+def run_agent(question: str, lang: str, flight: str | None,
+              airport: AirportCtx | None = None) -> tuple[AgentAnswer, list]:
+    """Ask the agent one question about `airport` (default: AIRPORT_ICAO).
+
+    Returns its structured answer and all run messages.
+    """
+    airport = airport or default_airport()
     agent = create_agent(
         model=get_model(),
-        tools=TOOLS,
-        system_prompt=make_prompt(lang, flight),
+        tools=make_tools(airport),
+        system_prompt=make_prompt(lang, flight, airport),
         response_format=ToolStrategy(AgentAnswer),
     )
     result = agent.invoke({'messages': [{'role': 'user', 'content': question}]})

@@ -13,6 +13,7 @@ from langchain_core.messages import ToolMessage
 
 sys.path.insert(0, '.')
 from app import tools  # noqa: E402
+from app.airport_context import AirportCtx, default_airport, resolve_airport  # noqa: E402
 from app.agent import get_source, verified_source_ids  # noqa: E402
 
 
@@ -70,10 +71,53 @@ class TestTools(unittest.TestCase):
         pharmacy = tools.find_service.invoke({'category': 'pharmacy'})
         self.assertEqual(pharmacy, tools.NO_DATA)
 
-        tr = tools.get_transport.invoke({})
-        self.assertIn('Letisko', tr)
+        tr = tools.get_transport.invoke({})   # database, or data/LZKZ/osm.json without one
         self.assertIn('bus line 23', tr)
         self.assertIn('Staničné námestie', tr)
+
+    def test_tools_answer_for_the_requested_airport(self) -> None:
+        bts = AirportCtx(iata='BTS', icao='LZIB', name='Bratislava Airport', city='Bratislava',
+                         tz='Europe/Bratislava', country='SK')
+        rows = [{'name': 'Dr. Max', 'subtype': 'pharmacy', 'location': None, 'opening_hours': None,
+                 'details': None, 'phone': None, 'osm': 'osm-node-5167683756', 'manual_id': 'svc-1',
+                 'source_title': 'OpenStreetMap', 'source_url': 'https://www.openstreetmap.org/node/5167683756',
+                 'checked': '2026-11-29'}]
+        with patch('app.tools._services_from_db', return_value=rows) as db:
+            find = {t.name: t for t in tools.make_tools(bts)}['find_service']
+            out = find.invoke({'category': 'pharmacy'})
+        db.assert_called_once_with(bts, 'pharmacy')
+        self.assertIn('[osm-node-5167683756] Dr. Max', out)
+        self.assertIn('Opening hours: not published', out)
+
+        with patch('app.tools._services_from_db', return_value=[]):
+            find = {t.name: t for t in tools.make_tools(bts)}['find_service']
+            self.assertEqual(find.invoke({'category': 'pharmacy'}), tools.NO_DATA)
+
+    @patch('app.tools.search')
+    def test_rules_of_another_country_are_swapped(self, mock_search) -> None:
+        krk = AirportCtx(iata='KRK', icao='EPKK', name='Kraków Airport', city='Kraków',
+                         tz='Europe/Warsaw', country='PL')
+        mock_search.return_value = [
+            (Document(page_content='EU pet passport.', metadata={'id': 'eu-pets-requirements', 'updated': 'x'}), 0.5),
+            (Document(page_content='Slovak rule.', metadata={'id': 'sk-young-pets', 'updated': 'x'}), 0.6),
+        ]
+        applies = {
+            'eu-pets-requirements': {'key': 'eu-pets-requirements', 'scope': 'eu', 'category': 'pets'},
+            'pl-young-pets': {'key': 'pl-young-pets', 'scope': 'country', 'category': 'pets',
+                              'title': 'Young pets in Poland', 'text': 'Polish rule.', 'source_title': 'Your Europe',
+                              'source_url': 'https://europa.eu/pl', 'updated': '2026-11-29'},
+        }
+        with patch('app.tools._rules_for', return_value=(applies, {'sk-young-pets': 'pets'})):
+            rules = {t.name: t for t in tools.make_tools(krk)}['airport_rules']
+            out = rules.invoke({'query': 'puppy'})
+        self.assertIn('[eu-pets-requirements]', out)
+        self.assertIn('[pl-young-pets]', out)
+        self.assertNotIn('sk-young-pets', out)
+        self.assertEqual(get_source('pl-young-pets')['url'], 'https://europa.eu/pl')
+
+    def test_no_airport_means_the_default_one(self) -> None:
+        self.assertEqual(resolve_airport(None), default_airport())
+        self.assertEqual(resolve_airport(''), default_airport())
 
     @patch('app.tools.search')
     def test_airport_rules(self, mock_search) -> None:
