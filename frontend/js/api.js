@@ -19,6 +19,13 @@ async function request(path, options) {
 const enc = encodeURIComponent;
 
 export const fetchAirports = () => request('/api/v1/airports');
+/** Automatically discover and onboard any airport not yet in the list (by IATA, ICAO, or city). */
+export const onboardAirport = (query) =>
+  request('/api/v1/airports/onboard', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query }),
+  });
 export const fetchBoard = (iata, type = 'departures') =>
   request(`/api/v1/airports/${enc(iata)}/board?type=${enc(type)}`);
 export const fetchAirportFlight = (iata, number) =>

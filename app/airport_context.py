@@ -45,6 +45,13 @@ def resolve_airport(iata: str | None) -> AirportCtx:
 
     from app.core.database import SessionLocal
     from app.models import Airport
+    from app.service.onboard import get_runtime_airport, onboard_airport
+
+    def _from_runtime(rt: dict) -> AirportCtx:
+        return AirportCtx(
+            iata=rt['iata'], icao=rt['icao'], name=rt['name'], city=rt['city'],
+            tz=rt['timezone'], country=rt['country_code'],
+        )
 
     try:
         with SessionLocal() as db:
@@ -52,10 +59,19 @@ def resolve_airport(iata: str | None) -> AirportCtx:
     except SQLAlchemyError:
         if code == default.iata:
             return default          # database down: the default airport still works from files
+        rt = get_runtime_airport(code)
+        if rt is not None:
+            return _from_runtime(rt)
         raise
     if row is None:
         if code == default.iata:
             return default
+        rt = get_runtime_airport(code)
+        if rt is None and len(code) == 3 and code.isalpha():
+            onboard_airport(code, sync_osm=False)
+            rt = get_runtime_airport(code)
+        if rt is not None:
+            return _from_runtime(rt)
         raise UnknownAirport(code)
     return AirportCtx(
         iata=row.iata, icao=row.icao, name=row.name, city=row.city,

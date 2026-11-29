@@ -5,9 +5,16 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
 
 from app import avionio
 from app.routes.v1.endpoints.flights import board_date, fetch_flight, is_outdated, today_in
+from app.service.onboard import (
+    _SITE_COUNTRY_LANG,
+    get_runtime_airport,
+    list_runtime_airports,
+    onboard_airport,
+)
 
 router = APIRouter(prefix="/airports", tags=["airports"])
 
@@ -30,9 +37,46 @@ STALE_AFTER = timedelta(minutes=30)
 _LIVE_FIELDS = ("actual_time", "actual_date", "gate", "terminal", "checkin", "baggage", "delay_min")
 
 
+class OnboardRequest(BaseModel):
+    query: str
+
+
+def _extra_db_airports() -> list[dict]:
+    """Any airports stored in PostgreSQL beyond the 4 default seeded ones."""
+    try:
+        from sqlalchemy import select
+        from sqlalchemy.orm import joinedload
+
+        from app.core.database import SessionLocal
+        from app.models import Airport
+
+        with SessionLocal() as db:
+            rows = db.scalars(select(Airport).options(joinedload(Airport.country)).order_by(Airport.iata)).all()
+            return [
+                {
+                    "iata": r.iata,
+                    "city": r.city,
+                    "name": r.name,
+                    "country": r.country.name if r.country else r.country_code,
+                    "country_code": r.country_code,
+                    "lang": _SITE_COUNTRY_LANG.get(r.country_code),
+                    "timezone": r.timezone,
+                }
+                for r in rows
+            ]
+    except Exception:
+        return []
+
+
 def airport_tz(iata: str) -> str | None:
     code = iata.strip().upper()
-    return next((a["timezone"] for a in AIRPORTS if a["iata"] == code), None)
+    tz = next((a["timezone"] for a in AIRPORTS if a["iata"] == code), None)
+    if tz:
+        return tz
+    rt = get_runtime_airport(code)
+    if rt:
+        return rt.get("timezone")
+    return next((a["timezone"] for a in _extra_db_airports() if a["iata"] == code), None)
 
 
 def _norm(flight: str) -> str:
@@ -41,7 +85,22 @@ def _norm(flight: str) -> str:
 
 @router.get("")
 def list_airports() -> list[dict]:
-    return AIRPORTS
+    result = list(AIRPORTS)
+    seen = {a["iata"] for a in result}
+    for extra in (*_extra_db_airports(), *list_runtime_airports()):
+        if extra["iata"] not in seen:
+            seen.add(extra["iata"])
+            result.append(extra)
+    return result
+
+
+@router.post("/onboard")
+def onboard(req: OnboardRequest) -> dict:
+    """Automatically discover and onboard any airport by IATA, ICAO, or city name."""
+    airport = onboard_airport(req.query)
+    if airport is None:
+        raise HTTPException(404, f"Аеропорт '{req.query.strip()}' не знайдено")
+    return airport
 
 
 @router.get("/{iata}/board")

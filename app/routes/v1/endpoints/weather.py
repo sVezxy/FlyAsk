@@ -11,18 +11,22 @@ from app.core.database import get_db
 from app.models import Airport
 from app.routes.v1.endpoints.airports import AIRPORTS, airport_tz, get_airport_flight
 from app.routes.v1.endpoints.flights import board_date, flight_date, today_in
+from app.service.onboard import get_runtime_airport, onboard_airport
 
 router = APIRouter(prefix="/airports", tags=["weather"])
 
 
 def _place(db: Session, code: str, city: str | None) -> dict | None:
-    """Coordinates of an airport: our database first, then the city name via Open-Meteo."""
+    """Coordinates of an airport: our database first, runtime cache, then Open-Meteo geocoding."""
     try:
         row = db.get(Airport, code)
     except SQLAlchemyError:
         row = None
     if row is not None and row.lat is not None and row.lon is not None:
         return {"iata": row.iata, "city": city or row.city, "lat": row.lat, "lon": row.lon}
+    rt = get_runtime_airport(code)
+    if rt is not None and rt.get("lat") is not None and rt.get("lon") is not None:
+        return {"iata": rt["iata"], "city": city or rt["city"], "lat": rt["lat"], "lon": rt["lon"]}
     found = weather.geocode(city or "")
     if found is None:
         return None
@@ -56,6 +60,9 @@ def get_weather(iata: str, flight: str | None = None, db: Session = Depends(get_
     code = iata.strip().upper()
     known = next((a for a in AIRPORTS if a["iata"] == code), None)
     here = _place(db, code, known["city"] if known else None)
+    if here is None and len(code) == 3 and code.isalpha():
+        onboard_airport(code, db=db, sync_osm=False)
+        here = _place(db, code, None)
     if here is None:
         raise HTTPException(404, f"Аеропорт {code} не знайдено")
     now = weather.now_and_next(here["lat"], here["lon"])
