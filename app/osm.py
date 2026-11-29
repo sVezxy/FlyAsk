@@ -100,6 +100,12 @@ def load_osm(
     return data
 
 
+def _osm_updated(data: dict) -> str | None:
+    """Extract YYYY-MM-DD snapshot date from Overpass osm3s metadata."""
+    ts = (data.get("osm3s") or {}).get("timestamp_osm_base", "")
+    return ts[:10] if isinstance(ts, str) and len(ts) >= 10 else None
+
+
 def _classify(tags: dict) -> str | None:
     """Map OSM tags to one of the 5 reliable service categories, or None."""
     amenity = tags.get("amenity", "")
@@ -109,7 +115,7 @@ def _classify(tags: dict) -> str | None:
             if cat == "parking_and_cars" and tags.get("access") in ("private", "no"):
                 return None
             return cat
-    if shop and shop not in ("vacant", "car_repair"):
+    if shop and shop not in ("vacant", "car_repair", "trade"):
         return "shops"
     return None
 
@@ -168,6 +174,7 @@ def get_services(
     return {
         "icao": icao.strip().upper(),
         "category": category,
+        "updated": _osm_updated(data),
         "total_found": len(items),
         "items": items[: max(0, limit)],
     }
@@ -217,6 +224,7 @@ def get_transport(
     )
     return {
         "icao": icao.strip().upper(),
+        "updated": _osm_updated(data),
         "stops": sorted_stops[: max(0, limit)],
         "routes": sorted_routes[: max(0, limit)],
     }

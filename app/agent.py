@@ -24,13 +24,21 @@ class AgentAnswer(BaseModel):
     source_ids: list[str] = Field(description='Ids in [brackets] from tool results that support the answer')
 
 
+def _sanitize_flight(flight: str | None) -> str:
+    """Allow only a short flight code in the prompt to prevent prompt injection."""
+    if isinstance(flight, str) and re.fullmatch(r'[A-Za-z0-9\s-]{2,12}', flight.strip()):
+        return flight.strip().upper()
+    return 'not given'
+
+
 def make_prompt(lang: str, flight: str | None) -> str:
     """System prompt for one question: airport, current time, language, honesty rules."""
     airport = f"{AIRPORT['name']} ({AIRPORT['iata']})"
     now = now_local().strftime('%A %Y-%m-%d %H:%M')
     language = LANGUAGES.get(lang, 'English')
+    safe_flight = _sanitize_flight(flight)
     return f"""You are the passenger assistant of {airport}.
-Current local time: {now}. Answer in {language}. Passenger's flight: {flight or 'not given'}.
+Current local time: {now}. Answer in {language}. Passenger's flight: {safe_flight}.
 
 Rules:
 - Use ONLY facts from tool results. Never answer facts from your own knowledge.

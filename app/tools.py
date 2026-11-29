@@ -5,6 +5,8 @@ raises exceptions. Dynamic tool sources are registered in TOOL_SOURCES so
 app/agent.py can verify every source id the model cites.
 """
 from datetime import datetime
+import logging
+import re
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -13,6 +15,8 @@ from langchain.tools import tool
 from app import avionio, osm
 from app.knowledge import search
 from app.settings import AIRPORT
+
+log = logging.getLogger(__name__)
 
 NO_DATA = 'NO_RELEVANT_DATA'
 
@@ -53,12 +57,14 @@ def find_service(category: ServiceCategory) -> str:
     if not data or not data['items']:
         return NO_DATA
 
+    updated = data.get('updated')
     lines = []
     for item in data['items']:
         sid = _register_source(
             _osm_id(item['source_url']),
             f"OpenStreetMap: {item['name']} (ODbL)",
             item['source_url'],
+            updated=updated,
         )
         hours = item['opening_hours'] or 'not published in OpenStreetMap'
         line = f"[{sid}] {item['name']} ({item['subtype']}). Opening hours: {hours}."
@@ -77,12 +83,14 @@ def get_transport() -> str:
     if not data or (not data['stops'] and not data['routes']):
         return NO_DATA
 
+    updated = data.get('updated')
     lines = []
     for stop in data['stops']:
         sid = _register_source(
             _osm_id(stop['source_url']),
             f"OpenStreetMap: {stop['name']} stop (ODbL)",
             stop['source_url'],
+            updated=updated,
         )
         lines.append(f"[{sid}] Public transport stop ({stop['kind']}): {stop['name']}.")
 
@@ -91,6 +99,7 @@ def get_transport() -> str:
             _osm_id(route['source_url']),
             f"OpenStreetMap: {route['type']} {route['ref'] or 'route'} (ODbL)",
             route['source_url'],
+            updated=updated,
         )
         ref = route['ref'] or '?'
         route_path = f"{route['from'] or '?'} -> {route['to'] or '?'}"
@@ -104,11 +113,14 @@ def airport_rules(query: str) -> str:
     """Look up EU rules for air passengers (Your Europe, europa.eu): security and
     liquids in hand luggage, prohibited items, checked luggage, free assistance for
     passengers with reduced mobility, and air passenger rights.
+    If the question covers multiple topics (e.g. cancelled flight AND wheelchair
+    assistance), call airport_rules once per topic.
     Mention that airlines or airports may have additional rules.
     Returns passages prefixed with [source-id] or NO_RELEVANT_DATA."""
     try:
         hits = search(query, category='rule')
     except Exception:
+        log.exception('airport_rules search failed for query=%r', query)
         return NO_DATA
     if not hits:
         return NO_DATA
@@ -121,9 +133,10 @@ def airport_rules(query: str) -> str:
 @tool
 def flight_board(board: BoardKind = 'departures', destination_or_origin: str = '') -> str:
     """Check upcoming departures or arrivals on the airport flight board (avionio.com).
-    Optional `destination_or_origin` filters by city, airport IATA, or flight/codeshare
-    (e.g. 'London', 'VIE', 'W95454'). For live status, arrival time, terminal, and gate
-    of a specific flight, also call flight_status.
+    Optional `destination_or_origin` filters by city name in English, 3-letter IATA code,
+    or flight/codeshare (e.g. 'Vienna' or 'VIE', NOT 'Wien').
+    Note: Board statuses on small airports (e.g. KSC) may lag behind live status; always
+    call flight_status before confirming live status, on-time status, or gate of a flight.
     Returns flights prefixed with [source-id] or NO_RELEVANT_DATA."""
     iata = AIRPORT.get('iata', '')
     data = avionio.get_board(iata, board)
@@ -132,16 +145,22 @@ def flight_board(board: BoardKind = 'departures', destination_or_origin: str = '
 
     flights = data['flights']
     needle = destination_or_origin.strip().lower()
+    filter_note = ''
     if needle:
-        flights = [
+        matched = [
             f for f in flights
             if needle in f['city'].lower()
             or needle == f['airport_iata'].lower()
             or needle in f['flight'].lower()
             or any(needle in cs['flight'].lower() for cs in f['codeshares'])
         ]
-        if not flights:
-            return NO_DATA
+        if matched:
+            flights = matched
+        else:
+            filter_note = (
+                f" No exact match for '{destination_or_origin.strip()}' "
+                f"(board uses English city names/IATA); showing full board:"
+            )
 
     sid = _register_source(
         f"avionio-{iata.lower()}-{board}",
@@ -149,7 +168,8 @@ def flight_board(board: BoardKind = 'departures', destination_or_origin: str = '
         data['source_url'],
     )
     lines = [
-        f"[{sid}] {iata.upper()} {board} (note: call flight_status for live status and gate):"
+        f"[{sid}] {iata.upper()} {board} (board statuses may lag behind live status; "
+        f"call flight_status for live status and gate).{filter_note}"
     ]
     for f in flights[:15]:
         cs = ', '.join(c['flight'] for c in f['codeshares'])
@@ -161,12 +181,17 @@ def flight_board(board: BoardKind = 'departures', destination_or_origin: str = '
     return '\n'.join(lines)
 
 
+def _norm_date(text: str | None) -> str:
+    """Normalize '05 Dec 2026' and '5 Dec 2026' for reliable date comparison."""
+    return re.sub(r'^0', '', (text or '').strip()).lower()
+
+
 @tool
 def flight_status(flight: str) -> str:
     """Get live details for a specific flight number (e.g. 'W95454', 'OS 652', 'os-652')
-    from avionio.com: departure & arrival cities, scheduled and estimated/actual times,
-    live status, terminal, and gate. Any field shown as 'not published' must be reported
-    honestly as not published.
+    from avionio.com: flight date, departure & arrival cities, scheduled and estimated/actual
+    times, live status, terminal, and gate. Any field shown as 'not published' must be
+    reported honestly as not published. Always mention the flight date if it is not today.
     Returns flight details prefixed with [source-id] or NO_RELEVANT_DATA."""
     data = avionio.get_flight(flight)
     if not data:
@@ -183,7 +208,18 @@ def flight_status(flight: str) -> str:
     def pub(val: str | None) -> str:
         return val if val else 'not published'
 
+    today_str = now_local().strftime('%d %b %Y')
+    date_note = ''
+    if data.get('date') and _norm_date(data['date']) != _norm_date(today_str):
+        date_note = (
+            f"[{sid}] NOTE: This page shows the flight on {data['date']} "
+            f"(today is {today_str}). Explicitly mention the date {data['date']} "
+            "and do NOT reuse its live status or gate for today's flight; "
+            "you may still report today's scheduled time from flight_board if available.\n"
+        )
+
     return (
+        f"{date_note}"
         f"[{sid}] Flight {data['flight']} ({pub(data['airline'])}) on {pub(data['date'])}. "
         f"Live status: {pub(data['status'])}.\n"
         f"[{sid}] Departure: {dep['airport']} {pub(dep['city'])} | "
