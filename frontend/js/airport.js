@@ -1,6 +1,6 @@
 // Airport page: header, flight card, tabs, live board, chat.
 import {
-  fetchAirports, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, fetchWeather, ask,
+  fetchAirports, onboardAirport, fetchBoard, fetchAirportFlight, fetchTabs, fetchServices, fetchRules, fetchTransport, fetchWeather, ask,
   ago, statusInfo, el, fill, icon,
 } from './api.js';
 import {
@@ -45,12 +45,21 @@ function updateUrl() {
 const airportName = () => tOr(`apname.${iata}`, state.airport.name || t('ap.default', { iata }));
 
 async function loadHeader() {
+  let onboardedNow = false;
   try {
-    const found = (await fetchAirports()).find((a) => a.iata === iata);
+    let found = (await fetchAirports()).find((a) => a.iata === iata);
+    if (!found) {
+      found = await onboardAirport(iata);
+      onboardedNow = Boolean(found);
+    }
     if (found) state.airport = found;
   } catch { /* keep defaults */ }
   setLocalLang(state.airport.lang);   // third language button: SK / DE / PL (never switches by itself)
   paintHeader();
+  if (onboardedNow) {
+    loadWeather();
+    loadAvailability().then(() => { applyTabVisibility(); renderTab(state.tab); }).catch(() => {});
+  }
   setInterval(tick, 30_000);
 }
 

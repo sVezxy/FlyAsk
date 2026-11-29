@@ -1,5 +1,5 @@
 // Landing page: airport + flight search, popular chips, airport cards, site language.
-import { fetchAirports, fetchAirportFlight, resolveAirport, el, icon } from './api.js';
+import { fetchAirports, onboardAirport, fetchAirportFlight, resolveAirport, el, icon } from './api.js';
 import { t, tOr, bindLangSwitch } from './i18n.js';
 
 const form = document.getElementById('search');
@@ -86,13 +86,33 @@ async function init() {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   showError(null);
-  const airport = resolveAirport(airports, form.airport.value);
+  const rawAirport = form.airport.value.trim();
   const flight = form.flight.value.trim().replace(/\s+/g, '').toUpperCase();
-  if (!airport) {
+  if (!rawAirport) {
     showError('home.err.airport');
     form.airport.focus();
     return;
   }
+
+  let airport = resolveAirport(airports, rawAirport);
+  const isKnown = airport && airports.some((a) => a.iata === airport.iata);
+
+  // Unknown airport (new IATA, ICAO, or city name): automatically discover & onboard from open data.
+  if (!isKnown) {
+    busy = true;
+    paintButton();
+    try {
+      airport = await onboardAirport(rawAirport);
+      if (!airports.some((a) => a.iata === airport.iata)) airports.push(airport);
+    } catch {
+      showError('home.err.airport');
+      busy = false;
+      paintButton();
+      form.airport.focus();
+      return;
+    }
+  }
+
   if (!flight) { location.href = airportUrl(airport.iata); return; }
 
   // Check the flight first, so a typo is reported here and not on an empty page.

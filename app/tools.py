@@ -328,14 +328,19 @@ WEATHER_WORDS = {
 
 
 def _airport_coords(iata: str) -> tuple[float, float] | None:
-    """Coordinates of an airport from the database; None without one or without the airport."""
+    """Coordinates of an airport from the database or runtime onboard cache."""
+    code = iata.upper()
     try:
         from app.models import Airport
         with _db() as db:
-            row = db.get(Airport, iata.upper())
-    except Exception:  # noqa: BLE001 - no database: fall back to geocoding the city
-        return None
-    return (row.lat, row.lon) if row is not None and row.lat is not None else None
+            row = db.get(Airport, code)
+        if row is not None and row.lat is not None and row.lon is not None:
+            return (row.lat, row.lon)
+    except Exception:  # noqa: BLE001 - no database: fall back to runtime cache / geocoding
+        pass
+    from app.service.onboard import get_runtime_airport
+    rt = get_runtime_airport(code)
+    return (rt['lat'], rt['lon']) if rt is not None and rt.get('lat') is not None else None
 
 
 def _weather_place(airport: AirportCtx, place: str) -> tuple[float, float, str] | None:
