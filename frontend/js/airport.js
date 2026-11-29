@@ -197,8 +197,9 @@ function stripLink(s) {
 
 function renderStrip(t) {
   const box = $('nowopen');
-  const r = t.routes;
-  const s = t.strip;
+  const r = t.routes && offered(t.routes) ? t.routes : null;
+  const items = (t.strip?.items || []).filter(offered);
+  const s = items.length ? { ...t.strip, items } : null;
   if (r) {
     fill(box,
       el('div', { class: 'nowopen-head' }, el('h3', {}, r.title), stripLink({ ...r, link: r.link })),
@@ -254,8 +255,63 @@ const RULE_ICONS = {
   prm: 'wheelchair', complaint: 'doc', legal: 'doc', scope: 'info',
 };
 
-let rulesReq = null;   // /rules is shared by the "rules" and "help" tabs
+// One request each, shared by the tabs and by "what does this airport have" below.
+let rulesReq = null;
+let servicesReq = null;
+let transportReq = null;
 const getRules = () => (rulesReq ||= fetchRules(iata).catch((e) => { rulesReq = null; throw e; }));
+const getServices = () => (servicesReq ||= fetchServices(iata).catch((e) => { servicesReq = null; throw e; }));
+const getTransport = () => (transportReq ||= fetchTransport(iata).catch((e) => { transportReq = null; throw e; }));
+
+// ---------------------------------------------------------------- what this airport has
+// A tile or strip item in data/airport-*.json may say what data it needs: "needs": [keys],
+// any one of them is enough. Keys: service:<category>, subtype:<osm subtype>, transport,
+// rule:<category>, right:<category>. If the airport has none of them, the tile is not offered
+// (no pharmacy -> no "Аптека" tile), and a tab with no tiles left is hidden.
+// If a source could not be loaded we don't know, so nothing that depends on it is hidden.
+const avail = { keys: new Set(), known: new Set() };
+const SOURCE_OF = { service: 'service', subtype: 'service', transport: 'transport', rule: 'rule', right: 'rule' };
+
+async function loadAvailability() {
+  const [svc, tr, rules] = await Promise.allSettled([getServices(), getTransport(), getRules()]);
+  if (svc.status === 'fulfilled') {
+    avail.known.add('service');
+    for (const x of svc.value) {
+      avail.keys.add(`service:${x.category}`);
+      if (x.subtype) avail.keys.add(`subtype:${x.subtype}`);
+    }
+  }
+  if (tr.status === 'fulfilled') {
+    avail.known.add('transport');
+    if (tr.value.routes?.length) avail.keys.add('transport');
+  }
+  if (rules.status === 'fulfilled') {
+    avail.known.add('rule');
+    for (const r of rules.value) avail.keys.add(`${r.kind === 'passenger_right' ? 'right' : 'rule'}:${r.category}`);
+  }
+}
+
+function offered(x) {
+  const needs = x.needs ? [].concat(x.needs) : [];
+  if (!needs.length) return true;
+  return needs.some((k) => {
+    const src = SOURCE_OF[k.split(':')[0]];
+    return src ? !avail.known.has(src) || avail.keys.has(k) : false;   // unknown key = no data source yet
+  });
+}
+
+const visibleTiles = (key) => (state.tabs?.tabs[key]?.tiles || []).filter(offered);
+const tabOffered = (key) => key === 'home' || (!!state.tabs?.tabs[key] && visibleTiles(key).length > 0);
+
+/** "Їжа та кава, обмін валют і банкомат": what the target tab really offers. */
+function autoP(key) {
+  return visibleTiles(key).slice(0, 3)
+    .map((x, i) => (i ? x.h.charAt(0).toLowerCase() + x.h.slice(1) : x.h)).join(', ');
+}
+
+function applyTabVisibility() {
+  document.querySelectorAll('.tab[data-tab]').forEach((b) => { b.hidden = !tabOffered(b.dataset.tab); });
+}
 
 async function rulesView(kind, title) {
   const items = (await getRules()).filter((r) => r.kind === kind).map((r) => {
@@ -271,7 +327,7 @@ async function rulesView(kind, title) {
 const LIVE = {
   async services() {
     // API: list of {name, category, subtype, opening_hours, details, location, source: {url, checked_at}}
-    const list = await fetchServices(iata);
+    const list = await getServices();
     if (!list.length) return null;
     const checked = list.map((s) => s.source?.checked_at).filter(Boolean).sort().pop();
     if (checked) {
@@ -296,7 +352,7 @@ const LIVE = {
     return { title: 'Що є в аеропорту', link: ['OpenStreetMap →', 'https://www.openstreetmap.org/'], items, groups };
   },
   async city() {
-    const d = await fetchTransport(iata);
+    const d = await getTransport();
     if (!d.routes.length) return null;
     const items = d.routes.map((r) => {
       const [ico, mode] = TRANSPORT_MODES[r.mode] || ['bus', 'Маршрут'];
@@ -361,7 +417,7 @@ function drawLive(key) {
 function renderTab(key) {
   const tabs = state.tabs?.tabs;
   if (!tabs) return;
-  if (!tabs[key]) key = 'home';
+  if (!tabs[key] || !tabOffered(key)) key = 'home';
   if (key !== state.tab) state.liveAll = false;
   state.tab = key;
   const t = tabs[key];
@@ -370,13 +426,14 @@ function renderTab(key) {
     el('div', { class: 'help-head' },
       el('div', {}, el('h2', {}, t.h), el('p', {}, t.p)),
       t.badge ? el('span', { class: 'badge badge-steel' }, icon(t.badge[0]), t.badge[1]) : null),
-    el('div', { class: `tiles${t.list ? ' list' : ''}` }, t.tiles.map((x) =>
-      el('button', {
+    el('div', { class: `tiles${t.list ? ' list' : ''}` }, t.tiles
+      .filter((x) => offered(x) && (!x.go || tabOffered(x.go)))
+      .map((x) => el('button', {
         type: 'button', class: `tile ${x.cls || ''}`,
         'data-go': x.go, 'data-ask': x.ask, 'data-action': x.action,
       },
       el('div', { class: 'ico' }, icon(x.ico)), icon('right', 'arr'),
-      el('div', { class: 'tx' }, el('h3', {}, x.h), el('p', {}, x.p))))));
+      el('div', { class: 'tx' }, el('h3', {}, x.h), el('p', {}, (x.p_auto && x.go && autoP(x.go)) || x.p))))));
 
   $('board-panel').hidden = key !== 'home';
   renderStrip(t);
@@ -499,7 +556,8 @@ renderSuggestions();
 Promise.all([
   // re-greet with the real city name, unless the passenger already started talking
   loadHeader().then(() => { if (body.querySelectorAll('.msg').length <= 1) resetChat(); }),
-  fetchTabs(iata).then((t) => { state.tabs = t; renderTab(state.tab); })
+  Promise.all([fetchTabs(iata), loadAvailability()])
+    .then(([t]) => { state.tabs = t; applyTabVisibility(); renderTab(state.tab); })
     .catch(() => $('help').replaceChildren(el('div', { class: 'err-text' }, 'Не вдалося завантажити розділи.'))),
   loadFlight(state.flight),
   loadBoard(),
