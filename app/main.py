@@ -60,6 +60,8 @@ UNKNOWN_AIRPORT = {
     'en': 'Sorry, this airport is not supported by the assistant yet.',
     'uk': 'Вибачте, цей аеропорт помічник поки не підтримує.',
     'sk': 'Prepáčte, toto letisko asistent zatiaľ nepodporuje.',
+    'de': 'Entschuldigung, dieser Flughafen wird vom Assistenten noch nicht unterstützt.',
+    'pl': 'Przepraszamy, asystent nie obsługuje jeszcze tego lotniska.',
 }
 
 

@@ -13,11 +13,16 @@ router = APIRouter(prefix="/airports", tags=["airports"])
 
 # Single source of truth for the airports the site shows. scripts/seed.py copies these
 # into the database (adding ICAO + coordinates); eval/test_flights_api.py checks they match.
+# lang = the country's language: the site offers it as a third option next to UK and EN.
 AIRPORTS = [
-    {"iata": "KSC", "city": "Košice", "name": "Міжнародний аеропорт Košice", "country": "Словаччина", "timezone": "Europe/Bratislava"},
-    {"iata": "BTS", "city": "Bratislava", "name": "Аеропорт M. R. Štefánik", "country": "Словаччина", "timezone": "Europe/Bratislava"},
-    {"iata": "VIE", "city": "Vienna", "name": "Vienna International", "country": "Австрія", "timezone": "Europe/Vienna"},
-    {"iata": "KRK", "city": "Kraków", "name": "Kraków Airport", "country": "Польща", "timezone": "Europe/Warsaw"},
+    {"iata": "KSC", "city": "Košice", "name": "Міжнародний аеропорт Košice", "country": "Словаччина",
+     "country_code": "SK", "lang": "sk", "timezone": "Europe/Bratislava"},
+    {"iata": "BTS", "city": "Bratislava", "name": "Аеропорт M. R. Štefánik", "country": "Словаччина",
+     "country_code": "SK", "lang": "sk", "timezone": "Europe/Bratislava"},
+    {"iata": "VIE", "city": "Vienna", "name": "Vienna International", "country": "Австрія",
+     "country_code": "AT", "lang": "de", "timezone": "Europe/Vienna"},
+    {"iata": "KRK", "city": "Kraków", "name": "Kraków Airport", "country": "Польща",
+     "country_code": "PL", "lang": "pl", "timezone": "Europe/Warsaw"},
 ]
 
 # A "Scheduled" board row this long past its time has a stale status (small airports lag).
