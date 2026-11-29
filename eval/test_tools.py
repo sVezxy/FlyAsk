@@ -115,6 +115,27 @@ class TestTools(unittest.TestCase):
         self.assertNotIn('sk-young-pets', out)
         self.assertEqual(get_source('pl-young-pets')['url'], 'https://europa.eu/pl')
 
+    @patch('app.tools.search')
+    def test_airport_own_rule_comes_with_the_eu_rule(self, mock_search) -> None:
+        bts = AirportCtx(iata='BTS', icao='LZIB', name='Bratislava Airport', city='Bratislava',
+                         tz='Europe/Bratislava', country='SK')
+        mock_search.return_value = [
+            (Document(page_content='Airline is liable.', metadata={'id': 'eu-baggage-lost-damaged', 'updated': 'x'}), 0.5),
+        ]
+        applies = {
+            'eu-baggage-lost-damaged': {'key': 'eu-baggage-lost-damaged', 'scope': 'eu', 'category': 'baggage'},
+            'bts-lost-found': {'key': 'bts-lost-found', 'scope': 'airport', 'category': 'baggage',
+                               'title': 'Lost and found baggage – Bratislava Airport', 'text': 'Call +421 2 3303 3389.',
+                               'source_title': 'Bratislava Airport – Baggage',
+                               'source_url': 'https://www.bts.aero/en/services/baggage/', 'updated': '2026-11-29'},
+        }
+        with patch('app.tools._rules_for', return_value=(applies, {})):
+            rules = {t.name: t for t in tools.make_tools(bts)}['airport_rules']
+            out = rules.invoke({'query': 'my suitcase did not arrive'})
+        self.assertTrue(out.startswith('[bts-lost-found]'))
+        self.assertIn('[eu-baggage-lost-damaged]', out)
+        self.assertEqual(get_source('bts-lost-found')['url'], 'https://www.bts.aero/en/services/baggage/')
+
     def test_no_airport_means_the_default_one(self) -> None:
         self.assertEqual(resolve_airport(None), default_airport())
         self.assertEqual(resolve_airport(''), default_airport())

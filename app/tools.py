@@ -9,6 +9,7 @@ raises exceptions. Dynamic tool sources are registered in TOOL_SOURCES so
 app/agent.py can verify every source id the model cites.
 """
 import logging
+import re
 from datetime import datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -26,10 +27,9 @@ NO_DATA = 'NO_RELEVANT_DATA'
 # Dynamic sources added by tools at runtime: source_id -> {title, url, updated}
 TOOL_SOURCES: dict[str, dict] = {}
 
-ServiceCategory = Literal[
-    'food_and_drinks', 'shops', 'cash', 'parking_and_cars', 'pharmacy',
-    'wifi', 'lounge', 'family', 'luggage_storage', 'taxi', 'info',
-]
+# Only categories with data somewhere: an empty one (info desk, luggage storage...) lures the
+# model away from airport_rules for questions like "my bag did not arrive, where do I go?".
+ServiceCategory = Literal['food_and_drinks', 'shops', 'cash', 'parking_and_cars', 'pharmacy']
 BoardKind = Literal['departures', 'arrivals']
 
 
@@ -152,7 +152,7 @@ def make_tools(airport: AirportCtx) -> list:
     def find_service(category: ServiceCategory) -> str:
         """Find services inside the airport: food_and_drinks (cafes, restaurants, bars),
         shops, cash (ATM, bank, currency exchange), parking_and_cars (parking, car rental,
-        taxi), pharmacy, wifi, lounge, family (baby room), luggage_storage, taxi, info (desk).
+        taxi), or pharmacy. Not for lost or delayed luggage: use airport_rules.
         If opening hours say 'not published', do not invent them.
         Returns places prefixed with [source-id] or NO_RELEVANT_DATA (= the airport has none on record)."""
         items = _services_from_db(airport, category)
@@ -212,7 +212,8 @@ def make_tools(airport: AirportCtx) -> list:
         """Look up EU and national rules for air passengers (Your Europe, europa.eu): security
         and liquids in hand luggage, prohibited items, checked luggage, cash, alcohol, food and
         pets when travelling, free assistance for passengers with reduced mobility, and air
-        passenger rights (delay, cancellation, lost baggage).
+        passenger rights (delay, cancellation, lost baggage), and this airport's own information
+        such as where to report lost, delayed or damaged luggage and its lost-and-found contacts.
         Mention that airlines or airports may have additional rules.
         Returns passages prefixed with [source-id] or NO_RELEVANT_DATA."""
         try:
@@ -246,6 +247,18 @@ def make_tools(airport: AirportCtx) -> list:
                     seen.add(r['key'])
                     sid = _register_source(r['key'], r['source_title'], r['source_url'], r['updated'])
                     out.append(f"[{sid}] (updated {r['updated']}) {r['title']}. {r['text']}")
+
+        # This airport's own rules (e.g. where its lost-luggage office is) for the same topics
+        # as the passages found, or whose title shares a word with the question. They go first.
+        if rules is not None:
+            applies, _ = rules
+            topics = {applies[i]['category'] for i in seen if i in applies}
+            words = {w for w in re.findall(r'\w{4,}', query.lower())}
+            own = [r for r in applies.values() if r['scope'] == 'airport' and r['key'] not in seen
+                   and (r['category'] in topics or words & set(re.findall(r'\w{4,}', r['title'].lower())))]
+            for r in reversed(own):
+                sid = _register_source(r['key'], r['source_title'], r['source_url'], r['updated'])
+                out.insert(0, f"[{sid}] (updated {r['updated']}) {r['title']}. {r['text']}")
         return '\n\n'.join(out) if out else NO_DATA
 
     @tool
