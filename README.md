@@ -35,7 +35,7 @@ app/
   avionio.py     Standalone avionio.com flight board & live flight page scraper
   osm.py         Standalone OpenStreetMap (Overpass) services & transport loader with disk cache
   knowledge.py   FAISS index + search over data/<ICAO>/docs/*.jsonl
-  settings.py    Settings from .env, profile.json, EN/SK/DE fallback & capabilities texts
+  settings.py    Settings from .env, profile.json, EN/SK/DE/PL fallback & capabilities texts
 data/<ICAO>/     Airport snapshot: profile.json, osm.json, docs/eu_rules.jsonl
 scripts/         build_airport.py (open data builder), smoke_test.py (Perun API check)
 eval/            Offline unit tests (test_avionio.py, test_osm.py, test_tools.py) & live E2E (test_agent_tools.py)
@@ -49,7 +49,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                  # set LLM_BASE_URL, LLM_API_KEY, AIRPORT_ICAO
 python scripts/smoke_test.py          # verify chat, tool calling, and embeddings
-python scripts/build_airport.py LZKZ  # download open data for an airport (LZKZ & LOWW already included)
+python scripts/build_airport.py LZKZ  # download open data for an airport (LZKZ, LOWW & EPKK already included)
 python -m app.knowledge               # build FAISS index for AIRPORT_ICAO
 uvicorn app.main:app --reload         # chat: http://localhost:8000, API docs: http://localhost:8000/docs
 ```

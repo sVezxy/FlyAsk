@@ -1,0 +1,16 @@
+{
+ "icao": "EPKK",
+ "iata": "KRK",
+ "name": "John Paul II International Airport Kraków-Balice",
+ "local_name": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków-Balice",
+ "phone": "+48 12 295 58 00",
+ "website": "https://www.krakowairport.pl/",
+ "lat": 50.0781773,
+ "lon": 19.7859298,
+ "osm_url": "https://www.openstreetmap.org/way/93759497",
+ "tz": "Europe/Warsaw",
+ "country": "PL",
+ "lang": "pl",
+ "lang_name": "Polish",
+ "eu": true
+}

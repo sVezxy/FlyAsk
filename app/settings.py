@@ -25,9 +25,14 @@ try:
 except FileNotFoundError:
     raise SystemExit(f'No data for {AIRPORT_ICAO}. Run: python scripts/build_airport.py {AIRPORT_ICAO}')
 
-# English + the airport's local language
-LANGUAGES = {'en': 'English'}
-if AIRPORT.get('lang'):
+# Supported languages (EN + SK/DE/PL, plus any other airport local language)
+LANGUAGES = {
+    'en': 'English',
+    'sk': 'Slovak',
+    'de': 'German',
+    'pl': 'Polish',
+}
+if AIRPORT.get('lang') and AIRPORT['lang'] not in LANGUAGES:
     LANGUAGES[AIRPORT['lang']] = AIRPORT['lang_name']
 
 # --- Knowledge search ---
@@ -42,11 +47,14 @@ FALLBACK = {
           'Obráťte sa, prosím, na informačné centrum letiska alebo navštívte web letiska.',
     'de': 'Ich kann diese Information nicht aus verifizierten Quellen bestätigen. '
           'Bitte wenden Sie sich an den Informationsschalter oder besuchen Sie die Website des Flughafens.',
+    'pl': 'Nie mogę potwierdzić tej informacji w zweryfikowanych źródłach. '
+          'Proszę skontaktować się z punktem informacji lotniskowej lub sprawdzić stronę internetową lotniska.',
 }
 UNAVAILABLE = {
     'en': 'The assistant is temporarily unavailable. Please ask the airport information desk.',
     'sk': 'Asistent je dočasne nedostupný. Obráťte sa, prosím, na informačné centrum letiska.',
     'de': 'Der Assistent ist vorübergehend nicht verfügbar. Bitte wenden Sie sich an den Informationsschalter.',
+    'pl': 'Asystent jest chwilowo niedostępny. Proszę skontaktować się z punktem informacji lotniskowej.',
 }
 
 # Shown when the model called no tool: greeting, off-topic question, or prompt injection
@@ -63,6 +71,10 @@ CAPABILITIES = {
           '(Abflüge, Ankünfte, Live-Status, Gate), Cafés, Geschäften, Geldautomaten, Parken und '
           'Taxis, öffentlichen Verkehrsmitteln in die Stadt, Wetter und EU-Fluggastrechten (Handgepäck, '
           'Unterstützung, annullierte Flüge). Zum Beispiel: „Wo kann ich einen Kaffee trinken?“',
+    'pl': f"Cześć! Jestem asystentem pasażerów – {AIRPORT['name']}. Pomogę z lotami "
+          '(odloty, przyloty, aktualny status, gate), kawiarniami, sklepami, bankomatami, parkingiem '
+          'i taksówkami, transportem publicznym do miasta, pogodą oraz prawami pasażerów UE (bagaż '
+          'podręczny, asysta, odwołane loty). Na przykład: „Gdzie mogę się napić kawy?”',
 }
 
 if AIRPORT.get('phone'):
@@ -71,6 +83,7 @@ if AIRPORT.get('phone'):
         table['en'] += f' Airport phone: {phone}.'
         table['sk'] += f' Telefón letiska: {phone}.'
         table['de'] += f' Flughafentelefon: {phone}.'
+        table['pl'] += f' Telefon lotniska: {phone}.'
 
 
 def text(table: dict[str, str], lang: str) -> str:

@@ -1,0 +1,1339 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.7 375dc00a",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-29T03:12:47Z",
+  "timestamp_areas_base": "2026-11-29T00:04:28Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 3288768670,
+   "lat": 50.0692603,
+   "lon": 19.8017787,
+   "tags": {
+    "bench": "no",
+    "bin": "no",
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "name": "Balice Medweckiego",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport": "platform",
+    "shelter": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3288768672,
+   "lat": 50.0717178,
+   "lon": 19.8003259,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "bus_routes": "Flixbus N913, 1364",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "name": "Kraków Airport",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4526204718,
+   "lat": 50.0727784,
+   "lon": 19.8013034,
+   "tags": {
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "level": "1;1.5",
+    "name": "So! Coffee",
+    "note:level": "There's a mezzanine.",
+    "outdoor_seating": "no",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5530047524,
+   "lat": 50.0718854,
+   "lon": 19.8002187,
+   "tags": {
+    "addr:city": "Balice",
+    "addr:housenumber": "1",
+    "addr:postcode": "31-083",
+    "addr:street": "Kapitana Mieczysława Medweckiego",
+    "amenity": "car_rental",
+    "brand": "Sixt",
+    "brand:wikidata": "Q705664",
+    "name": "Sixt",
+    "name:ru": "Сикст",
+    "website": "https://www.sixt.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5631685670,
+   "lat": 50.0727606,
+   "lon": 19.8028574,
+   "tags": {
+    "amenity": "toilets",
+    "fee": "no",
+    "level": "1",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5631685671,
+   "lat": 50.0725828,
+   "lon": 19.8027688,
+   "tags": {
+    "brand": "Awiteks",
+    "brand:wikidata": "Q62054190",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Awiteks",
+    "outdoor_seating": "no",
+    "shop": "bakery",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5631685672,
+   "lat": 50.072821,
+   "lon": 19.8026563,
+   "tags": {
+    "level": "1",
+    "name": "Keramiss",
+    "shop": "kiosk"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5631685673,
+   "lat": 50.0726586,
+   "lon": 19.802732,
+   "tags": {
+    "level": "1",
+    "name": "Keraniss",
+    "shop": "cosmetics"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034156128,
+   "lat": 50.0720869,
+   "lon": 19.8018159,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "check_date": "2025-04-22",
+    "level": "0",
+    "name": "Euronet",
+    "opening_hours": "24/7",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034158560,
+   "lat": 50.0720945,
+   "lon": 19.8019383,
+   "tags": {
+    "amenity": "bureau_de_change",
+    "check_date": "2024-11-03",
+    "level": "0",
+    "noname": "yes",
+    "opening_hours": "24/7",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034174513,
+   "lat": 50.0720969,
+   "lon": 19.8020217,
+   "tags": {
+    "amenity": "vending_machine",
+    "indoor": "yes",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034174514,
+   "lat": 50.0721198,
+   "lon": 19.8021433,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "level": "0",
+    "name": "Euronet",
+    "opening_hours": "24/7",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034221910,
+   "lat": 50.0721319,
+   "lon": 19.8022331,
+   "tags": {
+    "amenity": "vending_machine",
+    "brand": "KKM",
+    "brand:wikidata": "Q57515549",
+    "indoor": "yes",
+    "name": "KKM",
+    "short_name": "KKM",
+    "vending": "public_transport_tickets"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034222435,
+   "lat": 50.0721511,
+   "lon": 19.8024271,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "level": "0",
+    "name": "Euronet",
+    "opening_hours": "24/7",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6034222436,
+   "lat": 50.0721396,
+   "lon": 19.8023304,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "level": "0",
+    "name": "Euronet",
+    "opening_hours": "24/7",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6213188135,
+   "lat": 50.0718444,
+   "lon": 19.8000539,
+   "tags": {
+    "amenity": "vending_machine",
+    "indoor": "yes",
+    "vending": "coffee;beverages"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6213188139,
+   "lat": 50.0720757,
+   "lon": 19.8012491,
+   "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "level": "1",
+    "source": "survey",
+    "toilets:disposal": "flush",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6213188141,
+   "lat": 50.0720216,
+   "lon": 19.8001358,
+   "tags": {
+    "amenity": "pharmacy",
+    "dispensing": "yes",
+    "healthcare": "pharmacy",
+    "level": "1",
+    "name": "Św. Barbara",
+    "opening_hours": "Mo-Su 07:00-21:00",
+    "ref:csioz": "1227182"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6213197233,
+   "lat": 50.071894,
+   "lon": 19.8004848,
+   "tags": {
+    "cuisine": "regional",
+    "polish": "obwarzanek",
+    "regional": "polish",
+    "shop": "snacks"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6223610485,
+   "lat": 50.0718998,
+   "lon": 19.8002839,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Europcar",
+    "brand:wikidata": "Q1376256",
+    "name": "Europcar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7289511817,
+   "lat": 50.0722483,
+   "lon": 19.8028799,
+   "tags": {
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "name": "Amundsen",
+    "opening_hours": "Mo-Su 05:00-00:00",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7289574266,
+   "lat": 50.0720122,
+   "lon": 19.8011905,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Suitcase Bar",
+    "opening_hours": "Mo-Su 03:00-21:00",
+    "outdoor_seating": "no",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7289602939,
+   "lat": 50.0720357,
+   "lon": 19.8014094,
+   "tags": {
+    "name": "Relay",
+    "shop": "variety_store"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7291708707,
+   "lat": 50.072195,
+   "lon": 19.8016094,
+   "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "fee": "no",
+    "unisex": "yes",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9193068017,
+   "lat": 50.0724582,
+   "lon": 19.8006269,
+   "tags": {
+    "air_conditioning": "yes",
+    "amenity": "restaurant",
+    "check_date": "2024-06-23",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Galicya",
+    "opening_hours": "Mo-Su 04:00-22:00",
+    "outdoor_seating": "no",
+    "smoking": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9709683292,
+   "lat": 50.0717137,
+   "lon": 19.800229,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "1",
+    "name": "Kraków Airport 01",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133686,
+   "lat": 50.0723458,
+   "lon": 19.8013276,
+   "tags": {
+    "level": "1",
+    "name": "The Fashion Place",
+    "note": "The glassed and watches shops are one shop in reality, but I couldn't find a tag that described both objects sold.",
+    "shop": "optician"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133687,
+   "lat": 50.0723537,
+   "lon": 19.8013902,
+   "tags": {
+    "level": "1",
+    "name": "The Fashion Place",
+    "note": "The glassed and watches shops are one shop in reality, but I couldn't find a tag that described both objects sold.",
+    "shop": "watches"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133688,
+   "lat": 50.0724547,
+   "lon": 19.8012744,
+   "tags": {
+    "branch": "John Paul II Kraków",
+    "brand": "Premium Food Gate",
+    "brand:website": "https://premiumfoodgate.pl/",
+    "level": "1",
+    "name": "Premium Food Gate",
+    "shop": "convenience"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133689,
+   "lat": 50.0724738,
+   "lon": 19.8010405,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "cash_in": "no",
+    "level": "1",
+    "name": "Euronet",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133690,
+   "lat": 50.0723655,
+   "lon": 19.8010802,
+   "tags": {
+    "level": "1",
+    "name": "Jewelry",
+    "note:name": "\"Jewelry\" is the real name.",
+    "shop": "jewelry"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133691,
+   "lat": 50.07226,
+   "lon": 19.801015,
+   "tags": {
+    "level": "1",
+    "name": "Drogeria",
+    "shop": "chemist"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133692,
+   "lat": 50.07228,
+   "lon": 19.8009257,
+   "tags": {
+    "level": "1",
+    "name": "Virgin",
+    "shop": "books"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10133133693,
+   "lat": 50.072315,
+   "lon": 19.8012183,
+   "tags": {
+    "amenity": "restaurant",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Boccone",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10161800868,
+   "lat": 50.0705654,
+   "lon": 19.8000803,
+   "tags": {
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "name": "Kraków Airport",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport": "platform",
+    "shelter": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10578664241,
+   "lat": 50.0723723,
+   "lon": 19.8028781,
+   "tags": {
+    "amenity": "cafe",
+    "indoor_seating": "yes",
+    "name:en": "Eat & fly",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10681531739,
+   "lat": 50.0724843,
+   "lon": 19.7999004,
+   "tags": {
+    "amenity": "smoking_area",
+    "bench": "yes",
+    "bin": "yes",
+    "level": "1",
+    "name": "iqos",
+    "shelter": "yes",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10900156305,
+   "lat": 50.0725333,
+   "lon": 19.8020325,
+   "tags": {
+    "access": "customers",
+    "amenity": "drinking_water",
+    "fountain": "bubbler",
+    "indoor": "yes",
+    "level": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11094226018,
+   "lat": 50.0718376,
+   "lon": 19.8011801,
+   "tags": {
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "lit": "yes",
+    "local_ref": "2",
+    "name": "Kraków Airport",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport": "platform",
+    "shelter": "no",
+    "tactile_paving": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11335345479,
+   "lat": 50.0725929,
+   "lon": 19.8025271,
+   "tags": {
+    "access": "customers",
+    "amenity": "drinking_water",
+    "fountain": "bubbler",
+    "indoor": "yes",
+    "level": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12003445706,
+   "lat": 50.0723905,
+   "lon": 19.8000475,
+   "tags": {
+    "amenity": "cafe",
+    "check_date": "2024-06-23",
+    "indoor_seating": "no",
+    "level": "1",
+    "name": "Coffee minute",
+    "outdoor_seating": "no",
+    "takeaway": "only"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12003445707,
+   "lat": 50.0724385,
+   "lon": 19.8003869,
+   "tags": {
+    "check_date": "2024-06-23",
+    "level": "1",
+    "name": "The Gallery in Kraków",
+    "shop": "clothes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12003445708,
+   "lat": 50.0724548,
+   "lon": 19.8005088,
+   "tags": {
+    "amenity": "fast_food",
+    "check_date": "2024-06-23",
+    "indoor_seating": "yes",
+    "level": "1",
+    "name": "Sandwich & snack",
+    "outdoor_seating": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12003445709,
+   "lat": 50.0724337,
+   "lon": 19.8003038,
+   "tags": {
+    "check_date": "2024-06-23",
+    "level": "1",
+    "name": "Discover Kraków",
+    "shop": "gift"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12003445711,
+   "lat": 50.0726494,
+   "lon": 19.8003387,
+   "tags": {
+    "amenity": "bar",
+    "check_date": "2024-06-23",
+    "level": "1",
+    "name": "Subtilité"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12382333709,
+   "lat": 50.0718859,
+   "lon": 19.8001474,
+   "tags": {
+    "amenity": "car_rental",
+    "brand": "Hertz",
+    "brand:wikidata": "Q1543874",
+    "name": "Hertz",
+    "opening_hours": "Mo-Su 07:00-23:30",
+    "phone": "+48 601 368 123",
+    "website": "https://www.hertz.pl/rentacar/reservation"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13392677317,
+   "lat": 50.072226,
+   "lon": 19.8014065,
+   "tags": {
+    "amenity": "restaurant",
+    "brewery": "Pilsner Urquell;Peroni",
+    "check_date": "2025-12-21",
+    "cuisine": "american",
+    "name": "American Restaurant",
+    "name:pl": "Restauracja Amerikańska",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13793544498,
+   "lat": 50.07207,
+   "lon": 19.8016769,
+   "tags": {
+    "indoor_seating": "no",
+    "name": "Obwarzanki",
+    "outdoor_seating": "no",
+    "shop": "bakery",
+    "source": "survey",
+    "takeaway": "only"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13794214425,
+   "lat": 50.0724467,
+   "lon": 19.800169,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Business Lounge",
+    "phone": "+48126393496",
+    "source": "survey",
+    "website": "https://www.krakowairport.pl/pl/pasazer/podroz/vip-business-services/business-lounge/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627462,
+   "lat": 50.0720382,
+   "lon": 19.8005733,
+   "tags": {
+    "amenity": "clock",
+    "date": "no",
+    "display": "analog",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627463,
+   "lat": 50.0719976,
+   "lon": 19.8004728,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "cash_in": "no",
+    "drive_through": "no",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627464,
+   "lat": 50.0719509,
+   "lon": 19.8004108,
+   "tags": {
+    "amenity": "bureau_de_change",
+    "brand": "Interchange",
+    "brand:wikidata": "Q136716284",
+    "name": "Interchange",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627465,
+   "lat": 50.0719399,
+   "lon": 19.8000791,
+   "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "no",
+    "fee": "no",
+    "level": "1",
+    "source": "survey",
+    "toilets:disposal": "flush",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627466,
+   "lat": 50.0722873,
+   "lon": 19.8008258,
+   "tags": {
+    "amenity": "clock",
+    "date": "no",
+    "display": "analog",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627467,
+   "lat": 50.0723615,
+   "lon": 19.8008857,
+   "tags": {
+    "amenity": "place_of_worship",
+    "religion": "christian",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627468,
+   "lat": 50.0725647,
+   "lon": 19.8008786,
+   "tags": {
+    "name": "Duty free by Balton",
+    "shop": "yes",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627469,
+   "lat": 50.0726142,
+   "lon": 19.8004728,
+   "tags": {
+    "amenity": "clock",
+    "date": "no",
+    "display": "analog",
+    "level": "1",
+    "source": "survey"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627470,
+   "lat": 50.0724425,
+   "lon": 19.7999614,
+   "tags": {
+    "access": "yes",
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "fee": "no",
+    "level": "1",
+    "source": "survey",
+    "toilets:disposal": "flush",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627471,
+   "lat": 50.0724576,
+   "lon": 19.8000042,
+   "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "bottle": "yes",
+    "fee": "no",
+    "level": "1",
+    "seasonal": "no",
+    "source": "survey",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13821627472,
+   "lat": 50.0724416,
+   "lon": 19.8001973,
+   "tags": {
+    "access": "customers",
+    "amenity": "toilets",
+    "changing_table": "yes",
+    "description": "v Business Lounge",
+    "fee": "no",
+    "level": "1",
+    "source": "survey",
+    "toilets:disposal": "flush",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13950732572,
+   "lat": 50.0719621,
+   "lon": 19.8020732,
+   "tags": {
+    "bus": "yes",
+    "covered": "no",
+    "departures_board": "timetable",
+    "highway": "bus_stop",
+    "name": "Kraków Airport",
+    "name:network:kmal": "KRAKÓW LOTNISKO (KRAKÓW AIRPORT)",
+    "network": "Małopolskie Linie Dowozowe",
+    "network:short": "MLD",
+    "network:wikidata": "Q134701178",
+    "passenger_information_display": "no",
+    "public_transport": "platform",
+    "ref:kmal": "9018",
+    "request_stop": "yes",
+    "url:kmal": "https://kolejemalopolskie.kiedyprzyjedzie.pl/#/stops/1252553:1308615/departures",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13975473350,
+   "lat": 50.0719979,
+   "lon": 19.8014003,
+   "tags": {
+    "artwork_type": "dwarf",
+    "brand:wikidata": "Q126651178",
+    "brand:wikipedia": "pl:Smoczy szlak w Krakowie",
+    "fixme": "lokalizacja",
+    "name": "Smok Lotnik",
+    "name:en": "The Dragon Pilot",
+    "name:pl": "Smok Lotnik",
+    "network": "Smoczy szlak",
+    "start_date": "2026",
+    "tourism": "artwork",
+    "website": "https://www.krakow.pl/instcbi/277531/inst/148707/2721/Smok-Lotnik-The-Dragon-Pilot.html"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14158204585,
+   "lat": 50.0720332,
+   "lon": 19.8015732,
+   "tags": {
+    "amenity": "atm",
+    "brand": "Euronet",
+    "brand:wikidata": "Q5412010",
+    "operator": "Euronet",
+    "operator:wikidata": "Q5412010"
+   }
+  },
+  {
+   "type": "way",
+   "id": 93759497,
+   "center": {
+    "lat": 50.0781773,
+    "lon": 19.7859298
+   },
+   "tags": {
+    "IFR": "yes",
+    "addr:city": "Balice",
+    "addr:housenumber": "1",
+    "addr:postcode": "32-083",
+    "addr:street": "Kapitana Mieczysława Medweckiego",
+    "aerodrome": "international",
+    "aeroway": "aerodrome",
+    "city_served": "Kraków",
+    "ele": "241.4",
+    "iata": "KRK",
+    "icao": "EPKK",
+    "image": "http://commons.wikimedia.org/wiki/File:Krak%C3%B3w-Balice-02.jpg",
+    "internet_access": "yes",
+    "name": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków-Balice",
+    "name:ar": "مطار كراكوف يوحنا يولس الثاني الدولي",
+    "name:da": "Kraków-Balice Johannes Paul II Lufthavn",
+    "name:de": "Flughafen Johannes Paul II. Krakau-Balice",
+    "name:en": "John Paul II International Airport Kraków-Balice",
+    "name:fa": "فرودگاه بین‌المللی ژان پل دوم کراکوف-بالیس",
+    "name:pl": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków-Balice",
+    "name:ru": "Международный аэропорт Краков-Балице имени Иоанна Павла II",
+    "name:uk": "Міжнародний аеропорт імені Яна Павла II Краків-Балиці",
+    "official_name": "Międzynarodowy Port Lotniczy imienia Jana Pawła II Kraków-Balice",
+    "operator": "Międzynarodowy Port Lotniczy im. Jana Pawła II Kraków - Balice sp. z o.o.",
+    "phone": "+48 12 295 58 00",
+    "short_name": "Lotnisko Balice",
+    "toilets": "yes",
+    "website": "https://www.krakowairport.pl/",
+    "wikidata": "Q581545",
+    "wikipedia": "pl:Port lotniczy Kraków-Balice"
+   }
+  },
+  {
+   "type": "way",
+   "id": 150785075,
+   "center": {
+    "lat": 50.0727539,
+    "lon": 19.8034092
+   },
+   "tags": {
+    "addr:city": "Balice",
+    "addr:postcode": "31-083",
+    "aeroway": "terminal",
+    "building": "construction"
+   }
+  },
+  {
+   "type": "way",
+   "id": 219856542,
+   "center": {
+    "lat": 50.0731098,
+    "lon": 19.7858429
+   },
+   "tags": {
+    "amenity": "fire_station",
+    "building": "yes",
+    "fire_station:type": "airport",
+    "name": "Lotniskowa Służba Ratowniczo-Gaśnicza"
+   }
+  },
+  {
+   "type": "way",
+   "id": 364880816,
+   "center": {
+    "lat": 50.0709396,
+    "lon": 19.8012818
+   },
+   "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "yes",
+    "departures_board": "realtime",
+    "lit": "yes",
+    "network": "Szybka Kolej Aglomeracyjna",
+    "network:short": "SKA",
+    "operator": "PKP Polskie Linie Kolejowe",
+    "operator:short": "PKP PLK",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1c;2d",
+    "shelter": "yes",
+    "surface": "paving_stones",
+    "tactile_paving": "yes",
+    "train": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 365009100,
+   "center": {
+    "lat": 50.0722332,
+    "lon": 19.7810832
+   },
+   "tags": {
+    "amenity": "parking",
+    "parking": "street_side"
+   }
+  },
+  {
+   "type": "way",
+   "id": 410576343,
+   "center": {
+    "lat": 50.0746907,
+    "lon": 19.7907346
+   },
+   "tags": {
+    "amenity": "parking",
+    "parking": "surface",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 443563457,
+   "center": {
+    "lat": 50.0747559,
+    "lon": 19.8061963
+   },
+   "tags": {
+    "amenity": "parking",
+    "name": "Parking VIP",
+    "name:en": "VIP parking lot"
+   }
+  },
+  {
+   "type": "way",
+   "id": 444536543,
+   "center": {
+    "lat": 50.0725463,
+    "lon": 19.8015198
+   },
+   "tags": {
+    "addr:city": "Balice",
+    "addr:city:simc": "0343533",
+    "addr:housenumber": "1",
+    "addr:postcode": "32-083",
+    "addr:street": "Kapitana Mieczysława Medweckiego",
+    "addr:street:sym_ul": "30445",
+    "aeroway": "terminal",
+    "building": "yes",
+    "name": "Terminal T1",
+    "source:addr": "emuia.gugik.gov.pl",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 582461472,
+   "center": {
+    "lat": 50.0738355,
+    "lon": 19.7957502
+   },
+   "tags": {
+    "amenity": "parking"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 1155870,
+   "center": {
+    "lat": 50.0644863,
+    "lon": 19.8762968
+   },
+   "tags": {
+    "by_night": "only",
+    "from": "Dworzec Główny Wschód",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "operator": "Zarząd Transportu Publicznego w Krakowie",
+    "public_transport:version": "2",
+    "ref": "902",
+    "route": "bus",
+    "to": "Kraków Airport",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 2891255,
+   "center": {
+    "lat": 50.0628598,
+    "lon": 19.8354699
+   },
+   "tags": {
+    "from": "Morawica Centrum",
+    "name": "Bus 209: Morawica Centrum => Salwator",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "public_transport:version": "2",
+    "ref": "209",
+    "route": "bus",
+    "to": "Salwator",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 3153947,
+   "center": {
+    "lat": 50.0640264,
+    "lon": 19.8748494
+   },
+   "tags": {
+    "by_night": "only",
+    "from": "Kraków Airport",
+    "name": "Bus 902: Kraków Airport => Dworzec Główny Wschód",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "operator": "Zarząd Transportu Publicznego w Krakowie",
+    "public_transport:version": "2",
+    "ref": "902",
+    "route": "bus",
+    "to": "Dworzec Główny Wschód",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 3154776,
+   "center": {
+    "lat": 50.0629522,
+    "lon": 19.8332536
+   },
+   "tags": {
+    "from": "Salwator",
+    "name": "Bus 209: Salwator => Morawica Centrum",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "public_transport:version": "2",
+    "ref": "209",
+    "route": "bus",
+    "to": "Morawica Centrum",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9313675,
+   "center": {
+    "lat": 49.7101583,
+    "lon": 17.1925451
+   },
+   "tags": {
+    "from": "Kraków, przystanek autobusowy MDA",
+    "name": "Flixbus N913: Kraków, przystanek autobusowy MDA => Praha, ÚAN Florenc",
+    "name:cs": "Flixbus N913: Krakov, autobusová zastávka MDA => Praha, ÚAN Florenc",
+    "name:de": "Flixbus N913: Krakau, Busbahnhof MDA => Prag, ÚAN Florenc",
+    "name:pl": "Flixbus N913: Kraków, przystanek autobusowy MDA => Praga, ÚAN Florenc",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "N913",
+    "route": "bus",
+    "to": "Praha, ÚAN Florenc",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 9313744,
+   "center": {
+    "lat": 49.7100671,
+    "lon": 17.1917781
+   },
+   "tags": {
+    "from": "Praha, ÚAN Florenc",
+    "name": "Flixbus N913: Praha, ÚAN Florenc => Kraków, przystanek autobusowy MDA",
+    "name:cs": "Flixbus N913: Praha, ÚAN Florenc => Krakov, autobusová zastávka MDA",
+    "name:de": "Flixbus N913: Prag, ÚAN Florenc => Krakau, Busbahnhof MDA",
+    "name:pl": "Flixbus N913: Praga, ÚAN Florenc => Kraków, przystanek autobusowy MDA",
+    "network": "Flixbus",
+    "network:website": "https://global.flixbus.com/",
+    "network:wikidata": "Q15712258",
+    "network:wikipedia": "en:Flixbus",
+    "operator": "Flixbus",
+    "public_transport:version": "2",
+    "ref": "N913",
+    "route": "bus",
+    "to": "Kraków, przystanek autobusowy MDA",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13087177,
+   "center": {
+    "lat": 50.0341677,
+    "lon": 19.9292629
+   },
+   "tags": {
+    "colour": "#00baf1",
+    "distance": "25.3",
+    "from": "Kraków Lotnisko",
+    "name": "SKA1: Kraków Lotnisko - Wieliczka Rynek-Kopalnia",
+    "network": "Szybka Kolej Aglomeracyjna w Aglomeracji Krakowskiej",
+    "operator": "Koleje Małopolskie",
+    "public_transport:version": "2",
+    "ref": "SKA1",
+    "route": "train",
+    "service": "commuter",
+    "to": "Wieliczka Rynek-Kopalnia",
+    "type": "route",
+    "via": "Kraków Główny",
+    "wikidata": "Q125997734"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13563235,
+   "center": {
+    "lat": 50.0343678,
+    "lon": 19.9292629
+   },
+   "tags": {
+    "colour": "#00baf1",
+    "distance": "25.3",
+    "from": "Wieliczka Rynek-Kopalnia",
+    "name": "SKA1: Wieliczka Rynek-Kopalnia - Kraków Lotnisko",
+    "network": "Szybka Kolej Aglomeracyjna w Aglomeracji Krakowskiej",
+    "operator": "Koleje Małopolskie",
+    "public_transport:version": "2",
+    "ref": "SKA1",
+    "route": "train",
+    "service": "commuter",
+    "to": "Kraków Lotnisko",
+    "type": "route",
+    "via": "Kraków Główny",
+    "wikidata": "Q125997734"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14099318,
+   "center": {
+    "lat": 50.0584814,
+    "lon": 19.8669925
+   },
+   "tags": {
+    "from": "Kraków Airport",
+    "name": "Bus 300: Kraków Airport => Osiedle Podwawelskie",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport:version": "2",
+    "ref": "300",
+    "route": "bus",
+    "to": "Osiedle Podwawelskie",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14099319,
+   "center": {
+    "lat": 50.0590609,
+    "lon": 19.8665915
+   },
+   "tags": {
+    "from": "Osiedle Podwawelskie",
+    "name": "Bus 300: Osiedle Podwawelskie => Kraków Airport",
+    "network": "KMK",
+    "network:wikidata": "Q11687034",
+    "public_transport:version": "2",
+    "ref": "300",
+    "route": "bus",
+    "to": "Kraków Airport",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14777518,
+   "center": {
+    "lat": 50.0629522,
+    "lon": 19.811801
+   },
+   "tags": {
+    "from": "Salwator",
+    "name": "Bus 209: Salwator => Mników Skały",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "public_transport:version": "2",
+    "ref": "209",
+    "route": "bus",
+    "to": "Mników Skały",
+    "type": "route"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14777519,
+   "center": {
+    "lat": 50.0628598,
+    "lon": 19.8113938
+   },
+   "tags": {
+    "from": "Mników Skały",
+    "name": "Bus 209: Mników Skały => Salwator",
+    "network": "Komunikacja Miejska w Krakowie",
+    "network:short": "KMK",
+    "network:wikidata": "Q141244075",
+    "public_transport:version": "2",
+    "ref": "209",
+    "route": "bus",
+    "to": "Salwator",
+    "type": "route"
+   }
+  }
+ ]
+}

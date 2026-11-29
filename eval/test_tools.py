@@ -154,8 +154,15 @@ class TestTools(unittest.TestCase):
     def test_eu_rules_compensation_tables_intact(self) -> None:
         import json
         from pathlib import Path
+        from app import settings
 
-        for icao in ('LZKZ', 'LOWW'):
+        for code in ('en', 'sk', 'de', 'pl'):
+            self.assertIn(code, settings.LANGUAGES)
+            self.assertIn(code, settings.FALLBACK)
+            self.assertIn(code, settings.UNAVAILABLE)
+            self.assertIn(code, settings.CAPABILITIES)
+
+        for icao in ('LZKZ', 'LOWW', 'EPKK'):
             path = Path('data') / icao / 'docs' / 'eu_rules.jsonl'
             docs = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
             full_tables = [d for d in docs if '250 |' in d['text'] and '400 |' in d['text'] and '600 |' in d['text']]
